@@ -1,7 +1,7 @@
 import { Peer, type DataConnection } from 'peerjs';
 import type { BattleModeState } from '../engine/battle';
 import type { AbilityState } from '../engine/abilities';
-export type RoomMessage={type:'hello';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'move';fen:string;pgn:string;styleId:string;from:string;to:string;promotion?:string;capture:boolean;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'reset';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';abilities?:{w:AbilityState;b:AbilityState}}|{type:'chat';text:string};
+export type RoomMessage={type:'hello';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'move';fen:string;pgn:string;styleId:string;from:string;to:string;promotion?:string;capture:boolean;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'reset';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'chat';text:string};
 export class FriendRoom {
  private peer:Peer;
  private connection:DataConnection|null=null;
