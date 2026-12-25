@@ -9,6 +9,11 @@ const forms:Record<PieceCode,string>={
   q:'<path d="M30 29l8 13 12-21 12 21 8-13-3 31H33z"/><circle cx="30" cy="25" r="4"/><circle cx="50" cy="18" r="4"/><circle cx="70" cy="25" r="4"/><path d="M36 64h28l5 16H31z"/><path d="M38 70h24" fill="none" stroke="var(--accent)" stroke-width="2.5"/>',
   k:'<path d="M46 9h8v12h11v8H54v10h-8V29H35v-8h11z"/><path d="M50 40c-12 0-18 8-18 17 0 5 3 9 8 12l-7 11h34l-7-11c5-3 8-7 8-12 0-9-6-17-18-17z"/><path d="M42 59h16M50 49v20" fill="none" stroke="var(--accent)" stroke-width="2.5"/>'
 };
-export function pieceSvg(piece:PieceCode):string {
-  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+base+'</svg>';
+const engravings:Record<string,string>={
+ 'demon-slayer':'<path d="M50 48c-7-7-15-4-15 3 0 8 15 15 15 15s15-7 15-15c0-7-8-10-15-3z" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".8"/>',
+ celestial:'<path d="M50 47l2.5 7.5L60 57l-7.5 2.5L50 67l-2.5-7.5L40 57l7.5-2.5z" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".9"/>',
+ cyberpunk:'<path d="M39 52h9v8h13M61 60v8M39 68h8" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".9"/>'
+};
+export function pieceSvg(piece:PieceCode,styleId='demon-slayer'):string {
+  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+'<g class="piece-engraving">'+(engravings[styleId]??engravings['demon-slayer'])+'</g>'+base+'</svg>';
 }
