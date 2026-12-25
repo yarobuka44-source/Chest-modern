@@ -76,7 +76,7 @@ function queueBotMove(){
      battleState=activateQueenSkill(battleState,'b',botHero).state;
     }
    }
-   let move=chooseBotMove(game.fen(),botLevel==='off'?'normal':botLevel);
+   let move=chooseBotMove(game.fen(),botLevel);
    if(move){
     const target=game.get(move.to as Square);
     if(gameMode==='battle'&&target?.type==='q'&&battleState.queenGuard[target.color]>0&&game.moves({verbose:true}).length>1){
