@@ -11,7 +11,7 @@ export class FriendRoom {
  onMessage(listener:(message:RoomMessage)=>void){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
  onState(listener:(state:{status:string;code:string})=>void){this.stateListeners.add(listener);listener({status:this.opened?'ready':'connecting',code:this.opened?this.peer.id:''});return()=>this.stateListeners.delete(listener);}
  private emitState(status:string,code:string){for(const fn of this.stateListeners)fn({status,code});}
- private attach(conn:DataConnection){this.connection=conn;conn.on('open',()=>this.emitState('connected',this.peer.id));conn.on('data',data=>{if(data&&typeof data==='object')for(const fn of this.listeners)fn(data as RoomMessage)});conn.on('close',()=>{this.connection=null;this.emitState('disconnected','')});}
+ private attach(conn:DataConnection){if(this.connection?.open){conn.close();return}this.connection=conn;conn.on('open',()=>this.emitState('connected',this.peer.id));conn.on('data',data=>{if(data&&typeof data==='object')for(const fn of this.listeners)fn(data as RoomMessage)});conn.on('close',()=>{this.connection=null;this.emitState('disconnected','')});}
  createRoom(){if(this.opened)this.emitState('waiting',this.peer.id);else this.peer.on('open',()=>this.emitState('waiting',this.peer.id));}
  joinRoom(peerId:string){const target=peerId.trim();if(!target)throw new Error('Enter your friend room code.');const conn=this.peer.connect(target,{reliable:true});this.attach(conn);}
  send(message:RoomMessage){if(this.connection?.open)this.connection.send(message);}
