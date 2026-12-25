@@ -39,8 +39,20 @@ function render(){
  root.querySelector('#ability')!.addEventListener('click',()=>{if(game.isGameOver()||abilities[game.turn()].charged)return;abilities[game.turn()]=activateStyleAbility(style,abilities[game.turn()],abilities[game.turn()].piece,game.turn());notice=`${style.name}: ability charged for your next capture.`;effectClass='';render()});
  saveGame();
 }
-function move(to:Square){
- if(selected&&targets.includes(to)){const captured=game.get(to),moving=game.get(selected);let promotion:'q'|'r'|'b'|'n'='q';if(moving?.type==='p'&&(to[1]==='8'||to[1]==='1')){const answer=window.prompt('Promote pawn to Q (Queen), R (Rook), B (Bishop), or N (Knight):','Q');if(answer===null)return;const choice=answer.trim().toLowerCase();promotion=(['q','r','b','n'].includes(choice)?choice:'q') as 'q'|'r'|'b'|'n'}const abilityBefore={w:{...abilities.w},b:{...abilities.b}};const result=game.move({from:selected,to,promotion});if(result&&moving){abilityHistory.push(abilityBefore);last={from:selected,to};lastCapture=!!captured||!!result.captured;if(lastCapture){const capturedType=result.captured??captured?.type??'p';const consumed=consumeCaptureCharge(abilities[moving.color],moving?.type,moving?.color);abilities[moving.color]=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[capturedType],style:current().name,detail:current().capture});effectClass=consumed.empowered?`empowered ability-${abilities[moving.color].piece}`:'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();return}}
+function choosePromotion():Promise<'q'|'r'|'b'|'n'|null>{
+ return new Promise(resolve=>{
+  const dialog=document.createElement('dialog');
+  dialog.className='promotion-dialog';
+  dialog.setAttribute('aria-labelledby','promotion-title');
+  dialog.innerHTML='<h2 id="promotion-title">Promote your pawn</h2><p>Choose the new piece.</p><div class="promotion-options"><button data-promotion="q">♕<span>Queen</span></button><button data-promotion="r">♖<span>Rook</span></button><button data-promotion="b">♗<span>Bishop</span></button><button data-promotion="n">♘<span>Knight</span></button></div><button class="promotion-cancel">Cancel</button>';
+  const finish=(choice:'q'|'r'|'b'|'n'|null)=>{if(dialog.open)dialog.close();dialog.remove();resolve(choice)};
+  dialog.addEventListener('click',event=>{const target=event.target as HTMLElement;const option=target.closest<HTMLButtonElement>('[data-promotion]');if(option)finish(option.dataset.promotion as 'q'|'r'|'b'|'n');if(target.closest('.promotion-cancel'))finish(null)});
+  dialog.addEventListener('cancel',event=>{event.preventDefault();finish(null)});
+  document.body.append(dialog);dialog.showModal();
+ });
+}
+async function move(to:Square){
+ if(selected&&targets.includes(to)){const captured=game.get(to),moving=game.get(selected);let promotion:'q'|'r'|'b'|'n'='q';if(moving?.type==='p'&&(to[1]==='8'||to[1]==='1')){const choice=await choosePromotion();if(!choice)return;promotion=choice}const abilityBefore={w:{...abilities.w},b:{...abilities.b}};const result=game.move({from:selected,to,promotion});if(result&&moving){abilityHistory.push(abilityBefore);last={from:selected,to};lastCapture=!!captured||!!result.captured;if(lastCapture){const capturedType=result.captured??captured?.type??'p';const consumed=consumeCaptureCharge(abilities[moving.color],moving?.type,moving?.color);abilities[moving.color]=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[capturedType],style:current().name,detail:current().capture});effectClass=consumed.empowered?`empowered ability-${abilities[moving.color].piece}`:'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();return}}
  const piece=game.get(to);if(piece&&piece.color===game.turn()){selected=to;targets=game.moves({square:to,verbose:true}).map(m=>m.to)}else{selected=null;targets=[]}notice='';effectClass='';lastCapture=false;render();
 }
 render();
