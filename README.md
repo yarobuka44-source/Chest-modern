@@ -35,5 +35,6 @@ Open the local Vite address shown in the terminal. For Android Termux, install N
 - [ ] Original SVG/CSS piece treatments that retain classic silhouettes
 - [ ] Full per-piece ability mechanics and a balanced optional ability mode
 - [ ] Finished capture/skill animations and distinct arena art
-- [ ] Local save/load, PGN import/export and accessibility polish
+- [x] Local game/theme save and restore
+- [ ] PGN import/export and accessibility polish
 - [ ] Multiplayer, matchmaking and persistent collections (requires backend design)
