@@ -182,3 +182,17 @@ button:disabled{cursor:not-allowed}
 @keyframes hero-aura{0%,100%{filter:brightness(.9);transform:translateY(0)}50%{filter:brightness(1.3);transform:translateY(-2px)}}
 @media(max-width:440px){.play-options{grid-template-columns:1fr 1fr;padding:9px}.room-actions{grid-template-columns:1fr 1fr}.room-actions input{grid-column:1/-1;grid-row:1}.hero-panel{grid-template-columns:42px minmax(0,1fr)}.hero-art{width:42px;height:52px}.hero-panel>button{grid-column:1/-1;width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-art{animation:none}.shell[data-mode="battle"] .board:has(.cell.capture-hit.empowered-hit){animation:none}.shell[data-mode="battle"] .cell.capture-hit.empowered-hit:after{animation:none;opacity:.4}}
+
+/* Character signatures stay attached to the recognizable Queen silhouette. */
+.piece.queen-mahoraga .piece-svg{filter:drop-shadow(0 0 3px #e9c16b) drop-shadow(0 0 8px #d7a63b88)}
+.piece.queen-saitama .piece-svg{filter:drop-shadow(0 0 3px #fff1b8) drop-shadow(0 0 8px #f6df9b88)}
+.piece.queen-motoko .piece-svg{filter:drop-shadow(0 0 3px #65fff0) drop-shadow(0 0 8px #29c9d988)}
+.piece.queen-griffith .piece-svg{filter:drop-shadow(0 0 3px #c7a0ff) drop-shadow(0 0 9px #8a53d688)}
+.piece.queen-frieren .piece-svg{filter:drop-shadow(0 0 3px #f0d18a) drop-shadow(0 0 8px #c6a25e88)}
+.piece.queen-nezuko .piece-svg{filter:drop-shadow(0 0 3px #b9ee93) drop-shadow(0 0 8px #65b86d88)}
+.shell[data-mode="battle"] .piece.queen-mahoraga:after{content:"輪";font-size:10px;top:-5px}
+.shell[data-mode="battle"] .piece.queen-saitama:after{content:"★";font-size:10px;top:-5px}
+.shell[data-mode="battle"] .piece.queen-motoko:after{content:"◇";font-size:10px;top:-5px}
+.shell[data-mode="battle"] .piece.queen-griffith:after{content:"☾";font-size:10px;top:-5px}
+.shell[data-mode="battle"] .piece.queen-frieren:after{content:"✧";font-size:10px;top:-5px}
+.shell[data-mode="battle"] .piece.queen-nezuko:after{content:"❀";font-size:10px;top:-5px}
