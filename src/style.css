@@ -128,3 +128,8 @@
 .shell[data-style="abyssal"] .toast.empowered{background:linear-gradient(100deg,#8d5ca855,#251a30);border-color:#b58ad8;box-shadow:0 0 22px #b58ad855}
 .shell[data-style="imperial"] .toast.empowered{background:linear-gradient(100deg,#9b754455,#342719);border-color:#d6b56f;box-shadow:0 0 18px #d6b56f44}
 .shell[data-style="verdant"] .toast.empowered{background:linear-gradient(100deg,#467b4c66,#172b1c);border-color:#91c78c;box-shadow:0 0 18px #91c78c44}
+
+/* Five action buttons wrap cleanly on narrow Android screens. */
+.controls{flex-wrap:wrap}
+.controls button{flex:1 1 calc(33.333% - 9px);min-width:0}
+@media(min-width:600px){.controls{flex-wrap:nowrap}.controls button{flex:1 1 0}}
