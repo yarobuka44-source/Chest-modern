@@ -42,7 +42,7 @@ function render(){
 function choosePromotion():Promise<'q'|'r'|'b'|'n'|null>{
  return new Promise(resolve=>{
   const dialog=document.createElement('dialog');
-  dialog.className='promotion-dialog';
+  dialog.className='promotion-dialog';dialog.style.setProperty('--accent',current().accent);dialog.style.setProperty('--accent-soft',current().accentSoft);
   dialog.setAttribute('aria-labelledby','promotion-title');
   dialog.innerHTML='<h2 id="promotion-title">Promote your pawn</h2><p>Choose the new piece.</p><div class="promotion-options"><button data-promotion="q">♕<span>Queen</span></button><button data-promotion="r">♖<span>Rook</span></button><button data-promotion="b">♗<span>Bishop</span></button><button data-promotion="n">♘<span>Knight</span></button></div><button class="promotion-cancel">Cancel</button>';
   const finish=(choice:'q'|'r'|'b'|'n'|null)=>{if(dialog.open)dialog.close();dialog.remove();resolve(choice)};
