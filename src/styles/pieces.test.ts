@@ -9,7 +9,7 @@ describe('original vector chessmen',()=>{
   for(const svg of artwork){expect(svg).toContain('viewBox="0 0 100 100"');expect(svg).toContain('<path');expect(svg).toContain('</svg>')}
  });
  it('adds a distinct engraving for each visual style',()=>{
-  for(const piece of pieces){const variants=['demon-slayer','celestial','cyberpunk'].map(style=>pieceSvg(piece,style));expect(new Set(variants).size).toBe(3)}
+  for(const piece of pieces){const variants=['demon-slayer','celestial','cyberpunk','abyssal','imperial','verdant'].map(style=>pieceSvg(piece,style));expect(new Set(variants).size).toBe(3)}
  });
  it('falls back to the default engraving for unknown styles',()=>expect(pieceSvg('k','unknown')).toBe(pieceSvg('k','demon-slayer')));
 });
