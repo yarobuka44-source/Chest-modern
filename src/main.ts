@@ -3,6 +3,7 @@ import './style.css';
 import { styles,getStyle } from './styles/catalog';
 import type { PieceCode } from './styles/types';
 import { activateStyleAbility,consumeCaptureCharge,createAbilityState,pieceNames } from './engine/abilities';
+import type { AbilityState } from './engine/abilities';
 import { describeCapture } from './engine/effects';
 import type { ChessStyle } from './styles/types';
 const game=new Chess();
@@ -11,8 +12,9 @@ let selected:Square|null=null,targets:Square[]=[],last:{from:Square;to:Square}|n
 const abilityHistory:typeof ability[]=[];
 const files='abcdefgh',glyph:Record<string,string>={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 const STORAGE_KEY='yaro-chess-save-v1';
-try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const data=JSON.parse(saved) as {pgn?:string;styleId?:string;ability?:{charged?:boolean;uses?:number;lastUsed?:string;piece?:PieceCode}};if(data.pgn)game.loadPgn(data.pgn);if(data.styleId)styleId=getStyle(data.styleId).id;if(data.ability&&['k','q','r','b','n','p'].includes(data.ability.piece??''))ability={charged:!!data.ability.charged,uses:Math.max(0,Number(data.ability.uses)||0),lastUsed:String(data.ability.lastUsed??''),piece:data.ability.piece as PieceCode}}}catch{try{localStorage.removeItem(STORAGE_KEY)}catch{}}
-const saveGame=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({pgn:game.pgn(),styleId,ability}))}catch{}};
+const normalizeAbility=(value?:Partial<AbilityState>):AbilityState=>({charged:!!value?.charged,uses:Math.max(0,Number(value?.uses)||0),lastUsed:String(value?.lastUsed??''),piece:value?.piece&&['k','q','r','b','n','p'].includes(value.piece)?value.piece:'k'});
+try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const data=JSON.parse(saved) as {pgn?:string;styleId?:string;flipped?:boolean;ability?:Partial<AbilityState>;abilityHistory?:Partial<AbilityState>[]};if(data.pgn)game.loadPgn(data.pgn);if(data.styleId)styleId=getStyle(data.styleId).id;flipped=!!data.flipped;if(data.ability)ability=normalizeAbility(data.ability);if(Array.isArray(data.abilityHistory))abilityHistory.push(...data.abilityHistory.slice(-500).map(normalizeAbility))}}catch{try{localStorage.removeItem(STORAGE_KEY)}catch{}}
+const saveGame=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({pgn:game.pgn(),styleId,flipped,ability,abilityHistory}))}catch{}};
 const current=():ChessStyle=>getStyle(styleId),square=(r:number,c:number):Square=>`${files[c]}${8-r}` as Square;
 function render(){
  const style=current(),board=game.board(),turn=game.turn()==='w'?'White':'Black',status=game.isCheckmate()?`Checkmate — ${turn==='White'?'Black':'White'} wins`:game.isDraw()?'Draw':game.isCheck()?`${turn} is in check!`:`${turn} to move`,rows=flipped?[...board].reverse().map(row=>[...row].reverse()):board;
