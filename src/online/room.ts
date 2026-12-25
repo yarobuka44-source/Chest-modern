@@ -1,5 +1,6 @@
 import { Peer, type DataConnection } from 'peerjs';
-export type RoomMessage={type:'hello';fen:string;mode:'classic'|'battle'}|{type:'move';fen:string;from:string;to:string;promotion?:string;mode:'classic'|'battle'}|{type:'reset';fen:string;mode:'classic'|'battle'}|{type:'chat';text:string};
+import type { BattleModeState } from '../engine/battle';
+export type RoomMessage={type:'hello';fen:string;mode:'classic'|'battle';battle?:BattleModeState}|{type:'move';fen:string;from:string;to:string;promotion?:string;mode:'classic'|'battle';battle?:BattleModeState}|{type:'reset';fen:string;mode:'classic'|'battle'}|{type:'chat';text:string};
 export class FriendRoom {
  private peer:Peer;
  private connection:DataConnection|null=null;
