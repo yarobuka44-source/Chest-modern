@@ -31,10 +31,10 @@ function render(){
  app.querySelector('#flip')!.addEventListener('click',()=>{flipped=!flipped;render()});
  const abilitySelect=app.querySelector<HTMLSelectElement>('#ability-piece')!;abilitySelect.value=ability.piece;abilitySelect.onchange=()=>{ability={...ability,piece:abilitySelect.value as PieceCode};render()};
  app.querySelector('#ability')!.addEventListener('click',()=>{ability=activateStyleAbility(style,ability,ability.piece);notice=`${style.name}: ability charged for your next capture.`;effectClass='';render()});
+ saveGame();
 }
 function move(to:Square){
  if(selected&&targets.includes(to)){const captured=game.get(to),result=game.move({from:selected,to,promotion:'q'});if(result){last={from:selected,to};lastCapture=!!captured;if(captured){const consumed=consumeCaptureCharge(ability);ability=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[captured.type],style:styleId});effectClass=consumed.empowered?'empowered':'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();return}}
  const piece=game.get(to);if(piece&&piece.color===game.turn()){selected=to;targets=game.moves({square:to,verbose:true}).map(m=>m.to)}else{selected=null;targets=[]}notice='';effectClass='';lastCapture=false;render();
- saveGame();
 }
 render();
