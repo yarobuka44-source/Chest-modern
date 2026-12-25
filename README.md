@@ -15,6 +15,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Complete classic chess rules are handled by chess.js, including castling, en passant, promotion, checkmate and draw conditions.
 - Style abilities are visual-only: passive piece auras and charged capture effects. They never change move legality or chess outcomes.
 - The current game, theme, board orientation and ability state are saved in the browser's local storage. PGN is used for portable game records.
+- Installable PWA shell with lightweight offline caching after the first successful load; no remote API or account is required.
 
 ## Run locally
 ```bash
@@ -45,4 +46,5 @@ Open the local Vite address shown in the terminal. For Android Termux, install N
 - [x] PGN import and export
 - [x] Move history and pawn promotion choices
 - [x] Live status announcements, screen-reader square labels, visible check indicator and reduced-motion support
+- [x] Installable PWA manifest, original app icon and offline shell caching
 - Future expansion (not part of this local v1): online multiplayer, matchmaking, AI opponents or a separate tactical ability mode.
