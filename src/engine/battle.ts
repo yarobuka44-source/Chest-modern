@@ -53,3 +53,11 @@ export function applyQueenPassive(state:BattleModeState,hero:QueenHero,mover:'w'
  if(hero.id==='nezuko'&&capturedPiece==='p'){const owner=mover==='w'?'b':'w';const amount=state.nextPawnCaptureBonus[owner]?3:1;return {...gainBattleEnergy(next,owner,amount),nextPawnCaptureBonus:{...next.nextPawnCaptureBonus,[owner]:false}};}
  return next;
 }
+
+export function isQueenSkillPending(state:BattleModeState,side:'w'|'b',hero:QueenHero):boolean{
+ if(hero.id==='saitama')return state.nextQueenCaptureBonus[side];
+ if(hero.id==='motoko')return state.nextQueenMoveBonus[side];
+ if(hero.id==='frieren')return state.nextOtherMoveBonus[side];
+ if(hero.id==='nezuko')return state.nextPawnCaptureBonus[side];
+ return state.queenGuard[side]>0;
+}
