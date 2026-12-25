@@ -9,7 +9,7 @@ export function activateQueenSkill(state:BattleModeState,side:'w'|'b',hero:Queen
  const next={...state,energy:{...state.energy,[side]:state.energy[side]-cost},queenGuard:{...state.queenGuard},nextQueenCaptureBonus:{...state.nextQueenCaptureBonus},lastSkill:hero.skill};
  if(hero.id==='saitama')next.nextQueenCaptureBonus[side]=true;
  else next.queenGuard[side]=Math.max(next.queenGuard[side],1);
- return {state:next,ok:true,message:hero.id==='saitama'?'${hero.skill} activated — your next Queen capture gains bonus energy.':`${hero.skill} activated — Queen guard online for one enemy capture.`};
+ return {state:next,ok:true,message:hero.id==='saitama'?hero.skill+' activated — your next Queen capture gains bonus energy.':hero.skill+' activated — Queen guard online for one enemy capture.'};
 }
 export function blockGuardedQueenCapture(state:BattleModeState,defender:'w'|'b'): {state:BattleModeState;blocked:boolean}{
  if(!state.enabled||state.queenGuard[defender]===0)return {state,blocked:false};
