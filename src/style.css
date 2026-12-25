@@ -217,3 +217,17 @@ button:disabled{cursor:not-allowed}
 @keyframes rune-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4px) rotate(8deg)}}
 @keyframes petal-drift{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-4px) rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){.hero-panel[data-hero] .hero-art:after{animation:none!important}}
+
+/* Character-specific Queen skill ignition and aura signatures. */
+.hero-panel[data-hero="mahoraga"] .hero-art{border-radius:50%;box-shadow:inset 0 0 18px #d8a53b55,0 0 18px #e9c16b88}
+.hero-panel[data-hero="saitama"] .hero-art{border-radius:18px;box-shadow:inset 0 0 18px #fff1b855,0 0 18px #f6df9b88}
+.hero-panel[data-hero="motoko"] .hero-art{border-radius:10px;box-shadow:inset 0 0 18px #65fff055,0 0 18px #29c9d988}
+.hero-panel[data-hero="griffith"] .hero-art{border-radius:50% 50% 10px 10px;box-shadow:inset 0 0 18px #c7a0ff55,0 0 18px #8a53d688}
+.hero-panel[data-hero="frieren"] .hero-art{border-radius:50% 50% 45% 45%;box-shadow:inset 0 0 18px #f0d18a55,0 0 18px #c6a25e88}
+.hero-panel[data-hero="nezuko"] .hero-art{border-radius:50% 50% 40% 40%;box-shadow:inset 0 0 18px #b9ee9355,0 0 18px #65b86d88}
+.hero-panel[data-hero="mahoraga"] .hero-art{color:#f1ce7a;text-shadow:0 0 14px #e9c16b}
+.hero-panel[data-hero="saitama"] .hero-art{color:#fff1b8;text-shadow:0 0 14px #f6df9b}
+.hero-panel[data-hero="motoko"] .hero-art{color:#65fff0;text-shadow:0 0 14px #29c9d9}
+.hero-panel[data-hero="griffith"] .hero-art{color:#d9baff;text-shadow:0 0 14px #8a53d6}
+.hero-panel[data-hero="frieren"] .hero-art{color:#f0d18a;text-shadow:0 0 14px #c6a25e}
+.hero-panel[data-hero="nezuko"] .hero-art{color:#b9ee93;text-shadow:0 0 14px #65b86d}
