@@ -13,7 +13,7 @@ export function activateQueenSkill(state:BattleModeState,side:'w'|'b',hero:Queen
 }
 export function blockGuardedQueenCapture(state:BattleModeState,defender:'w'|'b'): {state:BattleModeState;blocked:boolean}{
  if(!state.enabled||state.queenGuard[defender]===0)return {state,blocked:false};
- return {state:{...state,queenGuard:{...state.queenGuard,[defender]:0}},blocked:true};
+ return {state,blocked:true};
 }
 export function onQueenCapture(state:BattleModeState,side:'w'|'b'):BattleModeState{
  const bonus=state.nextQueenCaptureBonus[side]?2:1;
@@ -21,11 +21,12 @@ export function onQueenCapture(state:BattleModeState,side:'w'|'b'):BattleModeSta
 }
 export function applyQueenPassive(state:BattleModeState,hero:QueenHero,mover:'w'|'b',movedPiece:string,capturedPiece?:string,threatenedSide?:'w'|'b'):BattleModeState{
  if(!state.enabled)return state;
- if(hero.id==='mahoraga'&&threatenedSide)return gainBattleEnergy(state,threatenedSide,1);
- if(hero.id==='saitama'&&movedPiece==='q'&&capturedPiece){const amount=state.nextQueenCaptureBonus[mover]?4:2;return {...gainBattleEnergy(state,mover,amount),nextQueenCaptureBonus:{...state.nextQueenCaptureBonus,[mover]:false}};}
- if(hero.id==='motoko'&&movedPiece==='q')return gainBattleEnergy(state,mover,1);
- if(hero.id==='griffith'&&movedPiece==='q'&&capturedPiece==='q')return gainBattleEnergy(state,mover,2);
+ const next={...state,queenGuard:{...state.queenGuard,[mover==='w'?'b':'w']:0}};
+ if(hero.id==='mahoraga'&&threatenedSide)return gainBattleEnergy(next,threatenedSide,1);
+ if(hero.id==='saitama'&&movedPiece==='q'&&capturedPiece){const amount=state.nextQueenCaptureBonus[mover]?4:2;return {...gainBattleEnergy(next,mover,amount),nextQueenCaptureBonus:{...next.nextQueenCaptureBonus,[mover]:false}};}
+ if(hero.id==='motoko'&&movedPiece==='q')return gainBattleEnergy(next,mover,1);
+ if(hero.id==='griffith'&&movedPiece==='q'&&capturedPiece==='q')return gainBattleEnergy(next,mover,2);
  if(hero.id==='frieren'&&movedPiece!=='q')return gainBattleEnergy(state,mover,1);
- if(hero.id==='nezuko'&&capturedPiece==='p')return gainBattleEnergy(state,mover==='w'?'b':'w',1);
- return state;
+ if(hero.id==='nezuko'&&capturedPiece==='p')return gainBattleEnergy(next,mover==='w'?'b':'w',1);
+ return next;
 }
