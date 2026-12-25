@@ -35,7 +35,12 @@ npm run dev
 
 Open the local Vite address shown in the terminal.
 
-## Playing with a friend\n1. Both players open the game while connected to the internet.\n2. The host selects **Create room** and shares the full room ID using **Copy room code**.\n3. The friend pastes the ID and selects **Join**. The host is White; the friend is Black.\n4. Keep the game open while connected. If the public PeerJS signaling service or a network blocks WebRTC, the room may fail to connect.\n\n## Android / Termux
+## Playing with a friend
+1. Both players open the game while connected to the internet.
+2. The host selects **Create room** and shares the full room ID using **Copy room code**.
+3. The friend pastes the ID and selects **Join**. The host is White; the friend is Black.
+4. Keep the game open while connected. If the public PeerJS signaling service or a network blocks WebRTC, the room may fail to connect.
+\n## Android / Termux
 Install Git and Node.js if they are not already available, then clone and build:
 ```bash
 pkg update
