@@ -14,7 +14,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-npm run preview -- --port "$PORT" --strictPort >"$TMP_DIR/preview.log" 2>&1 &
+./node_modules/.bin/vite preview --port "$PORT" --strictPort >"$TMP_DIR/preview.log" 2>&1 &
 SERVER_PID=$!
 
 READY=0
