@@ -1,30 +1,39 @@
 # YARO CHESS
 
-A mobile-first chess game prototype with collectible visual styles, character-inspired piece ornaments, cinematic capture effects, unique abilities, and themed arenas.
+A mobile-first chess game built around classic chess rules and a multiverse style system.
 
-## Development
+## Current implementation
+- Legal chess movement, captures, check/checkmate/draw detection through chess.js.
+- Responsive local two-player board with new game, undo and board flip.
+- Three initial visual themes: Breathing Forms, Astral Covenant and Neon Circuit.
+- Theme-specific arena colors, atmosphere, material notes and distinct passive/active ability descriptions for all six piece types.
+- A charge-and-capture effect foundation; abilities are deliberately kept separate from classic move legality.
+- Automated tests and a GitHub Actions build workflow.
+
+## Run locally
 ```bash
 npm install
+npm test
+npm run build
 npm run dev
 ```
 
-## Production build
-```bash
-npm run build
-```
+Open the local Vite address shown in the terminal. For Android Termux, install Node.js and Git, clone this repository, then run the same commands.
 
-## Design principles
-1. Keep recognizable traditional chess-piece silhouettes.
-2. Differentiate styles through restrained materials, engravings, colors, and auras—not character portraits replacing pieces.
-3. Give each style its own board, table, atmosphere, and combat language.
-4. Keep standard chess rules as the foundation. Abilities are a separately testable and balanced layer.
-5. Cinematic captures should be impactful but short and mobile-performance aware.
+## Design rules
+1. Keep traditional King, Queen, Rook, Bishop, Knight and Pawn silhouettes recognizable.
+2. Styles change material, engraving, trim, color, aura and effects—not the identity of the chess piece.
+3. Each style owns its arena and its six individual passive/active ability concepts.
+4. Classic chess remains the default ruleset. A future ability-battle ruleset must be an explicit separate mode.
+5. Keep effects brief and mobile-performance aware; avoid heavyweight animation dependencies.
 
-## Roadmap
-- [x] Initial playable chessboard
-- [x] Mobile-first project scaffold
-- [ ] Style-specific piece models and original artwork
-- [ ] Active/passive ability framework
-- [ ] Cinematic capture and skill effects
-- [ ] Multiple themed arenas
-- [ ] Multiplayer and persistent collections
+## Development roadmap
+- [x] Mobile-first playable classic chess foundation
+- [x] Three theme data sets and individual ability concepts for six piece types
+- [x] Ability charge and capture-effect foundation
+- [x] Automated rule/style tests and CI workflow
+- [ ] Original SVG/CSS piece treatments that retain classic silhouettes
+- [ ] Full per-piece ability mechanics and a balanced optional ability mode
+- [ ] Finished capture/skill animations and distinct arena art
+- [ ] Local save/load, PGN import/export and accessibility polish
+- [ ] Multiplayer, matchmaking and persistent collections (requires backend design)
