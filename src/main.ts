@@ -65,7 +65,40 @@ function startFriendRoom(role:'host'|'guest',code:string){
 function queueBotMove(){
  if(botThinking||botLevel==='off'||game.turn()!=='b'||game.isGameOver()||friendRoom)return;
  botThinking=true;notice='YARO BOT is thinking…';render();
- window.setTimeout(()=>{const move=chooseBotMove(game.fen(),botLevel==='off'?'normal':botLevel);if(move&&!game.isGameOver()){try{game.move(move);notice='YARO BOT moved.';effectClass='';selected=null;targets=[];last={from:move.from as Square,to:move.to as Square};lastCapture=false;}catch{notice='Bot move was rejected.'}}botThinking=false;render()},180);
+ window.setTimeout(()=>{
+  try{
+   if(gameMode==='battle'){
+    const queenSquare=game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='q'&&piece.color==='b'?square(r,c):null)).find(Boolean);
+    if(queenSquare&&game.isAttacked(queenSquare,'w')&&battleState.energy.b>=(hero.id==='saitama'?3:2)){
+     battleState=activateQueenSkill(battleState,'b',hero).state;
+    }
+   }
+   let move=chooseBotMove(game.fen(),botLevel==='off'?'normal':botLevel);
+   if(move){
+    const target=game.get(move.to as Square);
+    if(gameMode==='battle'&&target?.type==='q'&&battleState.queenGuard[target.color]>0&&game.moves({verbose:true}).length>1){
+     const guard=blockGuardedQueenCapture(battleState,target.color);
+     if(guard.blocked){
+      battleState=guard.state;
+      const alternative=game.moves({verbose:true}).find(candidate=>{const piece=game.get(candidate.to);return !(piece?.type==='q'&&battleState.queenGuard[piece.color]>0)});
+      if(alternative)move={from:alternative.from,to:alternative.to,...(alternative.promotion?{promotion:alternative.promotion}:{})};
+     }
+    }
+    const moving=game.get(move.from as Square),captured=game.get(move.to as Square);
+    const result=game.move(move);
+    if(moving&&gameMode==='battle'){
+     const defender='w' as const;
+     const queen=game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='q'&&piece.color===defender?square(r,c):null)).find(Boolean);
+     const threatened=queen&&game.isAttacked(queen,'b')?defender:undefined;
+     battleState=applyQueenPassive(battleState,hero,'b',moving.type,result.captured??captured?.type,threatened);
+    }
+    notice=result.captured?describeCapture({kind:'capture',empowered:false,piece:pieceNames[result.captured],style:current().name,detail:current().capture}):'YARO BOT moved.';
+    effectClass=result.captured?'capture':'';
+    selected=null;targets=[];last={from:move.from as Square,to:move.to as Square};lastCapture=!!result.captured;
+   }
+  }catch{notice='YARO BOT could not complete its move.'}
+  botThinking=false;render();
+ },180);
 }
 function choosePromotion():Promise<'q'|'r'|'b'|'n'|null>{
  return new Promise(resolve=>{
