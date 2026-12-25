@@ -8,3 +8,5 @@
 .shell[data-style="demon-slayer"] .piece.white{color:#fff0d4;text-shadow:0 1px 2px #57351d,0 0 5px #c77d3a66}.shell[data-style="demon-slayer"] .piece.black{color:#26332e;text-shadow:0 1px 1px #d7b783,0 0 5px #c34d3066}.shell[data-style="demon-slayer"] .scene-motif{font-family:Georgia,serif;font-style:italic}
 .shell[data-style="celestial"] .piece.white{color:#f5f6ff;text-shadow:0 1px 2px #454d79,0 0 8px #b8c8ff99}.shell[data-style="celestial"] .piece.black{color:#20283d;text-shadow:0 1px 2px #b8c8ff,0 0 5px #8399d966}.shell[data-style="celestial"] .frame{background:linear-gradient(135deg,#c4c9e8,#5b6591 45%,#dce0f7)}
 .shell[data-style="cyberpunk"] .piece.white{color:#e4fffa;text-shadow:0 0 3px #42e8d0,0 0 9px #42e8d088}.shell[data-style="cyberpunk"] .piece.black{color:#142d35;text-shadow:0 1px 1px #76fff0,0 0 8px #42e8d0aa}.shell[data-style="cyberpunk"] .frame{background:linear-gradient(135deg,#66e8d6,#15545d 45%,#2b9e9b)}
+
+.controls{flex-wrap:wrap}.controls button{flex:1 1 28%;min-width:74px}.controls button:focus-visible,.cell:focus-visible,.ability-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
