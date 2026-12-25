@@ -14,7 +14,8 @@
     "smoke": "bash scripts/smoke-test.sh"
   },
   "dependencies": {
-    "chess.js": "^1.4.0"
+    "chess.js": "^1.4.0",
+    "peerjs": "^1.5.5"
   },
   "devDependencies": {
     "typescript": "~5.7.3",
