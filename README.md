@@ -17,7 +17,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 
 ## Release scope
 - Classic Mode and the bot work locally without an account or paid API.
-- Friend Rooms require internet access and use the public PeerJS signaling service to establish a direct WebRTC connection. Gameplay data is sent peer-to-peer after connection; availability depends on the public signaling service and network/NAT conditions.
+- Friend Rooms require internet access and use the public PeerJS signaling service to establish a direct WebRTC connection. Gameplay data is sent peer-to-peer after connection; availability depends on the public signaling service and network/NAT conditions. The host plays White and the guest plays Black. Share the complete room ID only with the intended friend; anyone with that ID may attempt to join.
 - Complete classic chess rules are handled by chess.js, including castling, en passant, promotion, checkmate and draw conditions.
 - Classic Mode uses official chess rules without tactical abilities.
 - Battle Mode adds a character-specific Queen energy system and one-use Queen capture guards; this is deliberately separate from Classic Mode.
@@ -35,7 +35,7 @@ npm run dev
 
 Open the local Vite address shown in the terminal.
 
-## Android / Termux
+## Playing with a friend\n1. Both players open the game while connected to the internet.\n2. The host selects **Create room** and shares the full room ID using **Copy room code**.\n3. The friend pastes the ID and selects **Join**. The host is White; the friend is Black.\n4. Keep the game open while connected. If the public PeerJS signaling service or a network blocks WebRTC, the room may fail to connect.\n\n## Android / Termux
 Install Git and Node.js if they are not already available, then clone and build:
 ```bash
 pkg update
