@@ -72,13 +72,19 @@ function queueBotMove(){
   if((botLevel as string)==='off'||game.turn()!=='b'||game.isGameOver()||friendRoom){botThinking=false;render();return}
   try{
    const botHero=getQueenHero(current());
-   if(gameMode==='battle'){
-    const queenSquare=game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='q'&&piece.color==='b'?square(r,c):null)).find(Boolean);
-    if(queenSquare&&game.isAttacked(queenSquare,'w')&&battleState.energy.b>=(botHero.id==='saitama'?3:2)){
-     battleState=activateQueenSkill(battleState,'b',botHero).state;
-    }
-   }
    let move=chooseBotMove(game.fen(),difficulty);
+   if(move&&gameMode==='battle'){
+    const queenSquare=game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='q'&&piece.color==='b'?square(r,c):null)).find(Boolean);
+    const queenThreatened=!!queenSquare&&game.isAttacked(queenSquare,'w');
+    const movingPiece=game.get(move.from as Square),targetPiece=game.get(move.to as Square);
+    const pawnThreatened=game.board().some((rank,r)=>rank.some((piece,c)=>piece?.type==='p'&&piece.color==='b'&&game.isAttacked(square(r,c),'w')));
+    const useSkill=(botHero.id==='mahoraga'||botHero.id==='griffith')?queenThreatened:
+      botHero.id==='saitama'?movingPiece?.type==='q'&&!!targetPiece:
+      botHero.id==='motoko'?movingPiece?.type==='q':
+      botHero.id==='frieren'?movingPiece?.type!=='q':
+      botHero.id==='nezuko'?pawnThreatened:false;
+    if(useSkill&&battleState.energy.b>=(botHero.id==='saitama'?3:2))battleState=activateQueenSkill(battleState,'b',botHero).state;
+   }
    if(move){
     const target=game.get(move.to as Square);
     if(gameMode==='battle'&&target?.type==='q'&&battleState.queenGuard[target.color]>0&&game.moves({verbose:true}).length>1){
