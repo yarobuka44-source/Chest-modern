@@ -79,3 +79,13 @@
 .promotion-options button:focus-visible,.promotion-cancel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .promotion-options button:hover{border-color:var(--accent);background:var(--accent-soft)}
 .promotion-cancel{margin-top:14px;padding:9px 12px;border:1px solid #ffffff2a;border-radius:8px;background:transparent;color:#aaa69c;font-size:11px}
+
+/* The active side's selected passive form is visible without changing move rules. */
+.piece.passive-active .piece-svg{filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 6px var(--accent-soft))}
+.piece.passive-active:before{content:"";position:absolute;inset:7%;border:1px solid var(--accent);border-radius:45%;opacity:.34;pointer-events:none}
+.piece.passive-active.piece-k:before{border-radius:50%;inset:2%}
+.piece.passive-active.piece-q:before{border-radius:50% 50% 36% 36%;inset:9% 4%}
+.piece.passive-active.piece-r:before{border-radius:4px;inset:10% 12%}
+.piece.passive-active.piece-b:before{border-style:dashed;border-radius:50%;inset:8% 15%}
+.piece.passive-active.piece-n:before{border-radius:55% 25% 35% 25%;transform:rotate(-12deg)}
+.piece.passive-active.piece-p:before{border-radius:50%;inset:18%}
