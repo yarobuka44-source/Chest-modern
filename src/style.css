@@ -231,3 +231,9 @@ button:disabled{cursor:not-allowed}
 .hero-panel[data-hero="griffith"] .hero-art{color:#d9baff;text-shadow:0 0 14px #8a53d6}
 .hero-panel[data-hero="frieren"] .hero-art{color:#f0d18a;text-shadow:0 0 14px #c6a25e}
 .hero-panel[data-hero="nezuko"] .hero-art{color:#b9ee93;text-shadow:0 0 14px #65b86d}
+
+.hero-panel.skill-active{animation:queen-skill-awaken .85s cubic-bezier(.16,.78,.2,1);box-shadow:0 0 0 1px var(--accent),0 0 34px var(--accent-soft),inset 0 0 30px var(--accent-soft)}
+.hero-panel.skill-active .hero-art{animation:queen-sigil-pulse .85s ease-out}
+@keyframes queen-skill-awaken{0%{transform:scale(.985);filter:brightness(1)}35%{transform:scale(1.012);filter:brightness(1.7)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes queen-sigil-pulse{0%{transform:scale(.8) rotate(-12deg);filter:brightness(1)}55%{transform:scale(1.2) rotate(12deg);filter:brightness(2)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.hero-panel.skill-active,.hero-panel.skill-active .hero-art{animation:none}}
