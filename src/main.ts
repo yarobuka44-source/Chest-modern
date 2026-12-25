@@ -85,7 +85,7 @@ function queueBotMove(){
       if(alternative)move={from:alternative.from,to:alternative.to,...(alternative.promotion?{promotion:alternative.promotion}:{})};
      }
     }
-    const moving=game.get(move.from as Square),captured=game.get(move.to as Square);
+    const moving=game.get(move.from as Square),captured=game.get(move.to as Square),botCharged=gameMode==='battle'&&moving?.type==='q'&&battleState.nextQueenCaptureBonus.b;
     const result=game.move(move);
     if(moving&&gameMode==='battle'){
      const defender='w' as const;
@@ -93,8 +93,8 @@ function queueBotMove(){
      const threatened=queen&&game.isAttacked(queen,'b')?defender:undefined;
      battleState=applyQueenPassive(battleState,hero,'b',moving.type,result.captured??captured?.type,threatened);
     }
-    notice=result.captured?describeCapture({kind:'capture',empowered:false,piece:pieceNames[result.captured],style:current().name,detail:current().capture}):'YARO BOT moved.';
-    effectClass=result.captured?'capture':'';
+    notice=result.captured?describeCapture({kind:'capture',empowered:!!botCharged,piece:pieceNames[result.captured],style:current().name,detail:current().capture}):'YARO BOT moved.';
+    effectClass=result.captured?(botCharged?'empowered ability-q':'capture'):'';
     selected=null;targets=[];last={from:move.from as Square,to:move.to as Square};lastCapture=!!result.captured;
    }
   }catch{notice='YARO BOT could not complete its move.'}
