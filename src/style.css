@@ -29,3 +29,17 @@
 .shell[data-style="demon-slayer"] .toast.empowered{background:linear-gradient(100deg,#9b4a2633,#e6ad5c22);border-color:#d9a35f}
 .shell[data-style="celestial"] .toast.empowered{background:linear-gradient(100deg,#657ac955,#dce5ff22);border-color:#b8c8ff;box-shadow:0 0 22px #aabaff55}
 .shell[data-style="cyberpunk"] .toast.empowered{background:linear-gradient(100deg,#167d7d66,#63e6d522);border-color:#63e6d5;box-shadow:0 0 18px #42e8d055}
+
+/* Lightweight CSS arenas: no image downloads, canvas, or continuous animation. */
+.arena-scene{position:relative;overflow:hidden;isolation:isolate}
+.arena-scene:before,.arena-scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.arena-scene[data-arena="demon-slayer"]{background:linear-gradient(180deg,#18221eaa,#291d1acc),radial-gradient(ellipse at 75% 15%,#c77a3d77,transparent 42%),linear-gradient(90deg,#18251f,#493326 52%,#1b2924)}
+.arena-scene[data-arena="demon-slayer"]:before{opacity:.55;background:repeating-linear-gradient(90deg,transparent 0 13%,#101a17 13.4% 14%,transparent 14.4% 22%),linear-gradient(0deg,#111b18 0 17%,transparent 58%)}
+.arena-scene[data-arena="demon-slayer"]:after{background:radial-gradient(ellipse at 80% 10%,#e7a45a55,transparent 22%),radial-gradient(circle at 23% 38%,#c64e3655 0 2px,transparent 3px),radial-gradient(circle at 39% 21%,#c64e3655 0 2px,transparent 3px)}
+.arena-scene[data-arena="celestial"]{background:radial-gradient(ellipse at 65% 0%,#7887c966,transparent 46%),linear-gradient(145deg,#141b31,#303451 55%,#111728)}
+.arena-scene[data-arena="celestial"]:before{opacity:.8;background:radial-gradient(circle at 15% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 34% 68%,#dbe3ff 0 1px,transparent 2px),radial-gradient(circle at 74% 34%,#fff 0 1px,transparent 2px),radial-gradient(circle at 88% 72%,#c8d6ff 0 1px,transparent 2px),radial-gradient(circle at 56% 17%,#fff 0 1px,transparent 2px)}
+.arena-scene[data-arena="celestial"]:after{inset:auto 10% -48px auto;width:150px;height:150px;border:1px solid #c9d5ff66;border-radius:50%;box-shadow:0 0 0 16px #c9d5ff0b,0 0 0 32px #c9d5ff0b}
+.arena-scene[data-arena="cyberpunk"]{background:linear-gradient(180deg,#10242a,#10202a 48%,#0c171f),radial-gradient(ellipse at 75% 20%,#37cdb755,transparent 44%)}
+.arena-scene[data-arena="cyberpunk"]:before{opacity:.42;background:repeating-linear-gradient(90deg,transparent 0 24px,#4be4d522 25px 26px),repeating-linear-gradient(0deg,transparent 0 18px,#4be4d51c 19px 20px);transform:perspective(100px) rotateX(10deg) scale(1.2)}
+.arena-scene[data-arena="cyberpunk"]:after{background:linear-gradient(90deg,transparent 0 68%,#49e8d522 68.5% 69%,transparent 69.5%),linear-gradient(0deg,transparent 0 78%,#49e8d51c 79% 80%,transparent 81%)}
+.scene-copy,.scene-motif{position:relative;z-index:1}
