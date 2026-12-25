@@ -11,7 +11,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Six visual themes: Breathing Forms, Astral Covenant, Neon Circuit, Abyssal Archive, Imperial Atelier and Verdant Spirit.
 - Theme-specific CSS arenas, board palettes, materials, ornaments, passive details and active capture effects for all six recognizable chess-piece silhouettes.
 - Six Battle Queen identities with original crown emblems: Mahoraga, Saitama, Motoko Kusanagi, Griffith, Frieren and Nezuko Kamado. Each has a distinct passive trigger and named active skill.
-- Battle Mode skills can block one Queen capture attempt; Saitama charges a stronger next Queen capture. Battle Mode keeps ordinary piece movement, check and turn order intact, but adds a one-use capture guard. Classic Mode has no such effects.
+- Battle Queen skills: Mahoraga's Adaptation Guard and Griffith's Eclipse Guard block one capture attempt against the Queen; Saitama charges her next capture; Motoko overclocks her next Queen move; Frieren empowers the next non-Queen move; Nezuko empowers the next allied pawn-loss trigger. Passive energy gains are tied to each character's own trigger. Battle Mode keeps ordinary piece movement, check and turn order intact. Classic Mode has none of these effects.
 - Theme-specific, lightweight capture cinematics, charged-skill feedback and character aura effects.
 - Automated chess-rule, style and ability tests; CI runs a full dependency audit, tests and production build.
 
@@ -55,7 +55,7 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 1. Keep traditional King, Queen, Rook, Bishop, Knight and Pawn silhouettes recognizable.
 2. Styles change material, engraving, trim, color, aura and effects—not the identity of the chess piece.
 3. Each style owns its arena and its six individual passive/active ability concepts.
-4. Classic chess is the complete current ruleset. Style abilities are visual-only; any future tactical ability-battle ruleset must be a separate, explicitly selected mode.
+4. Classic Mode must always preserve official chess rules. Tactical Queen powers are available only after the player explicitly selects Battle Mode.
 5. Keep effects brief and mobile-performance aware; avoid heavyweight animation dependencies.
 
 ## Development roadmap
@@ -74,4 +74,4 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Move history and pawn promotion choices
 - [x] Live status announcements, screen-reader square labels, visible check indicator and reduced-motion support
 - [x] Installable PWA manifest, original app icon and offline shell caching
-- Future expansion: matchmaking, spectator mode, more Battle Queen characters and additional tactical skills.
+- Future expansion: matchmaking, spectator mode, more Battle Queen characters, additional skill effects and improved connection recovery.
