@@ -5,13 +5,14 @@ export class FriendRoom {
  private connection:DataConnection|null=null;
  private listeners=new Set<(message:RoomMessage)=>void>();
  private stateListeners=new Set<(state:{status:string;code:string})=>void>();
- constructor(){this.peer=new Peer();}
+ private opened=false;
+ constructor(){this.peer=new Peer();this.peer.on('open',()=>{this.opened=true;this.emitState('ready',this.peer.id)});this.peer.on('error',error=>this.emitState(error.type==='peer-unavailable'?'not-found':'error',''));this.peer.on('connection',conn=>this.attach(conn));}
  onMessage(listener:(message:RoomMessage)=>void){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
- onState(listener:(state:{status:string;code:string})=>void){this.stateListeners.add(listener);listener({status:'connecting',code:''});this.peer.on('open',id=>this.emitState('ready',id.slice(-6).toUpperCase()));this.peer.on('error',error=>this.emitState(error.type==='peer-unavailable'?'not-found':'error',''));this.peer.on('connection',conn=>this.attach(conn));}
+ onState(listener:(state:{status:string;code:string})=>void){this.stateListeners.add(listener);listener({status:this.opened?'ready':'connecting',code:this.opened?this.peer.id:''});return()=>this.stateListeners.delete(listener);}
  private emitState(status:string,code:string){for(const fn of this.stateListeners)fn({status,code});}
- private attach(conn:DataConnection){this.connection=conn;conn.on('open',()=>this.emitState('connected',this.peer.id.slice(-6).toUpperCase()));conn.on('data',data=>{if(data&&typeof data==='object')for(const fn of this.listeners)fn(data as RoomMessage)});conn.on('close',()=>{this.connection=null;this.emitState('disconnected','')});}
- createRoom(fen:string,mode:'classic'|'battle'){this.peer.on('open',()=>{});this.emitState('waiting',this.peer.id.slice(-6).toUpperCase());}
- joinRoom(code:string){const target=code.trim().toLowerCase();if(!target)throw new Error('Enter your friend room code.');const conn=this.peer.connect(target,{reliable:true});this.attach(conn);}
+ private attach(conn:DataConnection){this.connection=conn;conn.on('open',()=>this.emitState('connected',this.peer.id));conn.on('data',data=>{if(data&&typeof data==='object')for(const fn of this.listeners)fn(data as RoomMessage)});conn.on('close',()=>{this.connection=null;this.emitState('disconnected','')});}
+ createRoom(){if(this.opened)this.emitState('waiting',this.peer.id);else this.peer.once('open',()=>this.emitState('waiting',this.peer.id));}
+ joinRoom(peerId:string){const target=peerId.trim();if(!target)throw new Error('Enter your friend room code.');const conn=this.peer.connect(target,{reliable:true});this.attach(conn);}
  send(message:RoomMessage){if(this.connection?.open)this.connection.send(message);}
  close(){this.connection?.close();this.peer.destroy();this.listeners.clear();this.stateListeners.clear();}
 }
