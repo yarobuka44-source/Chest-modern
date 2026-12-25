@@ -11,5 +11,6 @@ describe('original vector chessmen',()=>{
  it('adds a distinct engraving for each visual style',()=>{
   for(const piece of pieces){const variants=['demon-slayer','celestial','cyberpunk','abyssal','imperial','verdant'].map(style=>pieceSvg(piece,style));expect(new Set(variants).size).toBe(6)}
  });
+ it('gives every Battle Queen a unique character mark without replacing her chess silhouette',()=>{const heroes=['mahoraga','saitama','motoko','griffith','frieren','nezuko'];const variants=heroes.map(hero=>pieceSvg('q','demon-slayer',hero));expect(new Set(variants).size).toBe(heroes.length);for(const svg of variants){expect(svg).toContain('<path');expect(svg).toContain('viewBox="0 0 100 100"')}expect(pieceSvg('r','demon-slayer','mahoraga')).toBe(pieceSvg('r','demon-slayer','saitama'))});
  it('falls back to the default engraving for unknown styles',()=>expect(pieceSvg('k','unknown')).toBe(pieceSvg('k','demon-slayer')));
 });
