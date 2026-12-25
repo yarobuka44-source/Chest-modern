@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "YARO CHESS — Multiverse Chess",
+  "short_name": "YARO CHESS",
+  "description": "Classic chess with original multiverse styles.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "icons": [
+    {"src": "/icons/yaro-chess.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
