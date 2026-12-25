@@ -22,6 +22,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 npm install
 npm test
 npm run build
+npm run smoke
 npm run dev
 ```
 
@@ -38,9 +39,10 @@ cd Chest-modern
 npm install
 npm test
 npm run build
+npm run smoke
 npm run preview
 ```
-Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux process running while playing. In Chrome, use **Install app** or **Add to Home screen** from the browser menu when offered. The offline shell is cached after the first successful app load. If you already cloned the project, use `cd ~/Chest-modern && git pull --ff-only && npm install && npm test && npm run build && npm run preview` instead of cloning again.
+Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux process running while playing. In Chrome, use **Install app** or **Add to Home screen** from the browser menu when offered. The offline shell is cached after the first successful app load. If you already cloned the project, use `cd ~/Chest-modern && git pull --ff-only && npm install && npm test && npm run build && npm run smoke && npm run preview` instead of cloning again.
 
 ## Design rules
 1. Keep traditional King, Queen, Rook, Bishop, Knight and Pawn silhouettes recognizable.
