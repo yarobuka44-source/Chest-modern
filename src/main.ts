@@ -5,6 +5,7 @@ import type { PieceCode } from './styles/types';
 import { activateStyleAbility,consumeCaptureCharge,createAbilityState,pieceNames } from './engine/abilities';
 import type { AbilityState } from './engine/abilities';
 import { describeCapture } from './engine/effects';
+import { describeGameStatus } from './engine/game-status';
 import type { ChessStyle } from './styles/types';
 import { pieceSvg } from './styles/pieces';
 const game=new Chess();
@@ -18,7 +19,7 @@ try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const data=JSON.pars
 const saveGame=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({pgn:game.pgn(),styleId,flipped,abilities,abilityHistory}))}catch{}};
 const current=():ChessStyle=>getStyle(styleId),square=(r:number,c:number):Square=>`${files[c]}${8-r}` as Square;
 function render(){
- const style=current(),board=game.board(),turn=game.turn()==='w'?'White':'Black',ability=abilities[game.turn()],checkSquare=game.isCheck()?game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='k'&&piece.color===game.turn()?square(r,c):null)).find(Boolean):null,status=game.isCheckmate()?`Checkmate — ${turn==='White'?'Black':'White'} wins`:game.isStalemate()?'Stalemate':game.isInsufficientMaterial()?'Draw · insufficient material':game.isThreefoldRepetition()?'Draw · threefold repetition':game.isDrawByFiftyMoves()?'Draw · fifty-move rule':game.isCheck()?`${turn} is in check!`:`${turn} to move`,rows=flipped?[...board].reverse().map(row=>[...row].reverse()):board;
+ const style=current(),board=game.board(),turn=game.turn()==='w'?'White':'Black',ability=abilities[game.turn()],checkSquare=game.isCheck()?game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='k'&&piece.color===game.turn()?square(r,c):null)).find(Boolean):null,status=describeGameStatus({checkmate:game.isCheckmate(),winner:turn==='White'?'Black':'White',stalemate:game.isStalemate(),insufficientMaterial:game.isInsufficientMaterial(),threefoldRepetition:game.isThreefoldRepetition(),fiftyMoveRule:game.isDrawByFiftyMoves(),inCheck:game.isCheck(),turn}),rows=flipped?[...board].reverse().map(row=>[...row].reverse()):board;
  root.innerHTML=`<main class="shell" data-style="${style.id}" style="--accent:${style.accent};--accent-soft:${style.accentSoft};--light:${style.boardLight};--dark:${style.boardDark};--frame:${style.frame};--surface:${style.surface}">
  <header class="top"><div class="brand-mark">Y</div><div><small>MULTIVERSE CHESS</small><h1>YARO <b>CHESS</b></h1></div><span class="online">● LOCAL PLAY</span></header>
  <section class="intro"><div><small>STYLE COLLECTION · ${String(styles.findIndex(s=>s.id===style.id)+1).padStart(2,'0')}</small><h2>${style.name}</h2><p>${style.subtitle}</p></div><select id="style-select" aria-label="Choose chess style">${styles.map(s=>`<option value="${s.id}" ${s.id===style.id?'selected':''}>${s.name}</option>`).join('')}</select></section>
