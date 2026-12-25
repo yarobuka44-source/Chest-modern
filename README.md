@@ -5,7 +5,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 ## Current implementation
 - Legal chess movement, captures, check/checkmate/draw detection through chess.js.
 - Responsive local two-player board with new game, undo and board flip.
-- Three initial visual themes: Breathing Forms, Astral Covenant and Neon Circuit.
+- Six visual themes: Breathing Forms, Astral Covenant, Neon Circuit, Abyssal Archive, Imperial Atelier and Verdant Spirit.
 - Theme-specific CSS arenas, board palettes, materials, ornaments, passive details and active capture effects for all six recognizable chess-piece silhouettes.
 - Independent White/Black ability charges with six piece-specific passive visual forms and active capture effects per theme. The current ability layer is cosmetic and never changes legal chess moves, turn order or check rules.
 - Automated chess-rule, style and ability tests; CI runs a full dependency audit, tests and production build.
@@ -51,12 +51,12 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 
 ## Development roadmap
 - [x] Mobile-first playable classic chess foundation
-- [x] Three theme data sets and individual ability concepts for six piece types
+- [x] Six theme data sets and individual ability concepts for six piece types
 - [x] Ability charge and capture-effect foundation
 - [x] Automated rule/style tests and CI workflow
 - [x] Original custom SVG piece artwork that retains classic silhouettes and style-specific engravings
-- [x] Six piece-specific passive visuals and active capture signatures across all three themes
-- [x] Three distinct lightweight CSS arenas, capture bursts and skill-charge feedback
+- [x] Six piece-specific passive visuals and active capture signatures across all six themes
+- [x] Six distinct lightweight CSS arenas, capture bursts and skill-charge feedback
 - [x] Local game/theme save and restore
 - [x] PGN import and export
 - [x] Move history and pawn promotion choices
