@@ -24,11 +24,18 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
- event.respondWith(caches.match(request).then(cached=>{
-  const network=fetch(request).then(response=>{
-   if(!response.ok)return response;
-   return caches.open(CACHE).then(cache=>cache.put(request,response.clone())).then(()=>response);
-  }).catch(()=>cached||new Response('YARO CHESS is offline and this resource is not cached.',{status:503,statusText:'Offline'}));
-  return cached||network;
- }));
+ event.respondWith((async()=>{
+  const cached=await caches.match(request);
+  if(cached)return cached;
+  try{
+   const response=await fetch(request);
+   if(response.ok){
+    const cache=await caches.open(CACHE);
+    await cache.put(request,response.clone());
+   }
+   return response;
+  }catch{
+   return new Response('YARO CHESS is offline and this resource is not cached.',{status:503,statusText:'Offline'});
+  }
+ })());
 });
