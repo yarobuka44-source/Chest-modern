@@ -36,7 +36,7 @@ function render(){
  saveGame();
 }
 function move(to:Square){
- if(selected&&targets.includes(to)){const captured=game.get(to),result=game.move({from:selected,to,promotion:'q'});if(result){last={from:selected,to};lastCapture=!!captured;if(captured){const consumed=consumeCaptureCharge(ability);ability=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[captured.type],style:styleId});effectClass=consumed.empowered?'empowered':'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();return}}
+ if(selected&&targets.includes(to)){const captured=game.get(to),moving=game.get(selected);let promotion:'q'|'r'|'b'|'n'='q';if(moving?.type==='p'&&(to[1]==='8'||to[1]==='1')){const answer=window.prompt('Promote pawn to Q (Queen), R (Rook), B (Bishop), or N (Knight):','Q');if(answer===null)return;const choice=answer.trim().toLowerCase();promotion=(['q','r','b','n'].includes(choice)?choice:'q') as 'q'|'r'|'b'|'n'}const result=game.move({from:selected,to,promotion});if(result){last={from:selected,to};lastCapture=!!captured;if(captured){const consumed=consumeCaptureCharge(ability);ability=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[captured.type],style:styleId});effectClass=consumed.empowered?'empowered':'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();return}}
  const piece=game.get(to);if(piece&&piece.color===game.turn()){selected=to;targets=game.moves({square:to,verbose:true}).map(m=>m.to)}else{selected=null;targets=[]}notice='';effectClass='';lastCapture=false;render();
 }
 render();
