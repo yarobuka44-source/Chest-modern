@@ -85,16 +85,16 @@ function queueBotMove(){
       if(alternative)move={from:alternative.from,to:alternative.to,...(alternative.promotion?{promotion:alternative.promotion}:{})};
      }
     }
-    const moving=game.get(move.from as Square),captured=game.get(move.to as Square),botCharged=gameMode==='battle'&&moving?.type==='q'&&battleState.nextQueenCaptureBonus.b;
+    const moving=game.get(move.from as Square),captured=game.get(move.to as Square),botCharged=gameMode==='battle'&&moving?.type==='q'&&battleState.nextQueenCaptureBonus.b,botBoost=gameMode==='battle'&&((botHero.id==='motoko'&&moving?.type==='q'&&battleState.nextQueenMoveBonus.b)||(botHero.id==='frieren'&&moving?.type!=='q'&&battleState.nextOtherMoveBonus.b)||(botHero.id==='nezuko'&&captured?.type==='p'&&battleState.nextPawnCaptureBonus.w));
     const result=game.move(move);
     if(moving&&gameMode==='battle'){
      const defender='w' as const;
      const queen=game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='q'&&piece.color===defender?square(r,c):null)).find(Boolean);
      const threatened=queen&&game.isAttacked(queen,'b')?defender:undefined;
-     battleState=applyQueenPassive(battleState,hero,'b',moving.type,result.captured??captured?.type,threatened);
+     battleState=applyQueenPassive(battleState,botHero,'b',moving.type,result.captured??captured?.type,threatened);
     }
     notice=result.captured?describeCapture({kind:'capture',empowered:!!botCharged,piece:pieceNames[result.captured],style:current().name,detail:current().capture}):'YARO BOT moved.';
-    effectClass=result.captured?(botCharged?'empowered ability-q':'capture'):'';
+    if(botCharged)notice+=' · Serious Punch empowered the capture.';else if(botBoost)notice+=' · '+botHero.skill+' passive bonus activated.';effectClass=result.captured?(botCharged?'empowered ability-q':'capture'):botBoost?'ability-ready':'';
     selected=null;targets=[];last={from:move.from as Square,to:move.to as Square};lastCapture=!!result.captured;
    }
   }catch{notice='YARO BOT could not complete its move.'}
