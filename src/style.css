@@ -89,3 +89,18 @@
 .piece.passive-active.piece-b:before{border-style:dashed;border-radius:50%;inset:8% 15%}
 .piece.passive-active.piece-n:before{border-radius:55% 25% 35% 25%;transform:rotate(-12deg)}
 .piece.passive-active.piece-p:before{border-radius:50%;inset:18%}
+
+/* Short, theme-specific capture cinematics: one-shot CSS, no canvas or runtime loop. */
+.cell.capture-hit{isolation:isolate}
+.cell.capture-hit:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;animation:capture-flash .46s ease-out both}
+.shell[data-style="demon-slayer"] .cell.capture-hit:before{background:radial-gradient(circle at 50% 50%,#fff5cf 0 4%,#ffb45caa 12%,transparent 48%),repeating-conic-gradient(from 12deg at 50% 50%,#f7bd6b99 0 3deg,transparent 3deg 30deg);mix-blend-mode:screen}
+.shell[data-style="celestial"] .cell.capture-hit:before{background:radial-gradient(circle at 50% 50%,#fff 0 3%,#c8d8ffbb 12%,transparent 48%),radial-gradient(circle at 20% 28%,#fff 0 2px,transparent 3px),radial-gradient(circle at 78% 32%,#fff 0 2px,transparent 3px),radial-gradient(circle at 68% 78%,#dce5ff 0 2px,transparent 3px);mix-blend-mode:screen}
+.shell[data-style="cyberpunk"] .cell.capture-hit:before{background:repeating-linear-gradient(0deg,transparent 0 5px,#70fff0bb 6px 7px,transparent 8px 12px),linear-gradient(90deg,transparent,#43e9d655,transparent);mix-blend-mode:screen}
+.cell.capture-hit.empowered-hit:before{animation-duration:.68s;filter:brightness(1.4)}
+@keyframes capture-flash{0%{opacity:0;transform:scale(.55)}22%{opacity:.95}100%{opacity:0;transform:scale(1.18)}}
+.toast.ability-ready{animation:charge-pulse .42s ease-out both}
+.shell[data-style="demon-slayer"] .toast.ability-ready{background:linear-gradient(100deg,#d56a3033,#d9a35f12);box-shadow:inset 3px 0 #d9a35f}
+.shell[data-style="celestial"] .toast.ability-ready{background:radial-gradient(ellipse at 15% 50%,#b8c8ff55,transparent 65%);box-shadow:inset 3px 0 #b8c8ff}
+.shell[data-style="cyberpunk"] .toast.ability-ready{background:repeating-linear-gradient(0deg,#63e6d51a 0 1px,transparent 1px 5px);box-shadow:inset 3px 0 #63e6d5}
+@keyframes charge-pulse{0%{opacity:.3;transform:scale(.985)}55%{opacity:1;transform:scale(1.01)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cell.capture-hit:before,.toast.ability-ready{animation:none!important;opacity:.35}}
