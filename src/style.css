@@ -257,3 +257,7 @@ button:disabled{cursor:not-allowed}
 @keyframes frieren-impact{0%{transform:scale(.5) rotate(-20deg);opacity:0}35%{opacity:1}100%{transform:scale(1.4) rotate(30deg);opacity:0}}
 @keyframes nezuko-impact{0%{transform:scale(.3) rotate(-12deg);opacity:0}30%{opacity:1}100%{transform:scale(1.35) rotate(12deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.shell[data-mode="battle"] .board[data-hero] .cell.capture-hit:before{animation:none!important;opacity:.35}}
+
+/* Keep each Queen's character sigil visibly pinned to her crown on small screens. */
+.shell[data-mode="battle"] .piece[class*="queen-"]{position:relative;display:inline-block}
+.shell[data-mode="battle"] .piece[class*="queen-"]::after{position:absolute;right:-.28em;top:-.22em;z-index:3;line-height:1;text-shadow:0 1px 4px #000,0 0 7px var(--accent);pointer-events:none}
