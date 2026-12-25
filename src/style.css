@@ -60,3 +60,11 @@
 .piece.black .piece-svg{filter:drop-shadow(0 1px 1px #e1d4b5)}
 .gallery-piece{display:block;width:38px;height:38px;color:var(--accent)}
 .gallery-piece .piece-svg{width:100%;height:100%;fill:currentColor;stroke:var(--accent);stroke-width:2}
+
+/* Capture ripples carry the selected chessman's individual skill signature. */
+.capture-hit.ability-k:after{border-width:4px;box-shadow:0 0 18px var(--accent),inset 0 0 10px var(--accent-soft)}
+.capture-hit.ability-q:after{border-style:double;border-width:5px;transform:scale(1.25)}
+.capture-hit.ability-r:after{border-radius:5px;border-width:5px}
+.capture-hit.ability-b:after{border-style:dashed;transform:rotate(45deg) scale(1.2)}
+.capture-hit.ability-n:after{border-radius:18%}
+.capture-hit.ability-p:after{inset:18%;border-width:1px}
