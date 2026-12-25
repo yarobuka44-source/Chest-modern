@@ -6,8 +6,7 @@ import { activateStyleAbility,consumeCaptureCharge,createAbilityState,pieceNames
 import { describeCapture } from './engine/effects';
 import type { ChessStyle } from './styles/types';
 const game=new Chess();
-const root=document.querySelector<HTMLDivElement>('#app');
-if(!root)throw new Error('YARO CHESS app root is missing');
+const root=document.querySelector<HTMLDivElement>('#app') ?? (()=>{throw new Error('YARO CHESS app root is missing')})();
 let selected:Square|null=null,targets:Square[]=[],last:{from:Square;to:Square}|null=null,lastCapture=false,flipped=false,styleId='demon-slayer',ability=createAbilityState(),notice='',effectClass='';
 const files='abcdefgh',glyph:Record<string,string>={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 const STORAGE_KEY='yaro-chess-save-v1';
