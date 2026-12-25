@@ -107,3 +107,24 @@
 
 .ability-hint{display:block;color:#8f938b;font-size:9px;line-height:1.4;margin-top:2px}
 .ability-panel select:disabled{opacity:.5}
+
+
+/* New multiverse arenas: lightweight layered gradients, no external art assets. */
+.arena-scene[data-arena="abyssal"]{background:radial-gradient(ellipse at 72% 15%,#8d5ca866,transparent 38%),linear-gradient(145deg,#251a30,#17131e 58%,#302039)}
+.arena-scene[data-arena="abyssal"]:before{opacity:.65;background:radial-gradient(circle at 18% 25%,#e2c7ff 0 1px,transparent 2px),radial-gradient(circle at 42% 68%,#b58ad8 0 1px,transparent 2px),radial-gradient(circle at 82% 38%,#e2c7ff 0 1px,transparent 2px),repeating-linear-gradient(135deg,transparent 0 24px,#b58ad811 25px 26px)}
+.arena-scene[data-arena="abyssal"]:after{inset:auto 12% -56px auto;width:170px;height:170px;border:1px solid #b58ad866;border-radius:50%;box-shadow:0 0 0 15px #b58ad811,0 0 0 31px #b58ad80b}
+.arena-scene[data-arena="imperial"]{background:linear-gradient(120deg,#342719,#59432c 48%,#211b16),radial-gradient(ellipse at 70% 0%,#e0bd7566,transparent 42%)}
+.arena-scene[data-arena="imperial"]:before{opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 18%,#e1c17b22 18.5% 19%,transparent 19.5% 36%),linear-gradient(0deg,#211a13 0 13%,transparent 70%)}
+.arena-scene[data-arena="imperial"]:after{inset:12% 8%;border:1px solid #d6b56f55;box-shadow:inset 0 0 0 7px #d6b56f12,0 0 18px #d6b56f18}
+.arena-scene[data-arena="verdant"]{background:radial-gradient(ellipse at 75% 0%,#8acb7b55,transparent 42%),linear-gradient(145deg,#14251a,#263f2c 55%,#111d16)}
+.arena-scene[data-arena="verdant"]:before{opacity:.65;background:repeating-linear-gradient(115deg,transparent 0 18px,#91c78c12 19px 20px),radial-gradient(ellipse at 20% 100%,#91c78c33,transparent 52%)}
+.arena-scene[data-arena="verdant"]:after{background:radial-gradient(ellipse at 80% 15%,#d5efaa55,transparent 20%),radial-gradient(ellipse at 12% 72%,#91c78c33,transparent 28%)}
+.shell[data-style="abyssal"] .toast.capture{background:linear-gradient(100deg,#8d5ca844,#b58ad81a);border-color:#b58ad8}
+.shell[data-style="imperial"] .toast.capture{background:linear-gradient(100deg,#9b754444,#d6b56f1a);border-color:#d6b56f}
+.shell[data-style="verdant"] .toast.capture{background:linear-gradient(100deg,#467b4c55,#91c78c1a);border-color:#91c78c}
+.shell[data-style="abyssal"] .cell.capture-hit:before{background:radial-gradient(circle,#f3ddff 0 3%,#b58ad8bb 14%,transparent 50%),repeating-conic-gradient(#b58ad866 0 3deg,transparent 3deg 30deg);mix-blend-mode:screen}
+.shell[data-style="imperial"] .cell.capture-hit:before{background:radial-gradient(circle,#fff4d2 0 3%,#d6b56fbb 14%,transparent 50%),linear-gradient(45deg,transparent 40%,#f6d99488 50%,transparent 60%);mix-blend-mode:screen}
+.shell[data-style="verdant"] .cell.capture-hit:before{background:radial-gradient(circle,#e3ffd9 0 3%,#91c78cbb 14%,transparent 50%),radial-gradient(ellipse at 25% 25%,#d4f6a9 0 2px,transparent 3px),radial-gradient(ellipse at 72% 68%,#d4f6a9 0 2px,transparent 3px);mix-blend-mode:screen}
+.shell[data-style="abyssal"] .toast.empowered{background:linear-gradient(100deg,#8d5ca855,#251a30);border-color:#b58ad8;box-shadow:0 0 22px #b58ad855}
+.shell[data-style="imperial"] .toast.empowered{background:linear-gradient(100deg,#9b754455,#342719);border-color:#d6b56f;box-shadow:0 0 18px #d6b56f44}
+.shell[data-style="verdant"] .toast.empowered{background:linear-gradient(100deg,#467b4c66,#172b1c);border-color:#91c78c;box-shadow:0 0 18px #91c78c44}
