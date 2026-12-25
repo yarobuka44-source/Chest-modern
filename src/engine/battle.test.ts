@@ -1,0 +1,9 @@
+import {describe,it,expect} from 'vitest';
+import {createBattleState,activateQueenSkill,blockGuardedQueenCapture,onQueenCapture} from './battle';
+import {getStyle} from '../styles/catalog';
+import {getQueenHero} from './queen-heroes';
+describe('Battle Mode queen abilities',()=>{
+ it('keeps skills disabled in Classic Mode',()=>{const result=activateQueenSkill(createBattleState(false),'w',getQueenHero(getStyle('demon-slayer')));expect(result.ok).toBe(false)});
+ it('activates a Queen guard using energy and blocks one capture',()=>{const hero=getQueenHero(getStyle('demon-slayer'));const activated=activateQueenSkill(createBattleState(true),'w',hero);expect(activated.ok).toBe(true);expect(activated.state.energy.w).toBe(1);const blocked=blockGuardedQueenCapture(activated.state,'w');expect(blocked.blocked).toBe(true);expect(blockGuardedQueenCapture(blocked.state,'w').blocked).toBe(false)});
+ it('restores energy after a Queen capture up to the cap',()=>{const state={...createBattleState(true),energy:{w:5,b:0}};expect(onQueenCapture(state,'w').energy.w).toBe(5);expect(onQueenCapture(state,'b').energy.b).toBe(1)});
+});
