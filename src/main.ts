@@ -87,12 +87,13 @@ function queueBotMove(){
    }
    if(move){
     const target=game.get(move.to as Square);
-    if(gameMode==='battle'&&target?.type==='q'&&battleState.queenGuard[target.color]>0&&game.moves({verbose:true}).length>1){
-     const guard=blockGuardedQueenCapture(battleState,target.color);
+    if(gameMode==='battle'&&target?.type==='q'&&battleState.queenGuard[target.color]>0){
+     const guardedSquare=move.to,guard=blockGuardedQueenCapture(battleState,target.color);
      if(guard.blocked){
       battleState=guard.state;
-      const alternative=game.moves({verbose:true}).find(candidate=>{const piece=game.get(candidate.to);return !(piece?.type==='q'&&battleState.queenGuard[piece.color]>0)});
+      const alternative=game.moves({verbose:true}).find(candidate=>candidate.to!==guardedSquare);
       if(alternative)move={from:alternative.from,to:alternative.to,...(alternative.promotion?{promotion:alternative.promotion}:{})};
+      else {notice='YARO BOT: Queen guard blocked the only capture. Choose another legal move.';effectClass='empowered';botThinking=false;render();return}
      }
     }
     const moving=game.get(move.from as Square),captured=game.get(move.to as Square),botCharged=gameMode==='battle'&&moving?.type==='q'&&battleState.nextQueenCaptureBonus.b,botBoost=gameMode==='battle'&&((botHero.id==='motoko'&&moving?.type==='q'&&battleState.nextQueenMoveBonus.b)||(botHero.id==='frieren'&&moving?.type!=='q'&&battleState.nextOtherMoveBonus.b)||(botHero.id==='nezuko'&&captured?.type==='p'&&battleState.nextPawnCaptureBonus.w));
