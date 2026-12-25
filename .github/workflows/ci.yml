@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: yaro-chess-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -16,5 +19,6 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - run: npm audit --omit=dev
       - run: npm test
       - run: npm run build
