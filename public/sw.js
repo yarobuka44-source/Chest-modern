@@ -26,8 +26,8 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
  event.respondWith(caches.match(request).then(cached=>{
   const network=fetch(request).then(response=>{
-   if(response.ok){const copy=response.clone();void caches.open(CACHE).then(cache=>cache.put(request,copy))}
-   return response;
+   if(!response.ok)return response;
+   return caches.open(CACHE).then(cache=>cache.put(request,response.clone())).then(()=>response);
   }).catch(()=>cached);
   return cached||network;
  }));
