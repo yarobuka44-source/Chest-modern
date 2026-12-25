@@ -14,7 +14,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-npm run preview -- --host 127.0.0.1 --port "$PORT" --strictPort >"$TMP_DIR/preview.log" 2>&1 &
+npm run preview -- --port "$PORT" --strictPort >"$TMP_DIR/preview.log" 2>&1 &
 SERVER_PID=$!
 
 READY=0
