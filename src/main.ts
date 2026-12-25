@@ -10,7 +10,7 @@ import type { ChessStyle } from './styles/types';
 import { pieceSvg } from './styles/pieces';
 let game=new Chess();
 const root=document.querySelector<HTMLDivElement>('#app') ?? (()=>{throw new Error('YARO CHESS app root is missing')})();
-let selected:Square|null=null,targets:Square[]=[],last:{from:Square;to:Square}|null=null,lastCapture=false,flipped=false,styleId='demon-slayer',abilities={w:createAbilityState(),b:createAbilityState()},notice='',effectClass='';
+let selected:Square|null=null,targets:Square[]=[],last:{from:Square;to:Square}|null=null,lastCapture=false,flipped=false,styleId='demon-slayer',abilities={w:createAbilityState(),b:createAbilityState()},notice='',effectClass='',promotionPending=false;
 const abilityHistory:{w:AbilityState;b:AbilityState}[]=[];
 const files='abcdefgh';
 const STORAGE_KEY='yaro-chess-save-v1';
@@ -46,7 +46,7 @@ function choosePromotion():Promise<'q'|'r'|'b'|'n'|null>{
   const dialog=document.createElement('dialog');
   dialog.className='promotion-dialog';dialog.style.setProperty('--accent',current().accent);dialog.style.setProperty('--accent-soft',current().accentSoft);
   dialog.setAttribute('aria-labelledby','promotion-title');
-  dialog.innerHTML='<h2 id="promotion-title">Promote your pawn</h2><p>Choose the new piece.</p><div class="promotion-options"><button data-promotion="q">♕<span>Queen</span></button><button data-promotion="r">♖<span>Rook</span></button><button data-promotion="b">♗<span>Bishop</span></button><button data-promotion="n">♘<span>Knight</span></button></div><button class="promotion-cancel">Cancel</button>';
+  dialog.innerHTML='<h2 id="promotion-title">Promote your pawn</h2><p>Choose the new piece.</p><div class="promotion-options"><button data-promotion="q" autofocus>♕<span>Queen</span></button><button data-promotion="r">♖<span>Rook</span></button><button data-promotion="b">♗<span>Bishop</span></button><button data-promotion="n">♘<span>Knight</span></button></div><button class="promotion-cancel">Cancel</button>';
   const finish=(choice:'q'|'r'|'b'|'n'|null)=>{if(dialog.open)dialog.close();dialog.remove();resolve(choice)};
   dialog.addEventListener('click',event=>{const target=event.target as HTMLElement;const option=target.closest<HTMLButtonElement>('[data-promotion]');if(option)finish(option.dataset.promotion as 'q'|'r'|'b'|'n');if(target.closest('.promotion-cancel'))finish(null)});
   dialog.addEventListener('cancel',event=>{event.preventDefault();finish(null)});
@@ -54,7 +54,8 @@ function choosePromotion():Promise<'q'|'r'|'b'|'n'|null>{
  });
 }
 async function move(to:Square){
- if(selected&&targets.includes(to)){const captured=game.get(to),moving=game.get(selected);let promotion:'q'|'r'|'b'|'n'='q';if(moving?.type==='p'&&(to[1]==='8'||to[1]==='1')){const choice=await choosePromotion();if(!choice)return;promotion=choice}const abilityBefore={w:{...abilities.w},b:{...abilities.b}};const result=game.move({from:selected,to,promotion});if(result&&moving){abilityHistory.push(abilityBefore);if(abilityHistory.length>500)abilityHistory.shift();last={from:selected,to};lastCapture=!!captured||!!result.captured;if(lastCapture){const capturedType=result.captured??captured?.type??'p';const consumed=consumeCaptureCharge(abilities[moving.color],moving?.type,moving?.color);abilities[moving.color]=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[capturedType],style:current().name,detail:current().capture});effectClass=consumed.empowered?`empowered ability-${abilities[moving.color].piece}`:'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();
+ if(promotionPending)return;
+ if(selected&&targets.includes(to)){const captured=game.get(to),moving=game.get(selected);let promotion:'q'|'r'|'b'|'n'='q';if(moving?.type==='p'&&(to[1]==='8'||to[1]==='1')){promotionPending=true;const choice=await choosePromotion();promotionPending=false;if(!choice)return;promotion=choice}const abilityBefore={w:{...abilities.w},b:{...abilities.b}};const result=game.move({from:selected,to,promotion});if(result&&moving){abilityHistory.push(abilityBefore);if(abilityHistory.length>500)abilityHistory.shift();last={from:selected,to};lastCapture=!!captured||!!result.captured;if(lastCapture){const capturedType=result.captured??captured?.type??'p';const consumed=consumeCaptureCharge(abilities[moving.color],moving?.type,moving?.color);abilities[moving.color]=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[capturedType],style:current().name,detail:current().capture});effectClass=consumed.empowered?`empowered ability-${abilities[moving.color].piece}`:'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();
 return}}
  const piece=game.get(to);if(piece&&piece.color===game.turn()){selected=to;targets=game.moves({square:to,verbose:true}).map(m=>m.to)}else{selected=null;targets=[]}notice='';effectClass='';lastCapture=false;render();
 }
