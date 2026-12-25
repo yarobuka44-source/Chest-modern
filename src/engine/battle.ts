@@ -34,8 +34,9 @@ export function activateQueenSkill(state:BattleModeState,side:'w'|'b',hero:Queen
 }
 export function blockGuardedQueenCapture(state:BattleModeState,defender:'w'|'b'): {state:BattleModeState;blocked:boolean}{
  if(!state.enabled||state.queenGuard[defender]===0)return {state,blocked:false};
- if(state.guardEnergyBonus[defender]&&!state.guardEnergyPaid[defender])return {state:{...gainBattleEnergy(state,defender,1),guardEnergyPaid:{...state.guardEnergyPaid,[defender]:true}},blocked:true};
- return {state,blocked:true};
+ const consumed={...state,queenGuard:{...state.queenGuard,[defender]:0},guardEnergyBonus:{...state.guardEnergyBonus,[defender]:false},guardEnergyPaid:{...state.guardEnergyPaid,[defender]:false}};
+ if(state.guardEnergyBonus[defender]&&!state.guardEnergyPaid[defender])return {state:gainBattleEnergy(consumed,defender,1),blocked:true};
+ return {state:consumed,blocked:true};
 }
 export function onQueenCapture(state:BattleModeState,side:'w'|'b'):BattleModeState{
  const bonus=state.nextQueenCaptureBonus[side]?2:1;
