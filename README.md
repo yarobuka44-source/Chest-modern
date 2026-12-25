@@ -37,5 +37,6 @@ Open the local Vite address shown in the terminal. For Android Termux, install N
 - [ ] Finished capture/skill animations and distinct arena art
 - [x] Local game/theme save and restore
 - [x] PGN import and export
+- [x] Move history and pawn promotion choices
 - [ ] Further accessibility polish
 - [ ] Multiplayer, matchmaking and persistent collections (requires backend design)
