@@ -98,7 +98,7 @@ function queueBotMove(){
     }
     const moving=game.get(move.from as Square),captured=game.get(move.to as Square),botCharged=gameMode==='battle'&&moving?.type==='q'&&battleState.nextQueenCaptureBonus.b,botBoost=gameMode==='battle'&&((botHero.id==='motoko'&&moving?.type==='q'&&battleState.nextQueenMoveBonus.b)||(botHero.id==='frieren'&&moving?.type!=='q'&&battleState.nextOtherMoveBonus.b)||(botHero.id==='nezuko'&&captured?.type==='p'&&battleState.nextPawnCaptureBonus.w));
     const battleBeforeBotMove=cloneBattleState(battleState),abilityBeforeBotMove={w:{...abilities.w},b:{...abilities.b}};const result=game.move(move);
-    if(moving){abilityHistory.push(abilityBeforeBotMove);if(abilityHistory.length>500)abilityHistory.shift();battleHistory.push(battleBeforeBotMove);if(battleHistory.length>500)battleHistory.shift()}
+    if(moving){lastMoveWasBot=true;abilityHistory.push(abilityBeforeBotMove);if(abilityHistory.length>500)abilityHistory.shift();battleHistory.push(battleBeforeBotMove);if(battleHistory.length>500)battleHistory.shift()}
     if(moving&&gameMode==='battle'){
      const defender='w' as const;
      const queen=game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='q'&&piece.color===defender?square(r,c):null)).find(Boolean);
