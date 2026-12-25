@@ -35,7 +35,7 @@ describe('classic chess draw and record rules',()=>{
     live.move('e4');
     const before=live.fen();
     const candidate=new Chess();
-    expect(()=>candidate.loadPgn('[Event "broken"]\\n1. e4 e5 2. this-is-not-a-move')).toThrow();
+    expect(()=>candidate.loadPgn('[Event "broken"]\n1. e4 e5 2. this-is-not-a-move')).toThrow();
     expect(live.fen()).toBe(before);
   });
 });
