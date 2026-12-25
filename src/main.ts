@@ -67,7 +67,7 @@ function queueBotMove(){
  if(botThinking||botLevel==='off'||game.turn()!=='b'||game.isGameOver()||friendRoom)return;
  botThinking=true;notice='YARO BOT is thinking…';render();
  window.setTimeout(()=>{
-  if(botLevel==='off'||game.turn()!=='b'||game.isGameOver()||friendRoom){botThinking=false;render();return}
+  if(game.turn()!=='b'||game.isGameOver()||friendRoom){botThinking=false;render();return}
   try{
    const botHero=getQueenHero(current());
    if(gameMode==='battle'){
