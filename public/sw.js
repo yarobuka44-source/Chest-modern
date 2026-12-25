@@ -28,7 +28,7 @@ self.addEventListener('fetch',event=>{
   const network=fetch(request).then(response=>{
    if(!response.ok)return response;
    return caches.open(CACHE).then(cache=>cache.put(request,response.clone())).then(()=>response);
-  }).catch(()=>cached);
+  }).catch(()=>cached||new Response('YARO CHESS is offline and this resource is not cached.',{status:503,statusText:'Offline'}));
   return cached||network;
  }));
 });
