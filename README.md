@@ -10,7 +10,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Separate Classic Mode and Battle Mode. Classic Mode keeps official chess rules; Battle Mode adds character-specific Queen passives, energy and active skills.
 - Six visual themes: Breathing Forms, Astral Covenant, Neon Circuit, Abyssal Archive, Imperial Atelier and Verdant Spirit.
 - Theme-specific CSS arenas, board palettes, materials, ornaments, passive details and active capture effects for all six recognizable chess-piece silhouettes.
-- Six Battle Queen identities with original crown emblems: Mahoraga, Saitama, Ghost Operator, Void Sovereign, Arcane Empress and Bloom Guardian. Each has a distinct passive trigger and named active skill.
+- Six Battle Queen identities with original crown emblems: Mahoraga, Saitama, Motoko Kusanagi, Griffith, Frieren and Nezuko Kamado. Each has a distinct passive trigger and named active skill.
 - Battle Mode skills can block one Queen capture attempt; Saitama charges a stronger next Queen capture. Battle Mode keeps ordinary piece movement, check and turn order intact, but adds a one-use capture guard. Classic Mode has no such effects.
 - Theme-specific, lightweight capture cinematics, charged-skill feedback and character aura effects.
 - Automated chess-rule, style and ability tests; CI runs a full dependency audit, tests and production build.
