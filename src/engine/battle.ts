@@ -1,5 +1,5 @@
 import type { QueenHero } from './queen-heroes';
-export type BattleModeState={enabled:boolean;energy:{w:number;b:number};queenGuard:{w:number;b:number};nextQueenCaptureBonus:{w:number;b:number};resolve:{w:number;b:number};lastSkill:string};
+export type BattleModeState={enabled:boolean;energy:{w:number;b:number};queenGuard:{w:number;b:number};nextQueenCaptureBonus:{w:boolean;b:boolean};resolve:{w:number;b:number};lastSkill:string};
 export function createBattleState(enabled=false):BattleModeState{return {enabled,energy:{w:3,b:3},queenGuard:{w:0,b:0},nextQueenCaptureBonus:{w:false,b:false},resolve:{w:0,b:0},lastSkill:''};}
 export function gainBattleEnergy(state:BattleModeState,side:'w'|'b',amount=1):BattleModeState{return {...state,energy:{...state.energy,[side]:Math.min(5,state.energy[side]+Math.max(0,amount))}};}
 export function activateQueenSkill(state:BattleModeState,side:'w'|'b',hero:QueenHero):{state:BattleModeState;ok:boolean;message:string}{
