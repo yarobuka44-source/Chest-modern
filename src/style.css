@@ -242,3 +242,18 @@ button:disabled{cursor:not-allowed}
 .battle-energy span{padding:5px 8px;border:1px solid var(--accent-soft);border-radius:7px;background:#0002;font-size:9px;font-weight:800;letter-spacing:.5px}
 .battle-energy .energy-white{color:#f1e8d3}
 .battle-energy .energy-black{color:#b9c4c2}
+
+/* Each Battle Queen gives captures a distinct signature across the board. */
+.shell[data-mode="battle"] .board[data-hero="mahoraga"] .cell.capture-hit:before{background:repeating-conic-gradient(from 0deg at 50% 50%,#f7d77bcc 0 3deg,transparent 3deg 22deg),radial-gradient(circle,#fff8d9 0 4%,#e5a83cdd 18%,transparent 58%);animation:mahoraga-impact .78s ease-out both;mix-blend-mode:screen}
+.shell[data-mode="battle"] .board[data-hero="saitama"] .cell.capture-hit:before{background:radial-gradient(circle,#fff 0 8%,#fff4c9 14%,#f7c75dcc 28%,transparent 68%);animation:saitama-impact .58s cubic-bezier(.12,.8,.18,1) both;mix-blend-mode:screen}
+.shell[data-mode="battle"] .board[data-hero="motoko"] .cell.capture-hit:before{background:repeating-linear-gradient(0deg,transparent 0 4px,#74fff0dd 5px 6px,transparent 7px 10px),linear-gradient(90deg,transparent,#34d9d8aa,transparent);animation:motoko-impact .65s steps(5,end) both;mix-blend-mode:screen}
+.shell[data-mode="battle"] .board[data-hero="griffith"] .cell.capture-hit:before{background:radial-gradient(circle,#f4dcff 0 3%,#b17ce9dd 15%,#39204dcc 38%,transparent 70%);animation:griffith-impact .9s ease-out both;mix-blend-mode:screen}
+.shell[data-mode="battle"] .board[data-hero="frieren"] .cell.capture-hit:before{background:radial-gradient(circle,#fff7d9 0 3%,#e6cc8cdd 15%,transparent 54%),repeating-conic-gradient(#fff2c866 0 1deg,transparent 1deg 30deg);animation:frieren-impact .85s ease-out both;mix-blend-mode:screen}
+.shell[data-mode="battle"] .board[data-hero="nezuko"] .cell.capture-hit:before{background:radial-gradient(circle,#fff1db 0 4%,#f19b8bdd 16%,transparent 55%),radial-gradient(ellipse at 20% 20%,#b7ed91 0 3px,transparent 5px),radial-gradient(ellipse at 80% 70%,#f2b4a1 0 3px,transparent 5px);animation:nezuko-impact .8s ease-out both;mix-blend-mode:screen}
+@keyframes mahoraga-impact{0%{transform:scale(.35) rotate(0);opacity:0}25%{opacity:1}100%{transform:scale(1.35) rotate(90deg);opacity:0}}
+@keyframes saitama-impact{0%{transform:scale(.2);opacity:0}18%{opacity:1}100%{transform:scale(1.7);opacity:0}}
+@keyframes motoko-impact{0%{transform:translateY(-35%);opacity:0}25%{opacity:1}100%{transform:translateY(35%);opacity:0}}
+@keyframes griffith-impact{0%{transform:scale(.25);opacity:0}35%{opacity:1}100%{transform:scale(1.45);opacity:0}}
+@keyframes frieren-impact{0%{transform:scale(.5) rotate(-20deg);opacity:0}35%{opacity:1}100%{transform:scale(1.4) rotate(30deg);opacity:0}}
+@keyframes nezuko-impact{0%{transform:scale(.3) rotate(-12deg);opacity:0}30%{opacity:1}100%{transform:scale(1.35) rotate(12deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.shell[data-mode="battle"] .board[data-hero] .cell.capture-hit:before{animation:none!important;opacity:.35}}
