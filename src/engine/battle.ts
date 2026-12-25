@@ -26,7 +26,7 @@ export function applyQueenPassive(state:BattleModeState,hero:QueenHero,mover:'w'
  if(hero.id==='saitama'&&movedPiece==='q'&&capturedPiece){const amount=state.nextQueenCaptureBonus[mover]?4:2;return {...gainBattleEnergy(next,mover,amount),nextQueenCaptureBonus:{...next.nextQueenCaptureBonus,[mover]:false}};}
  if(hero.id==='motoko'&&movedPiece==='q')return gainBattleEnergy(next,mover,1);
  if(hero.id==='griffith'&&movedPiece==='q'&&capturedPiece==='q')return gainBattleEnergy(next,mover,2);
- if(hero.id==='frieren'&&movedPiece!=='q')return gainBattleEnergy(state,mover,1);
+ if(hero.id==='frieren'&&movedPiece!=='q')return gainBattleEnergy(next,mover,1);
  if(hero.id==='nezuko'&&capturedPiece==='p')return gainBattleEnergy(next,mover==='w'?'b':'w',1);
  return next;
 }
