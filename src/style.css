@@ -43,3 +43,7 @@
 .arena-scene[data-arena="cyberpunk"]:before{opacity:.42;background:repeating-linear-gradient(90deg,transparent 0 24px,#4be4d522 25px 26px),repeating-linear-gradient(0deg,transparent 0 18px,#4be4d51c 19px 20px);transform:perspective(100px) rotateX(10deg) scale(1.2)}
 .arena-scene[data-arena="cyberpunk"]:after{background:linear-gradient(90deg,transparent 0 68%,#49e8d522 68.5% 69%,transparent 69.5%),linear-gradient(0deg,transparent 0 78%,#49e8d51c 79% 80%,transparent 81%)}
 .scene-copy,.scene-motif{position:relative;z-index:1}
+
+.toast.capture.effect-demon-slayer{background:linear-gradient(100deg,#8d482833,#d9a35f1a);border-color:#c9874b}
+.toast.capture.effect-celestial{background:linear-gradient(100deg,#6477b633,#b8c8ff1a);border-color:#9eafe8}
+.toast.capture.effect-cyberpunk{background:linear-gradient(100deg,#167d7d44,#63e6d51a);border-color:#45cbbb}
