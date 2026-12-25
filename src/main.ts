@@ -65,9 +65,9 @@ function startFriendRoom(role:'host'|'guest',code:string){
 }
 function queueBotMove(){
  if(botThinking||botLevel==='off'||game.turn()!=='b'||game.isGameOver()||friendRoom)return;
- botThinking=true;notice='YARO BOT is thinking…';render();
+ const difficulty:BotDifficulty=botLevel;botThinking=true;notice='YARO BOT is thinking…';render();
  window.setTimeout(()=>{
-  if(game.turn()!=='b'||game.isGameOver()||friendRoom){botThinking=false;render();return}
+  if((botLevel as string)==='off'||game.turn()!=='b'||game.isGameOver()||friendRoom){botThinking=false;render();return}
   try{
    const botHero=getQueenHero(current());
    if(gameMode==='battle'){
@@ -76,7 +76,7 @@ function queueBotMove(){
      battleState=activateQueenSkill(battleState,'b',botHero).state;
     }
    }
-   let move=chooseBotMove(game.fen(),botLevel);
+   let move=chooseBotMove(game.fen(),difficulty);
    if(move){
     const target=game.get(move.to as Square);
     if(gameMode==='battle'&&target?.type==='q'&&battleState.queenGuard[target.color]>0&&game.moves({verbose:true}).length>1){
