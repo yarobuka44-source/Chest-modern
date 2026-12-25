@@ -10,6 +10,12 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Independent White/Black ability charges with six piece-specific passive visual forms and active capture effects per theme. The current ability layer is cosmetic and never changes legal chess moves, turn order or check rules.
 - Automated chess-rule, style and ability tests; CI runs a full dependency audit, tests and production build.
 
+## Release scope
+- Local two-player chess on one device; no account, paid API, backend or network service is required.
+- Complete classic chess rules are handled by chess.js, including castling, en passant, promotion, checkmate and draw conditions.
+- Style abilities are visual-only: passive piece auras and charged capture effects. They never change move legality or chess outcomes.
+- The current game, theme, board orientation and ability state are saved in the browser's local storage. PGN is used for portable game records.
+
 ## Run locally
 ```bash
 npm install
@@ -33,10 +39,10 @@ Open the local Vite address shown in the terminal. For Android Termux, install N
 - [x] Ability charge and capture-effect foundation
 - [x] Automated rule/style tests and CI workflow
 - [x] Original custom SVG piece artwork that retains classic silhouettes and style-specific engravings
-- [ ] Full per-piece ability mechanics and a balanced optional ability mode
-- [ ] Expanded cinematic capture/skill effects and bespoke arena artwork
+- [x] Six piece-specific passive visuals and active capture signatures across all three themes
+- [x] Three distinct lightweight CSS arenas, capture bursts and skill-charge feedback
 - [x] Local game/theme save and restore
 - [x] PGN import and export
 - [x] Move history and pawn promotion choices
 - [x] Live status announcements, screen-reader square labels, visible check indicator and reduced-motion support
-- [ ] Multiplayer, matchmaking and persistent collections (requires backend design)
+- Future expansion (not part of this local v1): online multiplayer, matchmaking, AI opponents or a separate tactical ability mode.
