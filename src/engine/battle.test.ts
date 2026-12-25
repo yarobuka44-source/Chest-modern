@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {createBattleState,activateQueenSkill,applyQueenPassive,blockGuardedQueenCapture,onQueenCapture} from './battle';
+import {createBattleState,activateQueenSkill,applyQueenPassive,blockGuardedQueenCapture,onQueenCapture,isQueenSkillPending} from './battle';
 import {getStyle} from '../styles/catalog';
 import {getQueenHero} from './queen-heroes';
 describe('Battle Mode queen abilities',()=>{
@@ -15,7 +15,7 @@ describe('Battle Mode queen abilities',()=>{
  expect(applyQueenPassive(frieren,getQueenHero(getStyle('imperial')),'w','n').energy.w).toBe(4);
  const nezuko=activateQueenSkill(start,'w',getQueenHero(getStyle('verdant'))).state;
  expect(applyQueenPassive(nezuko,getQueenHero(getStyle('verdant')),'b','r','p').energy.w).toBe(4);
- const griffith=activateQueenSkill(start,'w',getQueenHero(getStyle('abyssal'))).state;
+ const griffith=activateQueenSkill(start,'w',getQueenHero(getStyle('abyssal'))).state;expect(isQueenSkillPending(griffith,'w',getQueenHero(getStyle('abyssal')))).toBe(true);
  expect(blockGuardedQueenCapture(griffith,'w').state.energy.w).toBe(2);
 });
 it('applies different passive triggers for each Queen hero',()=>{const state=createBattleState(true);const mahoraga=applyQueenPassive(state,getQueenHero(getStyle('demon-slayer')),'b','n',undefined,'w');expect(mahoraga.energy.w).toBe(4);const griffith=applyQueenPassive(state,getQueenHero(getStyle('abyssal')),'w','q','q');expect(griffith.energy.w).toBe(5);const saitama=applyQueenPassive(state,getQueenHero(getStyle('celestial')),'w','q','r');expect(saitama.energy.w).toBe(5);const motoko=applyQueenPassive(state,getQueenHero(getStyle('cyberpunk')),'w','q');expect(motoko.energy.w).toBe(4);const frieren=applyQueenPassive(state,getQueenHero(getStyle('imperial')),'w','n');expect(frieren.energy.w).toBe(4);const nezuko=applyQueenPassive(state,getQueenHero(getStyle('verdant')),'w','r','p');expect(nezuko.energy.b).toBe(4)});
