@@ -104,3 +104,6 @@
 .shell[data-style="cyberpunk"] .toast.ability-ready{background:repeating-linear-gradient(0deg,#63e6d51a 0 1px,transparent 1px 5px);box-shadow:inset 3px 0 #63e6d5}
 @keyframes charge-pulse{0%{opacity:.3;transform:scale(.985)}55%{opacity:1;transform:scale(1.01)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.cell.capture-hit:before,.toast.ability-ready{animation:none!important;opacity:.35}}
+
+.ability-hint{display:block;color:#8f938b;font-size:9px;line-height:1.4;margin-top:2px}
+.ability-panel select:disabled{opacity:.5}
