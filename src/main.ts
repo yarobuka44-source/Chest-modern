@@ -54,7 +54,7 @@ function choosePromotion():Promise<'q'|'r'|'b'|'n'|null>{
  });
 }
 async function move(to:Square){
- if(promotionPending)return;
+ if(promotionPending||game.isGameOver())return;
  if(selected&&targets.includes(to)){const captured=game.get(to),moving=game.get(selected);let promotion:'q'|'r'|'b'|'n'='q';if(moving?.type==='p'&&(to[1]==='8'||to[1]==='1')){promotionPending=true;const choice=await choosePromotion();promotionPending=false;if(!choice)return;promotion=choice}const abilityBefore={w:{...abilities.w},b:{...abilities.b}};const result=game.move({from:selected,to,promotion});if(result&&moving){abilityHistory.push(abilityBefore);if(abilityHistory.length>500)abilityHistory.shift();last={from:selected,to};lastCapture=!!captured||!!result.captured;if(lastCapture){const capturedType=result.captured??captured?.type??'p';const consumed=consumeCaptureCharge(abilities[moving.color],moving?.type,moving?.color);abilities[moving.color]=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[capturedType],style:current().name,detail:current().capture});effectClass=consumed.empowered?`empowered ability-${abilities[moving.color].piece}`:'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();
 return}}
  const piece=game.get(to);if(piece&&piece.color===game.turn()){selected=to;targets=game.moves({square:to,verbose:true}).map(m=>m.to)}else{selected=null;targets=[]}notice='';effectClass='';lastCapture=false;render();
