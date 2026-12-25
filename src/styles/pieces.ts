@@ -27,6 +27,14 @@ const queenEmblems:Record<string,string>={
  imperial:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 25l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M34 60q16 12 32 0M39 65q11 8 22 0"/></g>',
  verdant:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 67c-21-12-17-34 0-37 17 3 21 25 0 37z"/><path d="M50 64V35M50 50l-10-9M50 56l10-11"/><circle cx="50" cy="44" r="20" opacity=".4"/></g>'
 };
-export function pieceSvg(piece:PieceCode,styleId='demon-slayer'):string {
-  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+'<g class="piece-engraving">'+(engravings[styleId]??engravings['demon-slayer'])+'</g>'+(piece==='q'?(queenEmblems[styleId]??queenEmblems['demon-slayer']):'')+base+'</svg>';
+const queenHeroMarks:Record<string,string>={
+ mahoraga:'<g fill="none" stroke="var(--accent)" stroke-width="1.8" opacity=".9"><circle cx="50" cy="11" r="8"/><circle cx="50" cy="11" r="3"/><path d="M50 0v5M50 17v5M39 11h5M56 11h5M42 3l4 4M54 15l4 4M58 3l-4 4M46 15l-4 4"/></g>',
+ saitama:'<path d="M50 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M35 25q15-9 30 0" fill="none" stroke="var(--accent)" stroke-width="1.5"/>',
+ motoko:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M32 17h36l-5 8H37zM36 28h-7v6h7M64 28h7v6h-7M42 21v3M58 21v3"/></g>',
+ griffith:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 1a12 12 0 1 0 12 12A10 10 0 0 1 50 1z"/><path d="M36 15q14-10 28 0" opacity=".7"/></g>',
+ frieren:'<g fill="none" stroke="var(--accent)" stroke-width="1.6"><circle cx="50" cy="12" r="10"/><circle cx="50" cy="12" r="4"/><path d="M50 0v4M50 20v4M38 12h4M58 12h4M42 4l3 3M55 17l3 3M58 4l-3 3M45 17l-3 3"/></g>',
+ nezuko:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 24q-12-13 0-22 12 9 0 22zM39 22q-11-7-9-17 12 1 15 13M61 22q11-7 9-17-12 1-15 13" /><path d="M50 5v17"/></g>'
+};
+export function pieceSvg(piece:PieceCode,styleId='demon-slayer',heroId?:string):string {
+  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+'<g class="piece-engraving">'+(engravings[styleId]??engravings['demon-slayer'])+'</g>'+(piece==='q'?(queenEmblems[styleId]??queenEmblems['demon-slayer'])+(heroId?queenHeroMarks[heroId]??'':''):'')+base+'</svg>';
 }
