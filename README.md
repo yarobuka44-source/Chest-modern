@@ -5,15 +5,22 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 ## Current implementation
 - Legal chess movement, captures, check/checkmate/draw detection through chess.js.
 - Responsive local two-player board with new game, undo and board flip.
+- Offline YARO BOT opponent with Easy, Normal and Hard minimax search.
+- Friend Rooms using PeerJS/WebRTC data channels; share the full room ID to invite a friend.
+- Separate Classic Mode and Battle Mode. Classic Mode keeps official chess rules; Battle Mode adds character-specific Queen passives, energy and active skills.
 - Six visual themes: Breathing Forms, Astral Covenant, Neon Circuit, Abyssal Archive, Imperial Atelier and Verdant Spirit.
 - Theme-specific CSS arenas, board palettes, materials, ornaments, passive details and active capture effects for all six recognizable chess-piece silhouettes.
-- Independent White/Black ability charges with six piece-specific passive visual forms and active capture effects per theme. The current ability layer is cosmetic and never changes legal chess moves, turn order or check rules.
+- Six Battle Queen identities with original crown emblems: Mahoraga, Saitama, Ghost Operator, Void Sovereign, Arcane Empress and Bloom Guardian. Each has a distinct passive trigger and named active skill.
+- Battle Mode skills can block one Queen capture attempt; Saitama charges a stronger next Queen capture. Battle Mode keeps ordinary piece movement, check and turn order intact, but adds a one-use capture guard. Classic Mode has no such effects.
+- Theme-specific, lightweight capture cinematics, charged-skill feedback and character aura effects.
 - Automated chess-rule, style and ability tests; CI runs a full dependency audit, tests and production build.
 
 ## Release scope
-- Local two-player chess on one device; no account, paid API, backend or network service is required.
+- Classic Mode and the bot work locally without an account or paid API.
+- Friend Rooms require internet access and use the public PeerJS signaling service to establish a direct WebRTC connection. Gameplay data is sent peer-to-peer after connection; availability depends on the public signaling service and network/NAT conditions.
 - Complete classic chess rules are handled by chess.js, including castling, en passant, promotion, checkmate and draw conditions.
-- Style abilities are visual-only: passive piece auras and charged capture effects. They never change move legality or chess outcomes.
+- Classic Mode uses official chess rules without tactical abilities.
+- Battle Mode adds a character-specific Queen energy system and one-use Queen capture guards; this is deliberately separate from Classic Mode.
 - The current game, theme, board orientation and ability state are saved in the browser's local storage. PGN is used for portable game records.
 - Installable PWA shell with lightweight offline caching after the first successful load; no remote API or account is required.
 
@@ -57,11 +64,14 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Ability charge and capture-effect foundation
 - [x] Automated rule/style tests and CI workflow
 - [x] Original custom SVG piece artwork that retains classic silhouettes and style-specific engravings
-- [x] Six piece-specific passive visuals and active capture signatures across all six themes
+- [x] Six character-led Battle Queens with original crown emblems, individual passive triggers and active skills
+- [x] Offline bot opponent with three difficulty levels
+- [x] Friend room invitations and peer-to-peer game-state synchronization
+- [x] Battle Mode cinematic Queen skill and capture effects
 - [x] Six distinct lightweight CSS arenas, capture bursts and skill-charge feedback
 - [x] Local game/theme save and restore
 - [x] PGN import and export
 - [x] Move history and pawn promotion choices
 - [x] Live status announcements, screen-reader square labels, visible check indicator and reduced-motion support
 - [x] Installable PWA manifest, original app icon and offline shell caching
-- Future expansion (not part of this local v1): online multiplayer, matchmaking, AI opponents or a separate tactical ability mode.
+- Future expansion: matchmaking, spectator mode, more Battle Queen characters and additional tactical skills.
