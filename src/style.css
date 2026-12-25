@@ -52,3 +52,11 @@
 .cell.in-check{background:#9f3e3e!important;box-shadow:inset 0 0 0 3px #ffb0a0}
 .cell.in-check .piece{filter:drop-shadow(0 0 7px #ffb0a0)}
 @media(max-width:380px){.shell{padding:14px 10px 24px}.arena{padding:8px}.frame{padding:5px}.intro{padding-top:19px}.ability-panel{gap:8px;padding:10px}.ability-symbol{width:32px;height:32px}.ability-button{padding:8px 6px}}
+
+/* Original vector chessmen keep traditional silhouettes crisp at every phone size. */
+.piece{width:76%;height:76%;display:grid;place-items:center;filter:drop-shadow(0 2px 2px #0008)}
+.piece-svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.piece.white .piece-svg{filter:drop-shadow(0 1px 1px #332719)}
+.piece.black .piece-svg{filter:drop-shadow(0 1px 1px #e1d4b5)}
+.gallery-piece{display:block;width:38px;height:38px;color:var(--accent)}
+.gallery-piece .piece-svg{width:100%;height:100%;fill:currentColor;stroke:var(--accent);stroke-width:2}
