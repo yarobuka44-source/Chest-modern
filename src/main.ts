@@ -7,8 +7,8 @@ import { describeCapture } from './engine/effects';
 import type { ChessStyle } from './styles/types';
 const game=new Chess();
 const root=document.querySelector<HTMLDivElement>('#app') ?? (()=>{throw new Error('YARO CHESS app root is missing')})();
-const abilityHistory:typeof ability[]=[];
 let selected:Square|null=null,targets:Square[]=[],last:{from:Square;to:Square}|null=null,lastCapture=false,flipped=false,styleId='demon-slayer',ability=createAbilityState(),notice='',effectClass='';
+const abilityHistory:typeof ability[]=[];
 const files='abcdefgh',glyph:Record<string,string>={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 const STORAGE_KEY='yaro-chess-save-v1';
 try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const data=JSON.parse(saved) as {pgn?:string;styleId?:string;ability?:{charged?:boolean;uses?:number;lastUsed?:string;piece?:PieceCode}};if(data.pgn)game.loadPgn(data.pgn);if(data.styleId)styleId=getStyle(data.styleId).id;if(data.ability&&['k','q','r','b','n','p'].includes(data.ability.piece??''))ability={charged:!!data.ability.charged,uses:Math.max(0,Number(data.ability.uses)||0),lastUsed:String(data.ability.lastUsed??''),piece:data.ability.piece as PieceCode}}}catch{try{localStorage.removeItem(STORAGE_KEY)}catch{}}
