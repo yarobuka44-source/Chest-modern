@@ -18,6 +18,15 @@ const engravings:Record<string,string>={
  verdant:'<path d="M50 70c-18-10-17-27 0-29 17 2 18 19 0 29z" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M50 68V46M50 57l-7-6M50 61l7-7" fill="none" stroke="var(--accent)" stroke-width="1.4"/>'
 
 };
+
+const queenEmblems:Record<string,string>={
+ 'demon-slayer':'<g fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="50" cy="47" r="18"/><circle cx="50" cy="47" r="13"/><path d="M50 25v7M50 62v7M28 47h7M65 47h7M35 32l5 5M60 57l5 5M65 32l-5 5M40 57l-5 5"/></g>',
+ celestial:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 24l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="50" cy="43" r="21" opacity=".5"/></g>',
+ cyberpunk:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M31 35h12v8h14v-8h12M31 35v24h10v9M69 35v24H57v9M41 51h18M50 43v24"/><circle cx="50" cy="51" r="5"/></g>',
+ abyssal:'<g fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="50" cy="46" r="19"/><path d="M50 24a22 22 0 0 1 0 44 16 16 0 0 0 0-44z" fill="var(--accent)" opacity=".28"/><path d="M50 34v25M38 46h24"/></g>',
+ imperial:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 25l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M34 60q16 12 32 0M39 65q11 8 22 0"/></g>',
+ verdant:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 67c-21-12-17-34 0-37 17 3 21 25 0 37z"/><path d="M50 64V35M50 50l-10-9M50 56l10-11"/><circle cx="50" cy="44" r="20" opacity=".4"/></g>'
+};
 export function pieceSvg(piece:PieceCode,styleId='demon-slayer'):string {
-  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+'<g class="piece-engraving">'+(engravings[styleId]??engravings['demon-slayer'])+'</g>'+base+'</svg>';
+  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+'<g class="piece-engraving">'+(engravings[styleId]??engravings['demon-slayer'])+'</g>'+(piece==='q'?(queenEmblems[styleId]??queenEmblems['demon-slayer']):'')+base+'</svg>';
 }
