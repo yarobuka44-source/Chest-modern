@@ -45,7 +45,7 @@ export function onQueenCapture(state:BattleModeState,side:'w'|'b'):BattleModeSta
 export function applyQueenPassive(state:BattleModeState,hero:QueenHero,mover:'w'|'b',movedPiece:string,capturedPiece?:string,threatenedSide?:'w'|'b'):BattleModeState{
  if(!state.enabled)return state;
  const defender=mover==='w'?'b':'w';
- const next={...state,queenGuard:{...state.queenGuard,[defender]:0},guardEnergyBonus:{...state.guardEnergyBonus,[defender]:false},guardEnergyPaid:{...state.guardEnergyPaid,[defender]:false}};
+ const next={...state,queenGuard:{...state.queenGuard},guardEnergyBonus:{...state.guardEnergyBonus},guardEnergyPaid:{...state.guardEnergyPaid}};
  if(hero.id==='mahoraga'&&threatenedSide)return gainBattleEnergy(next,threatenedSide,1);
  if(hero.id==='saitama'&&movedPiece==='q'&&capturedPiece){const amount=state.nextQueenCaptureBonus[mover]?4:2;return {...gainBattleEnergy(next,mover,amount),nextQueenCaptureBonus:{...next.nextQueenCaptureBonus,[mover]:false}};}
  if(hero.id==='motoko'&&movedPiece==='q'){const amount=state.nextQueenMoveBonus[mover]?3:1;return {...gainBattleEnergy(next,mover,amount),nextQueenMoveBonus:{...next.nextQueenMoveBonus,[mover]:false}};}
