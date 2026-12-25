@@ -32,7 +32,7 @@ Open the local Vite address shown in the terminal.
 Install Git and Node.js if they are not already available, then clone and build:
 ```bash
 pkg update
-pkg install git nodejs-lts
+pkg install git nodejs-lts curl
 cd ~
 git clone https://github.com/yarobuka44-source/Chest-modern.git
 cd Chest-modern
