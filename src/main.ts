@@ -1,6 +1,7 @@
 import { Chess, type Square } from 'chess.js';
 import './style.css';
 import { styles,getStyle } from './styles/catalog';
+import type { PieceCode } from './styles/types';
 import { activateStyleAbility,consumeCaptureCharge,createAbilityState,pieceNames } from './engine/abilities';
 import { describeCapture } from './engine/effects';
 import type { ChessStyle } from './styles/types';
@@ -18,14 +19,15 @@ function render(){
  <div class="frame"><div class="board">${rows.map((rank,r)=>rank.map((piece,c)=>{const s=square(flipped?7-r:r,flipped?7-c:c),light=((flipped?7-r:r)+(flipped?7-c:c))%2===0,sel=selected===s,t=targets.includes(s),lm=last?.from===s||last?.to===s,key=piece?piece.color+piece.type:'';return `<button class="cell ${light?'light':'dark'} ${sel?'selected':''} ${lm?'last':''}" data-s="${s}" aria-label="${s}">${piece?`<span class="piece ${piece.color==='w'?'white':'black'}" title="${pieceNames[piece.type]} · ${style.pieces[piece.type].detail}">${glyph[key]}</span>`:''}${t&&!piece?'<i class="dot"></i>':''}${t&&piece?'<i class="ring"></i>':''}${c===0?`<small class="rank">${flipped?r+1:8-r}</small>`:''}${r===7?`<small class="file">${files[flipped?7-c:c]}</small>`:''}</button>`}).join('')).join('')}</div></div>
  <div class="status"><i></i><strong>${status}</strong><span>${Math.ceil(game.history().length/2)} moves</span></div>${notice?`<div class="toast ${effectClass}">${notice}</div>`:''}</section>
  <section class="controls"><button id="new" class="primary">New game</button><button id="undo" ${game.history().length?'':'disabled'}>Undo</button><button id="flip">Flip board</button></section>
- <section class="ability-panel"><div class="ability-symbol">✧</div><div class="ability-copy"><small>STYLE ABILITY · ${style.name.toUpperCase()}</small><b>${ability.charged?'ABILITY CHARGED':'Passive · '+style.pieces.k.passive}</b><p>${style.pieces.k.active}</p></div><button id="ability" class="ability-button" ${ability.charged?'disabled':''}>${ability.charged?'READY':'CHARGE'}</button></section>
+ <section class="ability-panel"><div class="ability-symbol">✧</div><div class="ability-copy"><small>STYLE ABILITY · ${style.name.toUpperCase()}</small><b>${ability.charged?'ABILITY CHARGED':'Passive · '+style.pieces[ability.piece].passive}</b><p>${style.pieces[ability.piece].active}</p></div><select id="ability-piece" aria-label="Choose ability piece"><option value="k">King</option><option value="q">Queen</option><option value="r">Rook</option><option value="b">Bishop</option><option value="n">Knight</option><option value="p">Pawn</option></select><button id="ability" class="ability-button" ${ability.charged?'disabled':''}>${ability.charged?'READY':'CHARGE'}</button></section>
  <section class="piece-gallery"><div class="section-heading"><small>THE SIX FORMS</small><span>STYLE MATERIALS & DETAILS</span></div><div class="piece-grid">${(['k','q','r','b','n','p'] as const).map(code=>`<article><span>${glyph['w'+code]}</span><b>${pieceNames[code]}</b><small>${style.pieces[code].detail}</small></article>`).join('')}</div></section><footer>YARO CHESS · ${style.arena.toUpperCase()} · ORIGINAL STYLE SYSTEM</footer></main>`;
  app.querySelectorAll<HTMLButtonElement>('.cell').forEach(b=>b.onclick=()=>move(b.dataset.s as Square));
  app.querySelector<HTMLSelectElement>('#style-select')!.onchange=e=>{styleId=(e.currentTarget as HTMLSelectElement).value;notice='Style changed. Board rules remain classic chess.';effectClass='';render()};
  app.querySelector('#new')!.addEventListener('click',()=>{game.reset();selected=null;targets=[];last=null;ability=createAbilityState();notice='New game started.';effectClass='';render()});
  app.querySelector('#undo')!.addEventListener('click',()=>{game.undo();selected=null;targets=[];last=null;notice='Last move undone.';effectClass='';render()});
  app.querySelector('#flip')!.addEventListener('click',()=>{flipped=!flipped;render()});
- app.querySelector('#ability')!.addEventListener('click',()=>{ability=activateStyleAbility(style,ability);notice=`${style.name}: ability charged for your next capture.`;effectClass='';render()});
+ const abilitySelect=app.querySelector<HTMLSelectElement>('#ability-piece')!;abilitySelect.value=ability.piece;abilitySelect.onchange=()=>{ability={...ability,piece:abilitySelect.value as PieceCode};render()};
+ app.querySelector('#ability')!.addEventListener('click',()=>{ability=activateStyleAbility(style,ability,ability.piece);notice=`${style.name}: ability charged for your next capture.`;effectClass='';render()});
 }
 function move(to:Square){
  if(selected&&targets.includes(to)){const captured=game.get(to),result=game.move({from:selected,to,promotion:'q'});if(result){last={from:selected,to};if(captured){const consumed=consumeCaptureCharge(ability);ability=consumed.state;notice=describeCapture({kind:'capture',empowered:consumed.empowered,piece:pieceNames[captured.type],style:styleId});effectClass=consumed.empowered?'empowered':'capture'}else{notice='Move completed.';effectClass=''}selected=null;targets=[];render();return}}
