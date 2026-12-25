@@ -68,3 +68,14 @@
 .capture-hit.ability-b:after{border-style:dashed;transform:rotate(45deg) scale(1.2)}
 .capture-hit.ability-n:after{border-radius:18%}
 .capture-hit.ability-p:after{inset:18%;border-width:1px}
+
+.promotion-dialog{width:min(340px,calc(100vw - 36px));padding:20px;border:1px solid var(--accent,#d9a35f);border-radius:16px;background:#171c19;color:#eee9df;box-shadow:0 24px 80px #000b}
+.promotion-dialog::backdrop{background:#050807c9;backdrop-filter:blur(3px)}
+.promotion-dialog h2{margin:0;color:var(--accent,#d9a35f);font:600 20px Georgia,serif}
+.promotion-dialog p{margin:7px 0 16px;color:#aaa69c;font-size:12px}
+.promotion-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.promotion-options button{display:grid;gap:5px;place-items:center;padding:12px 3px;border:1px solid #ffffff24;border-radius:10px;background:#ffffff09;color:#f5ead5;font-size:30px}
+.promotion-options button span{font-size:10px}
+.promotion-options button:focus-visible,.promotion-cancel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.promotion-options button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.promotion-cancel{margin-top:14px;padding:9px 12px;border:1px solid #ffffff2a;border-radius:8px;background:transparent;color:#aaa69c;font-size:11px}
