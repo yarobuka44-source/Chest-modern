@@ -32,7 +32,7 @@ Open the local Vite address shown in the terminal. For Android Termux, install N
 - [x] Three theme data sets and individual ability concepts for six piece types
 - [x] Ability charge and capture-effect foundation
 - [x] Automated rule/style tests and CI workflow
-- [ ] Original custom SVG piece artwork that retains classic silhouettes
+- [x] Original custom SVG piece artwork that retains classic silhouettes and style-specific engravings
 - [ ] Full per-piece ability mechanics and a balanced optional ability mode
 - [ ] Expanded cinematic capture/skill effects and bespoke arena artwork
 - [x] Local game/theme save and restore
