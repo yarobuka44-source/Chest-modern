@@ -67,10 +67,11 @@ function queueBotMove(){
  botThinking=true;notice='YARO BOT is thinking…';render();
  window.setTimeout(()=>{
   try{
+   const botHero=getQueenHero(current());
    if(gameMode==='battle'){
     const queenSquare=game.board().flatMap((rank,r)=>rank.map((piece,c)=>piece?.type==='q'&&piece.color==='b'?square(r,c):null)).find(Boolean);
-    if(queenSquare&&game.isAttacked(queenSquare,'w')&&battleState.energy.b>=(hero.id==='saitama'?3:2)){
-     battleState=activateQueenSkill(battleState,'b',hero).state;
+    if(queenSquare&&game.isAttacked(queenSquare,'w')&&battleState.energy.b>=(botHero.id==='saitama'?3:2)){
+     battleState=activateQueenSkill(battleState,'b',botHero).state;
     }
    }
    let move=chooseBotMove(game.fen(),botLevel==='off'?'normal':botLevel);
