@@ -133,3 +133,8 @@
 .controls{flex-wrap:wrap}
 .controls button{flex:1 1 calc(33.333% - 9px);min-width:0}
 @media(min-width:600px){.controls{flex-wrap:nowrap}.controls button{flex:1 1 0}}
+
+/* Respect Android gesture/status-bar insets when the PWA runs edge-to-edge. */
+.shell{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.shell{padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:calc(30px + env(safe-area-inset-bottom))}}
+@media(max-width:380px){.shell{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
