@@ -6,9 +6,9 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Legal chess movement, captures, check/checkmate/draw detection through chess.js.
 - Responsive local two-player board with new game, undo and board flip.
 - Three initial visual themes: Breathing Forms, Astral Covenant and Neon Circuit.
-- Theme-specific arena colors, atmosphere, material notes and distinct passive/active ability descriptions for all six piece types.
-- A charge-and-capture effect foundation; abilities are deliberately kept separate from classic move legality.
-- Automated tests and a GitHub Actions build workflow.
+- Theme-specific CSS arenas, board palettes, materials, ornaments, passive details and active capture effects for all six recognizable chess-piece silhouettes.
+- Independent White/Black ability charges with six piece-specific capture signatures per theme; skills add cinematic feedback without changing legal chess moves.
+- Automated chess-rule, style and ability tests; CI runs a full dependency audit, tests and production build.
 
 ## Run locally
 ```bash
@@ -32,11 +32,11 @@ Open the local Vite address shown in the terminal. For Android Termux, install N
 - [x] Three theme data sets and individual ability concepts for six piece types
 - [x] Ability charge and capture-effect foundation
 - [x] Automated rule/style tests and CI workflow
-- [ ] Original SVG/CSS piece treatments that retain classic silhouettes
+- [ ] Original custom SVG piece artwork that retains classic silhouettes
 - [ ] Full per-piece ability mechanics and a balanced optional ability mode
-- [ ] Finished capture/skill animations and distinct arena art
+- [ ] Expanded cinematic capture/skill effects and bespoke arena artwork
 - [x] Local game/theme save and restore
 - [x] PGN import and export
 - [x] Move history and pawn promotion choices
-- [ ] Further accessibility polish
+- [x] Live status announcements, screen-reader square labels, visible check indicator and reduced-motion support
 - [ ] Multiplayer, matchmaking and persistent collections (requires backend design)
