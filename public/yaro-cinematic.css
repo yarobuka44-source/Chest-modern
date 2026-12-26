@@ -641,3 +641,27 @@ footer{padding-bottom:8px;letter-spacing:2px}
 @media(prefers-reduced-motion:reduce){
  .cell,.controls button,.profile-actions button,.result-panel button{transition:none}
 }
+
+
+/* Hint guidance must be unmistakable on both light and dark board squares. */
+.cell.hint-from{
+ z-index:2;outline:3px solid #f6d365!important;outline-offset:-4px;
+ box-shadow:inset 0 0 0 999px #f6d36530,0 0 18px #f6d365a8!important;
+}
+.cell.hint-to{
+ z-index:2;outline:3px solid #75e0c0!important;outline-offset:-4px;
+ box-shadow:inset 0 0 0 999px #55d9b34a,0 0 18px #55d9b3a8!important;
+}
+.cell.hint-to:after{
+ content:"";position:absolute;inset:13%;border:2px dashed #d8fff0;
+ border-radius:50%;pointer-events:none;opacity:.95;
+}
+.cell.hint-from .piece,.cell.hint-to .piece{filter:drop-shadow(0 0 8px #fff9) drop-shadow(0 3px 2px #0009)}
+body.yaro-board-open{overflow:hidden!important;overscroll-behavior:none}
+.arena.board-expanded{overscroll-behavior:contain;touch-action:pan-y}
+.arena.board-expanded .arena-head{position:sticky;top:0;z-index:4;background:linear-gradient(180deg,#080b09ee,transparent);padding-top:8px}
+.arena.board-expanded #board-fullscreen{min-width:104px;min-height:42px;font-size:10px;border-radius:12px;background:color-mix(in srgb,var(--accent) 20%,#111);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ .cell.hint-from,.cell.hint-to{animation:hint-pulse 1.35s ease-in-out infinite alternate}
+ @keyframes hint-pulse{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+}
