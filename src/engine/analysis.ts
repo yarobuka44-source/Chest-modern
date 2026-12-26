@@ -6,7 +6,8 @@ export type GameReview = { moves:ReviewedMove[]; analyzed:number; omitted:number
 export function analyzePgn(pgn:string,maxPlies=40):GameReview {
  const source=new Chess(); if(pgn.trim())source.loadPgn(pgn);
  const history=source.history({verbose:true}); const game=new Chess(); const moves:ReviewedMove[]=[];
- for(const [index,move] of history.slice(0,maxPlies).entries()){
+ const limit=Number.isFinite(maxPlies)?Math.max(0,Math.min(40,Math.floor(maxPlies))):40;
+ for(const [index,move] of history.slice(0,limit).entries()){
   const before=game.fen(),side=game.turn(); const suggested=chooseBotMove(before,'easy');
   const actual=game.move({from:move.from,to:move.to,...(move.promotion?{promotion:move.promotion}:{})}); if(!actual)continue;
   const actualScore=evaluatePosition(game.fen(),side); let bestScore=actualScore;
