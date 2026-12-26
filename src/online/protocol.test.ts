@@ -4,9 +4,11 @@ import { applyRemoteMove } from './protocol';
 
 describe('friend room remote move validation', () => {
   it('accepts one legal move from the expected remote side', () => {
-    const expected = new Chess();
+    const current = new Chess();
+    current.move({ from: 'e2', to: 'e4' });
+    const expected = new Chess(current.fen());
     expected.move({ from: 'e7', to: 'e5' });
-    const accepted = applyRemoteMove(new Chess().fen(), 'b', {
+    const accepted = applyRemoteMove(current.fen(), 'b', {
       from: 'e7', to: 'e5', fen: expected.fen(),
     });
     expect(accepted?.fen()).toBe(expected.fen());
