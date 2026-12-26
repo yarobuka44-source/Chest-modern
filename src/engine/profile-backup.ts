@@ -7,7 +7,7 @@ export type ProfileBackup = {
   stats: ChessStats;
 };
 
-const MAX_BACKUP_BYTES = 1_000_000;
+const MAX_BACKUP_BYTES = 4_000_000;
 
 export function createProfileBackup(stats: ChessStats, exportedAt = new Date().toISOString()): ProfileBackup {
   return { app: 'YARO_CHESS_PROFILE', version: 1, exportedAt, stats };
@@ -25,8 +25,14 @@ export function parseProfileBackup(raw: string): ChessStats {
     throw new Error('Unsupported or invalid YARO CHESS backup.');
   }
   const restored = loadStats(JSON.stringify(value.stats));
-  if (restored.history.length !== value.stats.history.length) {
-    throw new Error('Backup contains invalid match records.');
+  const ids = new Set<string>();
+  const hasDuplicateIds = restored.history.some(record => {
+    if (ids.has(record.id)) return true;
+    ids.add(record.id);
+    return false;
+  });
+  if (restored.history.length !== value.stats.history.length || hasDuplicateIds) {
+    throw new Error('Backup contains invalid or duplicate match records.');
   }
   return restored;
 }
