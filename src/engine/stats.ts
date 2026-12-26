@@ -9,6 +9,7 @@ export type MatchRecord = {
   userSide: 'w' | 'b' | null;
   plies: number;
   pgn: string;
+  styleId?: string;
 };
 export type ChessStats = { version: 1; history: MatchRecord[] };
 export type StatsSummary = {
@@ -26,7 +27,7 @@ const validRecord = (value: unknown): value is MatchRecord => {
     ['win','loss','draw','white-win','black-win'].includes(String(item.outcome)) &&
     (item.userSide === 'w' || item.userSide === 'b' || item.userSide === null) &&
     Number.isInteger(item.plies) && Number(item.plies) >= 0 &&
-    typeof item.pgn === 'string' && item.pgn.length <= 20000;
+    typeof item.pgn === 'string' && item.pgn.length <= 20000 && (item.styleId === undefined || typeof item.styleId === 'string' && /^[a-z0-9-]{1,48}$/.test(item.styleId));
 };
 export function loadStats(raw: string | null): ChessStats {
   if (!raw) return emptyStats();
