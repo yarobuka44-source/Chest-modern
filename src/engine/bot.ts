@@ -39,6 +39,7 @@ function visit(budget:Budget):boolean {
   return true;
 }
 function quiescence(game:Chess,alpha:number,beta:number,perspective:'w'|'b',maximizing:boolean,remaining:number,budget:Budget):number {
+  if(game.isDraw())return 0;
   if(!visit(budget)) return table(game,perspective);
   const inCheck=game.isCheck();
   const stand=table(game,perspective);
@@ -64,6 +65,7 @@ function quiescence(game:Chess,alpha:number,beta:number,perspective:'w'|'b',maxi
   return best;
 }
 function search(game:Chess,depth:number,alpha:number,beta:number,perspective:'w'|'b',maximizing:boolean,budget:Budget):number {
+  if(game.isDraw())return 0;
   if(!visit(budget))return table(game,perspective);
   const moves=ordered(game.moves({verbose:true}));
   if(!moves.length)return game.isCheck()?(maximizing?-MATE:MATE):0;
@@ -82,6 +84,7 @@ function search(game:Chess,depth:number,alpha:number,beta:number,perspective:'w'
 }
 export function chooseBotMove(fen:string,difficulty:BotDifficulty='normal'):BotMove|null {
   const game=new Chess(fen);
+  if(game.isGameOver())return null;
   const moves=ordered(game.moves({verbose:true}));
   if(!moves.length)return null;
   const color=game.turn();
