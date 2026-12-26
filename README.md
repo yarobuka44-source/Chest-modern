@@ -103,7 +103,7 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 ### Start a match
 - **Classic** is the standard chess experience. Legal moves, check, checkmate, castling, en passant, promotion and draw rules are handled by the chess rules library.
 - **Battle** is an optional rules layer with character skills and energy. It does not replace the movement rules of chess.
-- **YARO Bot** is enabled at Normal difficulty when a new local match starts. Choose Easy, Normal or Hard, or switch it Off for a two-player local board.
+- **YARO Bot** is enabled at Normal difficulty when a new local match starts. Choose Easy, Normal or Hard, or switch it Off for a two-player local board. The Bot recognizes finished and drawn positions, including insufficient material and the fifty-move rule.
 - Select an arena before the match. The selected arena determines the board palette, atmosphere, piece details and Queen identity.
 
 ### Read the board
