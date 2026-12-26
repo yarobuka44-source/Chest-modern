@@ -6,6 +6,11 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Legal chess movement, captures, check/checkmate/draw detection through chess.js.
 - Responsive local two-player board with new game, undo and board flip.
 - Tactical move hints powered by the offline YARO BOT search; suggested origin and destination squares are highlighted without changing the position.
+- End-of-match result panel with one-tap rematch; friend-room rematches are host-authoritative.
+- Local quick move review with best/good/inaccuracy/mistake/blunder estimates for up to 40 plies. It is a lightweight one-ply heuristic, not a tournament-grade engine verdict.
+- Player profile, recent match history, win rate, streaks and Bot/Friend/Local splits stored only in local storage.
+- Six-hero Queen collection with per-style mastery, local XP/levels and match-based achievements.
+- Friend-room chat with message length limits, safe text rendering and retry controls for interrupted connections.
 - Copy current FEN position to the clipboard for sharing or analysis; PGN remains available for full game records.
 - Offline YARO BOT opponent with Easy, Normal and Hard minimax search.
 - Friend Rooms using PeerJS/WebRTC data channels; share the full room ID to invite a friend.
@@ -23,7 +28,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Complete classic chess rules are handled by chess.js, including castling, en passant, promotion, checkmate and draw conditions.
 - Classic Mode uses official chess rules without tactical abilities.
 - Battle Mode adds a character-specific Queen energy system and one-use Queen capture guards; this is deliberately separate from Classic Mode.
-- The current game, theme, board orientation and ability state are saved in the browser's local storage. PGN is used for portable game records.
+- The current game, theme, board orientation and ability state are saved in the browser's local storage. Player statistics, hero XP, mastery and achievements are also stored locally; no account or analytics service is used. PGN is used for portable game records.
 - Installable PWA shell with lightweight offline caching after the first successful load; no remote API or account is required.
 
 ## Run locally
@@ -82,4 +87,8 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Move history and pawn promotion choices
 - [x] Live status announcements, screen-reader square labels, visible check indicator and reduced-motion support
 - [x] Installable PWA manifest, original app icon and offline shell caching
-- Future expansion: matchmaking, spectator mode, more Battle Queen characters, additional skill effects and improved connection recovery.
+- [x] Player profile, local match statistics and recent results
+- [x] Match completion screen, one-tap rematch and quick move review
+- [x] Six-hero collection, local XP, mastery and achievements
+- [x] Friend chat and retry controls
+- Future expansion: matchmaking, spectator mode, more Battle Queen characters and advanced engine analysis.
