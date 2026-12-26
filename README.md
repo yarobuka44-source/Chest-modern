@@ -124,6 +124,7 @@ Battle skills are character-specific and are deliberately unavailable in Classic
 - The host plays White and the guest plays Black. The guest joins by entering the full code.
 - Keep both browser tabs open while playing. The connection uses PeerJS signaling and WebRTC; restrictive networks, browser suspension or unavailable public signaling can interrupt a room.
 - Retry is available after a connection failure. Leaving a room returns the device to local play.
+- Invite codes are checked for a safe format and reasonable length before a connection is attempted.
 - Room chat is limited to 500 characters per message. Do not share invite codes publicly: anyone who obtains a valid code may attempt to join.
 
 ### Profile, collection and review
