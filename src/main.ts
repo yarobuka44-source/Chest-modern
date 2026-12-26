@@ -17,6 +17,7 @@ import { applyRemoteMove } from './online/protocol';
 import { escapeHtml } from './online/escape-html';
 import { emptyStats,loadStats,recordMatch,summarizeStats } from './engine/stats';
 import { getCollectionProgress } from './engine/collection';
+import { createProfileBackup,parseProfileBackup } from './engine/profile-backup';
 import { analyzePgn } from './engine/analysis';
 let game=new Chess();
 const root=document.querySelector<HTMLDivElement>('#app') ?? (()=>{throw new Error('YARO CHESS app root is missing')})();
@@ -74,7 +75,7 @@ function render(){
  root.querySelector<HTMLSelectElement>('#style-select')!.onchange=e=>{styleId=(e.currentTarget as HTMLSelectElement).value;notice='Arena updated. Chess rules stay unchanged.';effectClass='';render()};
  root.querySelector<HTMLButtonElement>('#reset-stats')!.addEventListener('click',()=>{if(!window.confirm('Reset all YARO CHESS match statistics on this device?'))return;playerStats=emptyStats();persistStats();notice='Player statistics reset.';render()});
  root.querySelector<HTMLButtonElement>('#backup-export')!.addEventListener('click',()=>{
-  const payload={app:'YARO_CHESS_PROFILE',version:1,exportedAt:new Date().toISOString(),stats:playerStats};
+  const payload=createProfileBackup(playerStats);
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download='yaro-chess-profile-backup.json';link.click();
@@ -88,11 +89,7 @@ function render(){
    const file=input.files?.[0];if(!file)return;
    if(file.size>1_000_000){notice='Backup file is too large (maximum 1 MB). Your profile is unchanged.';render();return}
    try{
-    const parsed=JSON.parse(await file.text()) as {app?:unknown;version?:unknown;stats?:unknown};
-    if(parsed.app!=='YARO_CHESS_PROFILE'||parsed.version!==1||!parsed.stats||typeof parsed.stats!=='object'||!Array.isArray((parsed.stats as {history?:unknown}).history))throw new Error('Invalid backup');
-    const restored=loadStats(JSON.stringify(parsed.stats));
-    const source=(parsed.stats as {history:unknown[]}).history;
-    if(source.length>0&&restored.history.length===0)throw new Error('No valid match records');
+    const restored=parseProfileBackup(await file.text());
     if(!window.confirm('Replace your current local match history with '+restored.history.length+' records from this backup?'))return;
     playerStats=restored;persistStats();notice='Profile restored successfully.';render();
    }catch{notice='This is not a valid YARO CHESS profile backup. Your current profile is unchanged.';render()}
