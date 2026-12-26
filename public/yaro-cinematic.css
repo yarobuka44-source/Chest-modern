@@ -552,3 +552,92 @@ button:disabled{cursor:not-allowed}
  .arena:fullscreen,.arena.board-expanded{justify-content:flex-start}
  .arena:fullscreen .frame,.arena.board-expanded .frame{width:min(72vw,calc(100dvh - 120px));max-width:min(72vw,calc(100dvh - 120px))}
 }
+
+
+/* YARO CHESS — premium arena pass (mobile-first, lightweight). */
+.shell{
+ width:min(980px,100%);padding:clamp(14px,3vw,28px) clamp(12px,3vw,24px) 36px;
+ background:
+  radial-gradient(ellipse at 50% -8%,color-mix(in srgb,var(--accent) 19%,transparent),transparent 48%),
+  linear-gradient(180deg,#121713 0%,#0b0e0d 100%);
+}
+.top{gap:14px;padding:8px 2px 18px;border-bottom-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 22%,#111),#101512);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 17%,transparent)}
+.top h1{font-size:clamp(20px,4vw,26px);letter-spacing:2.8px}
+.online{padding:8px 11px;background:#101713;border-color:#9fb58a55;letter-spacing:.5px}
+.intro{padding:28px 3px 18px;align-items:center}
+.intro h2{font-size:clamp(27px,6vw,42px);letter-spacing:.4px;text-shadow:0 5px 24px #000}
+.intro p{font-size:12px;line-height:1.6}
+.intro select,.play-options select{border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:#121915;min-height:42px}
+.anime-showcase,.play-options,.profile-panel,.collection-panel,.piece-gallery,.hero-panel,.chat-panel{
+ border:1px solid color-mix(in srgb,var(--accent) 26%,#ffffff 4%);
+ border-radius:16px;background:linear-gradient(145deg,#1a211d 0%,#111613 72%);
+ box-shadow:0 12px 35px #0005;
+}
+.anime-showcase{padding:14px;gap:14px}
+.anime-portrait-wrap{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--accent) 22%,transparent))}
+.anime-copy h2{font-size:clamp(18px,4vw,24px);letter-spacing:.5px}
+.play-options{padding:14px;gap:12px}
+.play-options label{color:#c8c3b7;letter-spacing:1px}
+.friend-room{border-top:1px solid #ffffff12;padding-top:12px}
+.arena{
+ padding:clamp(10px,2.2vw,18px);border-radius:20px;
+ border-color:color-mix(in srgb,var(--accent) 45%,#ffffff 8%);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 88%,var(--accent) 12%),#101512 74%);
+ box-shadow:0 22px 60px #0009,0 0 0 1px #ffffff08 inset,0 0 36px color-mix(in srgb,var(--accent) 9%,transparent);
+}
+.arena-scene{min-height:76px;border-color:color-mix(in srgb,var(--accent) 28%,transparent);background:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 48%),linear-gradient(120deg,#ffffff08,transparent)}
+.arena-head{align-items:center;gap:8px;font-size:9px;letter-spacing:1.6px;padding:14px 2px 12px}
+#board-fullscreen{font-size:9px;min-height:36px;padding:8px 12px;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#111);box-shadow:0 0 16px color-mix(in srgb,var(--accent) 14%,transparent)}
+.frame{padding:clamp(5px,1.3vw,10px);border-radius:13px;box-shadow:0 12px 32px #000b,0 0 22px color-mix(in srgb,var(--accent) 14%,transparent)}
+.board{border-radius:3px}
+.cell{transition:filter .12s ease,background-color .12s ease}
+.cell:active{filter:brightness(1.12)}
+.piece{filter:drop-shadow(0 3px 2px #0008)}
+.status{padding:14px 3px 4px;font-size:12px}
+.move-history{border-top:1px solid #ffffff12;padding-top:9px}
+.controls{gap:8px;margin:14px 0 18px}
+.controls button,.profile-actions button,.result-panel button{
+ min-height:42px;border-radius:11px;border:1px solid color-mix(in srgb,var(--accent) 35%,#ffffff 10%);
+ background:linear-gradient(145deg,#252c27,#151a17);color:#e8e1d4;font-weight:750;letter-spacing:.3px;
+ box-shadow:0 4px 12px #0004;transition:transform .14s ease,border-color .14s ease,filter .14s ease;
+}
+.controls button:active,.profile-actions button:active,.result-panel button:active{transform:translateY(1px);filter:brightness(1.15)}
+.controls button.primary,.result-panel button.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#fff));color:#17130e;border-color:var(--accent)}
+.profile-panel,.collection-panel,.piece-gallery,.hero-panel{padding:15px;margin-top:16px}
+.stats-grid article,.recent-matches article,.hero-collect-card,.achievement-grid article,.piece-grid article{
+ border-color:#ffffff17;background:linear-gradient(145deg,#202722,#141916);border-radius:11px
+}
+.section-heading{gap:8px}
+.section-heading small{letter-spacing:1.5px}
+.piece-grid article{min-height:112px}
+footer{padding-bottom:8px;letter-spacing:2px}
+.arena.board-expanded{
+ position:fixed!important;inset:0!important;z-index:99999!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important;
+ border:0!important;border-radius:0!important;overflow:auto!important;
+ background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 15%,#111),#080b09 65%)!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;gap:8px;
+}
+.arena.board-expanded .arena-scene,.arena.board-expanded .move-history{display:none!important}
+.arena.board-expanded .arena-head{flex:0 0 auto;padding:5px 2px 8px}
+.arena.board-expanded .frame{width:min(calc(100vw - 20px),calc(100dvh - 108px));max-width:min(calc(100vw - 20px),calc(100dvh - 108px));margin:auto}
+.arena.board-expanded .board{width:100%;height:auto;aspect-ratio:1}
+.arena.board-expanded .status{flex:0 0 auto;padding:8px 3px 2px;margin:0}
+@media(max-height:520px){
+ .arena:fullscreen,.arena.board-expanded{justify-content:center!important;gap:4px}
+ .arena:fullscreen .frame,.arena.board-expanded .frame{width:min(68vw,calc(100dvh - 76px));max-width:min(68vw,calc(100dvh - 76px))}
+ .arena:fullscreen .arena-head,.arena.board-expanded .arena-head{padding:2px}
+ .arena:fullscreen .status,.arena.board-expanded .status{padding:4px 2px}
+}
+@media(max-width:390px){
+ .shell{padding-inline:10px}
+ .arena{padding:9px}
+ .arena-head{font-size:8px;letter-spacing:1px}
+ #board-fullscreen{font-size:8px;padding:7px 9px}
+ .anime-showcase{padding:10px;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cell,.controls button,.profile-actions button,.result-panel button{transition:none}
+}
