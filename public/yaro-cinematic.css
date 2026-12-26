@@ -1,0 +1,56 @@
+/* YARO CHESS — lightweight cinematic move scenes and touch-first skill controls. */
+.board{position:relative;isolation:isolate}
+.board:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,var(--accent-soft),transparent 68%);mix-blend-mode:screen}
+.board:has(.cell.last:not(.capture-hit)):before{animation:scene-land-flash .48s ease-out both}
+.board:has(.cell.last.capture-hit):before{background:radial-gradient(circle at 50% 50%,#fff8 0 2%,var(--accent) 9%,transparent 58%),repeating-conic-gradient(from 0deg,var(--accent-soft) 0 2deg,transparent 2deg 22deg);animation:scene-capture-flash .72s cubic-bezier(.12,.75,.2,1) both}
+.cell.last:not(.capture-hit) .piece{animation:piece-land .42s cubic-bezier(.16,.8,.25,1) both;transform-origin:50% 90%}
+.cell.last.capture-hit .piece{animation:piece-capture-land .56s cubic-bezier(.16,.8,.25,1) both;transform-origin:50% 90%}
+@keyframes scene-land-flash{0%{opacity:0}22%{opacity:.72}100%{opacity:0}}
+@keyframes scene-capture-flash{0%{opacity:0;transform:scale(.72)}24%{opacity:1}100%{opacity:0;transform:scale(1.08)}}
+@keyframes piece-land{0%{transform:translateY(-13%) scale(1.12);filter:brightness(1.5) drop-shadow(0 0 8px var(--accent))}62%{transform:translateY(2%) scale(.94)}100%{transform:translateY(0) scale(1)}}
+@keyframes piece-capture-land{0%{transform:translateY(-16%) scale(1.16);filter:brightness(1.8) drop-shadow(0 0 12px var(--accent))}55%{transform:translateY(2%) scale(.9)}100%{transform:translateY(0) scale(1)}}
+
+/* Each arena gives the landing beat its own cinematic signature. */
+.shell[data-style="demon-slayer"] .board:has(.cell.last):before{background:radial-gradient(ellipse at 50% 50%,#ffd18a88,transparent 65%),linear-gradient(115deg,transparent 38%,#f28a3b55 50%,transparent 62%)}
+.shell[data-style="celestial"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#fff 0 2%,#b8c8ffbb 10%,transparent 62%),repeating-conic-gradient(#dce5ff44 0 1deg,transparent 1deg 25deg)}
+.shell[data-style="cyberpunk"] .board:has(.cell.last):before{background:linear-gradient(0deg,transparent 42%,#63e6d577 49%,transparent 56%),repeating-linear-gradient(90deg,transparent 0 12%,#63e6d522 13% 14%)}
+.shell[data-style="abyssal"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#e7c8ff88 0 3%,#b58ad8aa 14%,transparent 62%),repeating-conic-gradient(#b58ad844 0 3deg,transparent 3deg 28deg)}
+.shell[data-style="imperial"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#fff4d2 0 2%,#d6b56fbb 12%,transparent 62%),linear-gradient(45deg,transparent 40%,#f6d99466 50%,transparent 60%)}
+.shell[data-style="verdant"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#e3ffd9 0 2%,#91c78caa 13%,transparent 62%),radial-gradient(ellipse at 25% 25%,#d4f6a9 0 2px,transparent 4px),radial-gradient(ellipse at 72% 68%,#d4f6a9 0 2px,transparent 4px)}
+
+/* Character identity: every chess role has a different landing response. */
+.cell.last .piece-k .piece-svg{filter:drop-shadow(0 0 8px var(--accent))}
+.cell.last .piece-q .piece-svg{filter:drop-shadow(0 0 10px var(--accent)) brightness(1.12)}
+.cell.last .piece-r .piece-svg{filter:drop-shadow(0 3px 3px #0009) drop-shadow(0 0 5px var(--accent))}
+.cell.last .piece-b .piece-svg{filter:drop-shadow(0 0 8px var(--accent));}
+.cell.last .piece-n .piece-svg{filter:drop-shadow(0 0 8px var(--accent))}
+.cell.last .piece-p .piece-svg{filter:drop-shadow(0 0 6px var(--accent))}
+.shell[data-style="demon-slayer"] .cell.last .piece{animation-duration:.48s}
+.shell[data-style="celestial"] .cell.last .piece{animation-timing-function:cubic-bezier(.2,.9,.2,1)}
+.shell[data-style="cyberpunk"] .cell.last .piece{animation-timing-function:steps(5,end)}
+.shell[data-style="abyssal"] .cell.last .piece{animation-timing-function:cubic-bezier(.7,0,.3,1)}
+.shell[data-style="imperial"] .cell.last .piece{animation-timing-function:cubic-bezier(.16,.84,.32,1)}
+.shell[data-style="verdant"] .cell.last .piece{animation-timing-function:cubic-bezier(.2,1.35,.35,1)}
+
+/* Skill controls have generous Android touch targets and clear separation. */
+.ability-panel{gap:14px}
+#ability-piece{min-width:92px;min-height:48px;padding:10px 9px;font-size:12px}
+.ability-button{min-width:104px;min-height:48px;padding:12px 15px;font-size:11px;letter-spacing:1px;touch-action:manipulation}
+.hero-panel{column-gap:16px;row-gap:12px}
+.hero-panel>button,#queen-skill{min-width:112px;min-height:50px;padding:13px 14px;font-size:10px;letter-spacing:.7px;touch-action:manipulation}
+.battle-energy{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:10px}
+.battle-energy span{padding:5px 8px;border:1px solid #ffffff1c;border-radius:7px}
+@media(max-width:520px){
+ .ability-panel{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px 12px;align-items:center}
+ .ability-symbol{grid-column:1;grid-row:1}
+ .ability-copy{grid-column:2;grid-row:1;min-width:0}
+ #ability-piece{grid-column:1;grid-row:2;width:100%;min-width:0;max-width:none}
+ .ability-button{grid-column:2;grid-row:2;width:100%;min-width:0}
+ .hero-panel{grid-template-columns:44px minmax(0,1fr);gap:12px}
+ .hero-panel>button,#queen-skill{grid-column:1/-1;width:100%;min-height:52px}
+ .hero-art{width:44px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+ .board:before,.cell.last .piece{animation:none!important}
+ .cell.last .piece{filter:drop-shadow(0 0 5px var(--accent))}
+}
