@@ -8,7 +8,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Tactical move hints powered by the offline YARO BOT search; suggested origin and destination squares are highlighted without changing the position.
 - Immersive chess-board view with native fullscreen where supported, a fixed-screen fallback, Escape-to-close behavior and landscape-friendly PWA orientation.
 - Hint guidance uses distinct origin/destination highlights, cancels stale calculations after position changes and is disabled when it is not the local player's turn in a Friend Room.
-- Bot search respects drawn and finished positions, including insufficient material and the fifty-move rule.
+- Bot search respects drawn and finished positions, including insufficient material and the fifty-move rule; its bounded node budget is shared fairly across candidate moves and it checks legal evasions at the search horizon.
 - End-of-match result panel with one-tap rematch; friend-room rematches are host-authoritative.
 - Local quick move review with best/good/inaccuracy/mistake/blunder estimates for up to 40 plies. It is a lightweight one-ply heuristic, not a tournament-grade engine verdict.
 - Player profile, recent match history, win rate, streaks and Bot/Friend/Local splits stored only in local storage.
