@@ -15,21 +15,21 @@ export function createBattleState(enabled=false):BattleModeState{return {
 };}
 export function gainBattleEnergy(state:BattleModeState,side:'w'|'b',amount=1):BattleModeState{return {...state,energy:{...state.energy,[side]:Math.min(5,state.energy[side]+Math.max(0,amount))}};}
 export function activateQueenSkill(state:BattleModeState,side:'w'|'b',hero:QueenHero):{state:BattleModeState;ok:boolean;message:string}{
- if(!state.enabled)return {state,ok:false,message:'Battle Mode is not active.'};
+ if(!state.enabled)return {state,ok:false,message:'Enable Battle Mode to use Queen skills.'};
  const cost=hero.id==='saitama'?3:2;
- if(state.energy[side]<cost)return {state,ok:false,message:`Need ${cost} energy to use ${hero.skill}.`};
+ if(state.energy[side]<cost)return {state,ok:false,message:`${hero.skill} requires ${cost} energy.`};
  const next={...state,energy:{...state.energy,[side]:state.energy[side]-cost},queenGuard:{...state.queenGuard},nextQueenCaptureBonus:{...state.nextQueenCaptureBonus},nextQueenMoveBonus:{...state.nextQueenMoveBonus},nextOtherMoveBonus:{...state.nextOtherMoveBonus},nextPawnCaptureBonus:{...state.nextPawnCaptureBonus},guardEnergyBonus:{...state.guardEnergyBonus},guardEnergyPaid:{...state.guardEnergyPaid},lastSkill:hero.skill};
  if(hero.id==='saitama')next.nextQueenCaptureBonus[side]=true;
  else if(hero.id==='motoko')next.nextQueenMoveBonus[side]=true;
  else if(hero.id==='frieren')next.nextOtherMoveBonus[side]=true;
  else if(hero.id==='nezuko')next.nextPawnCaptureBonus[side]=true;
  else {next.queenGuard[side]=Math.max(next.queenGuard[side],1);if(hero.id==='griffith')next.guardEnergyBonus[side]=true;}
- const message=hero.id==='saitama'?'Next Queen capture is charged with a serious impact.'
-  :hero.id==='motoko'?'Overclock active: your next Queen move grants bonus Data.'
-  :hero.id==='frieren'?'Spellcraft active: your next non-Queen move grants bonus Arcane.'
-  :hero.id==='nezuko'?'Crimson Bloom active: your next lost pawn grants bonus Bloom.'
-  :hero.id==='griffith'?'Eclipse active: Queen guard blocks a capture and returns Omen energy.'
-  :'Adaptation Guard active: your Queen is protected for the enemy turn.';
+ const message=hero.id==='saitama'?'Charged: your Queen's next capture gains a powerful impact.'
+  :hero.id==='motoko'?'Overclock active: your next Queen move earns bonus Data.'
+  :hero.id==='frieren'?'Spellcraft active: your next move with another piece earns bonus Arcane.'
+  :hero.id==='nezuko'?'Crimson Bloom active: when you lose a Pawn, gain bonus Bloom.'
+  :hero.id==='griffith'?'Eclipse active: your Queen's guard blocks one capture and restores Omen energy.'
+  :'Adaptation Guard active: your Queen is protected from the next capture.';
  return {state:next,ok:true,message};
 }
 export function blockGuardedQueenCapture(state:BattleModeState,defender:'w'|'b'): {state:BattleModeState;blocked:boolean}{
