@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {createRoomChatRateLimiter,isRoomMessage,isRoomMessageAllowed,isValidRoomCode,type RoomMessage} from './room';
+import {createRoomMessageRateLimiter,isRoomMessage,isRoomMessageAllowed,isValidRoomCode,type RoomMessage} from './room';
 
 const snapshot={fen:'start',pgn:'',styleId:'demon-slayer',mode:'classic' as const,
  battle:{enabled:false,energy:{w:3,b:3},queenGuard:{w:0,b:0},nextQueenCaptureBonus:{w:false,b:false},
@@ -57,6 +57,13 @@ describe('friend room protocol',()=>{
   const allow=createRoomChatRateLimiter();
   expect(allow(Number.NaN)).toBe(false);
   expect(allow(100)).toBe(true);
+ });
+
+ it('bounds all incoming room events even when they are not chat',()=>{
+  const allow=createRoomMessageRateLimiter(30,10_000);
+  for(let i=0;i<30;i++)expect(allow(100+i)).toBe(true);
+  expect(allow(130)).toBe(false);
+  expect(allow(10_100)).toBe(true);
  });
 
 });
