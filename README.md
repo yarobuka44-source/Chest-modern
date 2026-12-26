@@ -12,7 +12,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Six-hero Queen collection with per-style mastery, local XP/levels and match-based achievements.
 - Friend-room chat with message length limits, safe text rendering and retry controls for interrupted connections.
 - Copy current FEN position to the clipboard for sharing or analysis; PGN remains available for full game records.
-- Offline YARO BOT opponent with Easy, Normal and Hard minimax search.
+- Automatic YARO BOT opponent enabled by default at Normal difficulty, with Easy/Normal/Hard minimax search and an explicit Off option.
 - Friend Rooms using PeerJS/WebRTC data channels; share the full room ID to invite a friend.
 - Separate Classic Mode and Battle Mode. Classic Mode keeps official chess rules; Battle Mode adds character-specific Queen passives, energy and active skills.
 - Six visual themes: Breathing Forms, Astral Covenant, Neon Circuit, Abyssal Archive, Imperial Atelier and Verdant Spirit.
@@ -73,12 +73,12 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 
 ## Development roadmap
 - [x] Mobile-first playable classic chess foundation
-- [x] Six theme data sets and individual ability concepts for six piece types
+- [x] Six theme data sets, original anime-inspired Queen portrait art, and individual ability concepts for six piece types
 - [x] Ability charge and capture-effect foundation
 - [x] Automated rule/style tests and CI workflow
 - [x] Original custom SVG piece artwork that retains classic silhouettes and style-specific engravings
 - [x] Six character-led Battle Queens with original crown emblems, individual passive triggers and active skills
-- [x] Offline bot opponent with three difficulty levels
+- [x] Automatic YARO BOT opponent enabled by default, with three difficulty levels and explicit Off option
 - [x] Friend room invitations and peer-to-peer game-state synchronization
 - [x] Battle Mode cinematic Queen skill and capture effects
 - [x] Six distinct lightweight CSS arenas, capture bursts and skill-charge feedback
