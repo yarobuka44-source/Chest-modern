@@ -24,7 +24,12 @@ describe('profile backup', () => {
     expect(() => parseProfileBackup(JSON.stringify(backup))).toThrow();
   });
 
+  it('rejects duplicate match IDs', () => {
+    const duplicate = createProfileBackup({ version: 1, history: [record, record] });
+    expect(() => parseProfileBackup(JSON.stringify(duplicate))).toThrow(/duplicate/i);
+  });
+
   it('rejects oversized backup text', () => {
-    expect(() => parseProfileBackup(' '.repeat(1_000_001))).toThrow(/too large/i);
+    expect(() => parseProfileBackup(' '.repeat(4_000_001))).toThrow(/too large/i);
   });
 });
