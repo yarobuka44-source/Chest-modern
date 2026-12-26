@@ -22,13 +22,14 @@ const isBattleState=(value:unknown):boolean=>{
 const isAbilities=(value:unknown):boolean=>{
  if(!value||typeof value!=='object')return false;
  const v=value as Record<string,unknown>;
- const valid=(x:unknown)=>!!x&&typeof x==='object'&&
-  typeof (x as Record<string,unknown>).charged==='boolean'&&
-  typeof (x as Record<string,unknown>).uses==='number'&&Number.isInteger((x as Record<string,unknown>).uses)&&
-  (x as Record<string,unknown>).uses>=0&&
-  typeof (x as Record<string,unknown>).lastUsed==='string'&&
-  ((x as Record<string,unknown>).piece==='k'||(x as Record<string,unknown>).piece==='q'||(x as Record<string,unknown>).piece==='r'||(x as Record<string,unknown>).piece==='b'||(x as Record<string,unknown>).piece==='n'||(x as Record<string,unknown>).piece==='p')&&
-  ([null,'w','b'].includes((x as Record<string,unknown>).owner as string|null));
+ const valid=(x:unknown):boolean=>{
+  if(!x||typeof x!=='object')return false;
+  const a=x as Record<string,unknown>;
+  return typeof a.charged==='boolean'&&typeof a.uses==='number'&&Number.isInteger(a.uses)&&a.uses>=0&&
+   typeof a.lastUsed==='string'&&a.lastUsed.length<=80&&
+   (a.piece==='k'||a.piece==='q'||a.piece==='r'||a.piece==='b'||a.piece==='n'||a.piece==='p')&&
+   (a.owner===null||a.owner==='w'||a.owner==='b');
+ };
  return valid(v.w)&&valid(v.b);
 };
 const validSnapshot=(v:Record<string,unknown>)=>
