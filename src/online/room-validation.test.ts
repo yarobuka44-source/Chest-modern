@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {isRoomMessage,isRoomMessageAllowed,type RoomMessage} from './room';
 
 const battle={enabled:false,energy:{w:3,b:3},queenGuard:{w:0,b:0},nextQueenCaptureBonus:{w:false,b:false},nextQueenMoveBonus:{w:false,b:false},nextOtherMoveBonus:{w:false,b:false},nextPawnCaptureBonus:{w:false,b:false},guardEnergyBonus:{w:false,b:false},guardEnergyPaid:{w:false,b:false},resolve:{w:0,b:0},lastSkill:''};
-const ability={charged:false,uses:0,lastUsed:'',piece:'k',owner:null};
+const ability={charged:false,uses:0,lastUsed:'',piece:'k' as const,owner:null};
 const snapshot={fen:'start-fen',pgn:'',styleId:'demon-slayer',mode:'classic' as const,battle,abilities:{w:ability,b:ability}};
 describe('friend room message validation',()=>{
  it('accepts bounded, correctly shaped game messages',()=>{
