@@ -7,7 +7,7 @@ describe('offline chess bot',()=>{
  it('returns null after game over',()=>{const game=new Chess('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1');expect(chooseBotMove(game.fen())).toBeNull()});
  it('finds a forced checkmate when it is available',()=>{
   const game=new Chess('7k/5K2/6Q1/8/8/8/8/8 w - - 0 1');
-  const move=chooseBotMove(game.fen(),'hard');
+  const move=chooseBotMove(game.fen(),'easy');
   expect(move).not.toBeNull();
   game.move(move!);
   expect(game.isCheckmate()).toBe(true);
