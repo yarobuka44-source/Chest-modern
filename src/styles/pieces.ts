@@ -2,7 +2,7 @@ import type { PieceCode } from './types';
 
 const base = '<path d="M24 86h52l-4 7H28z" /><path d="M20 94h60v3H20z" opacity=".65"/>';
 const forms:Record<PieceCode,string>={
-  p:'<circle cx="50" cy="22" r="10"/><path d="M42 35c-1 7-5 12-10 18l-5 28h46l-5-28c-5-6-9-11-10-18z"/><path d="M40 47h20M36 69h28" fill="none" stroke="var(--accent)" stroke-width="2.5"/>',
+  p:'<path d="M29 43Q18 58 23 81l9 8h36l9-8Q82 58 71 43l-9-8H38z" opacity=".72"/><path d="M35 22Q36 7 50 8q16 0 16 16l-3 18H37z"/><path d="M36 22q-8 8-5 19l9-5 5-12M64 19q10 7 7 20l-9-4-5-13" fill="var(--accent)" opacity=".9"/><path d="M39 25q11-7 22 0l-2 13q-9 8-18 0z" fill="#e9c6a4" stroke="var(--accent)" stroke-width="1.2"/><path d="M42 31l5 1M53 32l5-1" stroke="#342b2a" stroke-width="2.4" stroke-linecap="round"/><path d="M47 39q3 2 6 0" fill="none" stroke="#8d5148" stroke-width="1.4" stroke-linecap="round"/><path d="M37 23q4-13 15-11 8 0 12 9l-8-3-6 5-6-4z" fill="var(--accent)"/><path d="M34 45l-9 10 8 5 8-8M66 45l9 10-8 5-8-8" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M40 45l-5 25 15 10 15-10-5-25-10 6z"/><path d="M40 48l10 6 10-6M50 54v21M37 68h26" fill="none" stroke="var(--accent)" stroke-width="2.2"/><path d="M43 82l-4 8h22l-4-8" /><path d="M35 58l-5 9M65 58l5 9" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>',
   r:'<path d="M32 22h10v9h8v-9h8v9h8v-9h10v21h-6v39H38V43h-6z"/><path d="M40 50h20M40 59h20M40 68h20" fill="none" stroke="var(--accent)" stroke-width="2.5"/>',
   n:'<path d="M31 81l5-21c-5-8-5-19 1-27l14-14 3 13c13 4 20 14 17 27l-5 22z"/><path d="M48 35l-8 12 14-3M58 49l-2 2" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/><circle cx="58" cy="39" r="2.5" fill="var(--accent)"/>',
   b:'<path d="M50 13c-8 9-14 17-14 27 0 6 4 11 9 14l-9 27h28l-9-27c5-3 9-8 9-14 0-10-6-18-14-27z"/><path d="M50 19l-5 18 5 8 5-8zM39 62h22" fill="none" stroke="var(--accent)" stroke-width="2.5"/>',
@@ -19,6 +19,14 @@ const engravings:Record<string,string>={
 
 };
 
+const pawnHeroDetails:Record<string,string>={
+ mahoraga:'<g fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="50" cy="7" r="6"/><circle cx="50" cy="7" r="2"/><path d="M50 0v2M43 7h-3M57 7h3"/></g>',
+ saitama:'<path d="M50 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--accent)"/>',
+ motoko:'<path d="M30 18h13v4h14v-4h13" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M38 28h24" stroke="var(--accent)" stroke-width="1.5"/>',
+ griffith:'<path d="M50 2q-8 7 0 14 8-7 0-14z" fill="var(--accent)"/><path d="M40 17q10-8 20 0" fill="none" stroke="var(--accent)" stroke-width="1.5"/>',
+ frieren:'<path d="M50 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="none" stroke="var(--accent)" stroke-width="1.8"/><circle cx="50" cy="9" r="9" fill="none" stroke="var(--accent)" opacity=".55"/>',
+ nezuko:'<path d="M39 17q-8-12 0-15 8 8 3 17M61 17q8-12 0-15-8 8-3 17" fill="var(--accent)" opacity=".9"/><path d="M42 18h16" stroke="var(--accent)" stroke-width="2"/>'
+};
 const queenEmblems:Record<string,string>={
  'demon-slayer':'<g fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="50" cy="47" r="18"/><circle cx="50" cy="47" r="13"/><path d="M50 25v7M50 62v7M28 47h7M65 47h7M35 32l5 5M60 57l5 5M65 32l-5 5M40 57l-5 5"/></g>',
  celestial:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 24l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="50" cy="43" r="21" opacity=".5"/></g>',
@@ -36,5 +44,5 @@ const queenHeroMarks:Record<string,string>={
  nezuko:'<g fill="none" stroke="var(--accent)" stroke-width="2"><path d="M50 24q-12-13 0-22 12 9 0 22zM39 22q-11-7-9-17 12 1 15 13M61 22q11-7 9-17-12 1-15 13" /><path d="M50 5v17"/></g>'
 };
 export function pieceSvg(piece:PieceCode,styleId='demon-slayer',heroId?:string):string {
-  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+'<g class="piece-engraving">'+(engravings[styleId]??engravings['demon-slayer'])+'</g>'+(piece==='q'?(queenEmblems[styleId]??queenEmblems['demon-slayer'])+(heroId?queenHeroMarks[heroId]??'':''):'')+base+'</svg>';
+  return '<svg class="piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+forms[piece]+'<g class="piece-engraving">'+(engravings[styleId]??engravings['demon-slayer'])+'</g>'+(piece==='q'?(queenEmblems[styleId]??queenEmblems['demon-slayer'])+(heroId?queenHeroMarks[heroId]??'':''):piece==='p'&&heroId?(pawnHeroDetails[heroId]??''):'')+base+'</svg>';
 }
