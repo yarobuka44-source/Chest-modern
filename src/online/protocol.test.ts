@@ -18,7 +18,7 @@ describe('friend room remote move validation', () => {
     const game = new Chess();
     game.move('e4');
     expect(applyRemoteMove(game.fen(), 'w', {
-      from: 'e7', to: 'e5', fen: new Chess('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1').fen(),
+      from: 'e7', to: 'e5', capture: false, fen: new Chess('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1').fen(),
     })).toBeNull();
   });
 
@@ -29,7 +29,7 @@ describe('friend room remote move validation', () => {
     expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e4', capture: true, fen: position })).toBeNull();
     const legal = new Chess(position);
     legal.move({ from: 'e7', to: 'e5' });
-    expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e5', fen: position })).toBeNull();
+    expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e5', capture: false, fen: position })).toBeNull();
   });
 
   it('rejects a forged capture flag even when the move and FEN are legal', () => {
