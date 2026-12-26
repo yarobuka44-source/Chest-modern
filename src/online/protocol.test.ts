@@ -23,11 +23,13 @@ describe('friend room remote move validation', () => {
   });
 
   it('rejects illegal moves and forged resulting positions', () => {
-    const start = new Chess().fen();
-    expect(applyRemoteMove(start, 'b', { from: 'e7', to: 'e4', fen: start })).toBeNull();
-    const legal = new Chess();
+    const current = new Chess();
+    current.move({ from: 'e2', to: 'e4' });
+    const position = current.fen();
+    expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e4', fen: position })).toBeNull();
+    const legal = new Chess(position);
     legal.move({ from: 'e7', to: 'e5' });
-    expect(applyRemoteMove(start, 'b', { from: 'e7', to: 'e5', fen: start })).toBeNull();
+    expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e5', fen: position })).toBeNull();
   });
 
   it('rejects a move made by the wrong color', () => {
