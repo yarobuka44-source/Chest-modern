@@ -8,7 +8,7 @@ const isSidePair=(value:unknown,valid:(item:unknown)=>boolean):value is {w:unkno
  const pair=value as Record<string,unknown>;
  return valid(pair.w)&&valid(pair.b);
 };
-const isBattleState=(value:unknown):boolean=>{
+const isBattleState=(value:unknown):value is BattleModeState=>{
  if(!value||typeof value!=='object')return false;
  const v=value as Record<string,unknown>;
  const numberPair=(x:unknown)=>isSidePair(x,n=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<=5);
