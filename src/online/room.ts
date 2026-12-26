@@ -61,8 +61,8 @@ export function isValidRoomCode(value:unknown):value is string{
  return code.length>=1&&code.length<=128&&/^[A-Za-z0-9._-]+$/.test(code);
 }
 
-/** Bound incoming chat bursts so a peer cannot force repeated UI renders. */
-export function createRoomChatRateLimiter(limit=12,windowMs=10_000){
+/** Bound incoming message bursts so a peer cannot force repeated UI renders. */
+export function createRoomMessageRateLimiter(limit=12,windowMs=10_000){
  const safeLimit=Number.isInteger(limit)&&limit>0?Math.min(limit,100):12;
  const safeWindow=Number.isFinite(windowMs)&&windowMs>0?Math.min(windowMs,60_000):10_000;
  let windowStart:number|null=null,count=0;
