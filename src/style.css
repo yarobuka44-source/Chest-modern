@@ -384,3 +384,21 @@ button:disabled{cursor:not-allowed}
 .shell[data-style="cyberpunk"] .anime-showcase{background:radial-gradient(ellipse at 78% 45%,#63e6d544,transparent 52%),linear-gradient(115deg,#0e1b20,#17313a 55%,#10161e)}
 @media(max-width:390px){.anime-showcase{gap:10px;padding:10px}.anime-portrait-wrap{width:88px;height:88px}.anime-copy small{font-size:7px;letter-spacing:1px}.anime-copy p{font-size:9px}.anime-orbit{right:10px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.anime-orbit{animation:none}}
+
+
+/* Anime pawn warriors: expressive face, layered hair, uniform and hero crest. */
+.piece-p .piece-svg{overflow:visible;filter:drop-shadow(0 1px 2px #0009)}
+.piece-p .piece-svg path{stroke:var(--accent);stroke-width:.75;stroke-linejoin:round}
+.piece-p.white .piece-svg{filter:drop-shadow(0 0 2px #fff7) drop-shadow(0 2px 2px #0009)}
+.piece-p.black .piece-svg{filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 2px 2px #0009)}
+.piece-p.passive-active .piece-svg{animation:pawn-awaken 1.8s ease-in-out infinite;filter:drop-shadow(0 0 7px var(--accent)) drop-shadow(0 2px 2px #0009)}
+.piece-p.passive-active:after{content:"✦";position:absolute;top:-.2em;right:-.12em;color:var(--accent);font-size:.48em;text-shadow:0 0 7px var(--accent);pointer-events:none}
+@keyframes pawn-awaken{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.035)}}
+
+/* A captured pawn gets a brief anime-style impact burst and fading crest. */
+.capture-burst{position:absolute;inset:7%;z-index:4;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff 0 3%,var(--accent) 8%,transparent 62%);animation:pawn-soul-burst .72s ease-out both;mix-blend-mode:screen}
+.pawn-capture .capture-burst{background:radial-gradient(circle,#fff7dd 0 4%,var(--accent) 13%,transparent 66%),repeating-conic-gradient(from 10deg,var(--accent-soft) 0 4deg,transparent 4deg 32deg);animation:pawn-soul-burst .9s cubic-bezier(.12,.75,.2,1) both}
+.pawn-capture:after{content:"";position:absolute;inset:12%;z-index:3;border:2px solid var(--accent);border-radius:50%;box-shadow:0 0 15px var(--accent);animation:pawn-impact-ring .85s ease-out both;pointer-events:none}
+@keyframes pawn-soul-burst{0%{transform:scale(.12) rotate(-25deg);opacity:0}24%{opacity:1}100%{transform:scale(1.45) rotate(35deg);opacity:0}}
+@keyframes pawn-impact-ring{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){.piece-p.passive-active .piece-svg,.capture-burst,.pawn-capture:after{animation:none!important}.capture-burst{opacity:.4}}
