@@ -21,7 +21,7 @@ export const emptyStats = (): ChessStats => ({ version: 1, history: [] });
 const validRecord = (value: unknown): value is MatchRecord => {
   if (!value || typeof value !== 'object') return false;
   const item = value as Partial<MatchRecord>;
-  return typeof item.id === 'string' && typeof item.date === 'string' &&
+  return typeof item.id === 'string' && typeof item.date === 'string' && Number.isFinite(Date.parse(item.date)) &&
     (item.mode === 'classic' || item.mode === 'battle') &&
     (item.opponent === 'bot' || item.opponent === 'friend' || item.opponent === 'local') &&
     ['win','loss','draw','white-win','black-win'].includes(String(item.outcome)) &&
