@@ -1,0 +1,61 @@
+export type MatchOpponent = 'bot' | 'friend' | 'local';
+export type MatchOutcome = 'win' | 'loss' | 'draw' | 'white-win' | 'black-win';
+export type MatchRecord = {
+  id: string;
+  date: string;
+  mode: 'classic' | 'battle';
+  opponent: MatchOpponent;
+  outcome: MatchOutcome;
+  userSide: 'w' | 'b' | null;
+  plies: number;
+  pgn: string;
+};
+export type ChessStats = { version: 1; history: MatchRecord[] };
+export type StatsSummary = {
+  games: number; wins: number; losses: number; draws: number;
+  winRate: number; currentStreak: number; bestStreak: number;
+  botGames: number; friendGames: number; localGames: number;
+};
+export const emptyStats = (): ChessStats => ({ version: 1, history: [] });
+const validRecord = (value: unknown): value is MatchRecord => {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Partial<MatchRecord>;
+  return typeof item.id === 'string' && typeof item.date === 'string' &&
+    (item.mode === 'classic' || item.mode === 'battle') &&
+    (item.opponent === 'bot' || item.opponent === 'friend' || item.opponent === 'local') &&
+    ['win','loss','draw','white-win','black-win'].includes(String(item.outcome)) &&
+    (item.userSide === 'w' || item.userSide === 'b' || item.userSide === null) &&
+    Number.isInteger(item.plies) && Number(item.plies) >= 0 &&
+    typeof item.pgn === 'string' && item.pgn.length <= 20000;
+};
+export function loadStats(raw: string | null): ChessStats {
+  if (!raw) return emptyStats();
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as {history?:unknown}).history)) return emptyStats();
+    const history = (parsed as {history:unknown[]}).history.filter(validRecord).slice(0,100);
+    return { version: 1, history };
+  } catch { return emptyStats(); }
+}
+export function recordMatch(stats: ChessStats, match: MatchRecord): ChessStats {
+  if (!validRecord(match) || stats.history.some(item => item.id === match.id)) return stats;
+  return { version: 1, history: [match, ...stats.history].slice(0,100) };
+}
+export function summarizeStats(stats: ChessStats): StatsSummary {
+  const personal = stats.history.filter(item => item.outcome === 'win' || item.outcome === 'loss' || item.outcome === 'draw');
+  const wins = personal.filter(item => item.outcome === 'win').length;
+  const losses = personal.filter(item => item.outcome === 'loss').length;
+  const draws = personal.filter(item => item.outcome === 'draw').length;
+  let currentStreak = 0;
+  for (const item of personal) { if (item.outcome !== 'win') break; currentStreak++; }
+  let bestStreak = 0, streak = 0;
+  for (const item of [...personal].reverse()) { streak = item.outcome === 'win' ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak); }
+  return {
+    games: stats.history.length, wins, losses, draws,
+    winRate: personal.length ? Math.round(wins / personal.length * 100) : 0,
+    currentStreak, bestStreak,
+    botGames: stats.history.filter(item => item.opponent === 'bot').length,
+    friendGames: stats.history.filter(item => item.opponent === 'friend').length,
+    localGames: stats.history.filter(item => item.opponent === 'local').length
+  };
+}
