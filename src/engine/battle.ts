@@ -24,7 +24,7 @@ export function activateQueenSkill(state:BattleModeState,side:'w'|'b',hero:Queen
  else if(hero.id==='frieren')next.nextOtherMoveBonus[side]=true;
  else if(hero.id==='nezuko')next.nextPawnCaptureBonus[side]=true;
  else {next.queenGuard[side]=Math.max(next.queenGuard[side],1);if(hero.id==='griffith')next.guardEnergyBonus[side]=true;}
- const message=hero.id==='saitama'?'Charged: your Queen's next capture gains a powerful impact.'
+ const message=hero.id==='saitama'?"Charged: your Queen's next capture gains a powerful impact."
   :hero.id==='motoko'?'Overclock active: your next Queen move earns bonus Data.'
   :hero.id==='frieren'?'Spellcraft active: your next move with another piece earns bonus Arcane.'
   :hero.id==='nezuko'?'Crimson Bloom active: when you lose a Pawn, gain bonus Bloom.'
