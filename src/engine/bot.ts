@@ -47,9 +47,22 @@ function quiescence(game:Chess,alpha:number,beta:number,perspective:'w'|'b',maxi
     if(maximizing){if(stand>=beta)return beta;alpha=Math.max(alpha,stand);}
     else{if(stand<=alpha)return alpha;beta=Math.min(beta,stand);}
   }
-  if(remaining<=0)return stand;
   let moves=ordered(game.moves({verbose:true}));
+  // At the quiescence horizon, never evaluate a checked king as if it could stand still.
+  // Search one bounded layer of legal evasions; terminal checks and the node ceiling still apply.
+  if(remaining<=0&&!inCheck)return stand;
   if(!moves.length)return inCheck?(maximizing?-MATE:MATE):0;
+  if(remaining<=0&&inCheck){
+    let best=maximizing?-Infinity:Infinity;
+    for(const move of moves){
+      if(!visit(budget))break;
+      game.move(move);
+      const score=game.isCheckmate()?(maximizing?-MATE:MATE):game.isDraw()?0:table(game,perspective);
+      game.undo();
+      best=maximizing?Math.max(best,score):Math.min(best,score);
+    }
+    return Number.isFinite(best)?best:stand;
+  }
   if(!inCheck)moves=moves.filter(m=>!!m.captured||!!m.promotion);
   if(!moves.length)return stand;
   let best=maximizing?(inCheck?-Infinity:stand):(inCheck?Infinity:stand);
@@ -93,10 +106,13 @@ export function chooseBotMove(fen:string,difficulty:BotDifficulty='normal'):BotM
   const budget:Budget={nodes:0,maxNodes:difficulty==='easy'?500:difficulty==='normal'?1800:4200,exhausted:false};
   let bestMove=moves[0];
   let bestScore=-Infinity;
+  // Give every root candidate a fair share. A single forcing first move must not
+  // consume the entire phone-safe budget and prevent the remaining moves being scored.
+  const perMoveBudget=Math.max(64,Math.ceil(budget.maxNodes/moves.length));
   for(const move of moves){
-    if(budget.exhausted)break;
+    const branchBudget:Budget={nodes:0,maxNodes:perMoveBudget,exhausted:false};
     game.move(move);
-    const score=search(game,depth-1,-Infinity,Infinity,color,false,budget);
+    const score=search(game,depth-1,-Infinity,Infinity,color,false,branchBudget);
     game.undo();
     if(score>bestScore){bestScore=score;bestMove=move;}
   }
