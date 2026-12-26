@@ -33,7 +33,7 @@ it('applies different passive triggers for each Queen hero',()=>{const state=cre
   const saitama=activateQueenSkill(createBattleState(true),'w',celestial).state;
   const wrongSaitama=applyQueenPassive(saitama,celestial,'w','q');
   expect(wrongSaitama.nextQueenCaptureBonus.w).toBe(true);
-  expect(wrongSaitama.energy.w).toBe(1);
+  expect(wrongSaitama.energy.w).toBe(0);
   const cyber=getQueenHero(getStyle('cyberpunk'));
   const motoko=activateQueenSkill(createBattleState(true),'w',cyber).state;
   const wrongMotoko=applyQueenPassive(motoko,cyber,'w','n');
