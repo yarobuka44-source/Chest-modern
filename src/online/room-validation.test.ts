@@ -27,6 +27,7 @@ describe('friend room message validation',()=>{
   const hello:RoomMessage={type:'hello',fen:'fen',pgn:'',styleId:'demon-slayer',mode:'classic'};
   const reset:RoomMessage={type:'reset',fen:'fen',pgn:'',styleId:'demon-slayer',mode:'classic'};
   const move:RoomMessage={type:'move',...snapshot,from:'e2',to:'e4',capture:false};
+  const skill:RoomMessage={type:'skill',side:'b'};
   expect(isRoomMessageAllowed('host',hello)).toBe(false);
   expect(isRoomMessageAllowed('host',reset)).toBe(false);
   expect(isRoomMessageAllowed('host',move)).toBe(true);
