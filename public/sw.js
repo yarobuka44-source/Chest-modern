@@ -1,4 +1,4 @@
-const CACHE='yaro-chess-shell-v11';
+const CACHE='yaro-chess-shell-v12';
 const CORE=['/','/manifest.webmanifest','/icons/yaro-chess.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
