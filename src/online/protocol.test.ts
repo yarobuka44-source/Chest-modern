@@ -9,7 +9,7 @@ describe('friend room remote move validation', () => {
     const expected = new Chess(current.fen());
     expected.move({ from: 'e7', to: 'e5' });
     const accepted = applyRemoteMove(current.fen(), 'b', {
-      from: 'e7', to: 'e5', fen: expected.fen(),
+      from: 'e7', to: 'e5', capture: false, fen: expected.fen(),
     });
     expect(accepted?.fen()).toBe(expected.fen());
   });
@@ -26,14 +26,33 @@ describe('friend room remote move validation', () => {
     const current = new Chess();
     current.move({ from: 'e2', to: 'e4' });
     const position = current.fen();
-    expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e4', fen: position })).toBeNull();
+    expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e4', capture: true, fen: position })).toBeNull();
     const legal = new Chess(position);
     legal.move({ from: 'e7', to: 'e5' });
     expect(applyRemoteMove(position, 'b', { from: 'e7', to: 'e5', fen: position })).toBeNull();
   });
 
+  it('rejects a forged capture flag even when the move and FEN are legal', () => {
+    const current = new Chess();
+    current.move({ from: 'e2', to: 'e4' });
+    const expected = new Chess(current.fen());
+    expected.move({ from: 'd7', to: 'd5' });
+    expect(applyRemoteMove(current.fen(), 'b', {
+      from: 'd7', to: 'd5', capture: true, fen: expected.fen(),
+    })).toBeNull();
+  });
+
+  it('requires the capture flag for an actual capture', () => {
+    const current = new Chess('4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1');
+    const expected = new Chess(current.fen());
+    expected.move({ from: 'e4', to: 'd5' });
+    expect(applyRemoteMove(current.fen(), 'w', {
+      from: 'e4', to: 'd5', capture: false, fen: expected.fen(),
+    })).toBeNull();
+  });
+
   it('rejects a move made by the wrong color', () => {
     const start = new Chess().fen();
-    expect(applyRemoteMove(start, 'b', { from: 'e2', to: 'e4', fen: start })).toBeNull();
+    expect(applyRemoteMove(start, 'b', { from: 'e2', to: 'e4', capture: false, fen: start })).toBeNull();
   });
 });
