@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {isRoomMessage,isRoomMessageAllowed,isValidRoomCode,type RoomMessage} from './room';
+import {createRoomChatRateLimiter,isRoomMessage,isRoomMessageAllowed,isValidRoomCode,type RoomMessage} from './room';
 
 const snapshot={fen:'start',pgn:'',styleId:'demon-slayer',mode:'classic' as const,
  battle:{enabled:false,energy:{w:3,b:3},queenGuard:{w:0,b:0},nextQueenCaptureBonus:{w:false,b:false},
@@ -44,4 +44,19 @@ describe('friend room protocol',()=>{
   expect(isRoomMessageAllowed('guest',reset)).toBe(true);
   expect(isRoomMessageAllowed('guest',skill)).toBe(false);
  });
+
+ it('limits incoming chat bursts and resets after the time window',()=>{
+  const allow=createRoomChatRateLimiter(2,1000);
+  expect(allow(100)).toBe(true);
+  expect(allow(200)).toBe(true);
+  expect(allow(300)).toBe(false);
+  expect(allow(1099)).toBe(false);
+  expect(allow(1100)).toBe(true);
+ });
+ it('fails closed for invalid rate-limiter timestamps',()=>{
+  const allow=createRoomChatRateLimiter();
+  expect(allow(Number.NaN)).toBe(false);
+  expect(allow(100)).toBe(true);
+ });
+
 });
