@@ -42,10 +42,10 @@ export function recordMatch(stats: ChessStats, match: MatchRecord): ChessStats {
   return { version: 1, history: [match, ...stats.history].slice(0,100) };
 }
 export function summarizeStats(stats: ChessStats): StatsSummary {
-  const personal = stats.history.filter(item => item.outcome === 'win' || item.outcome === 'loss' || item.outcome === 'draw');
+  const personal = stats.history.filter(item => item.outcome === 'win' || item.outcome === 'loss' || item.outcome === 'draw' && item.opponent !== 'local');
   const wins = personal.filter(item => item.outcome === 'win').length;
   const losses = personal.filter(item => item.outcome === 'loss').length;
-  const draws = personal.filter(item => item.outcome === 'draw').length;
+  const draws = stats.history.filter(item => item.outcome === 'draw').length;
   let currentStreak = 0;
   for (const item of personal) { if (item.outcome !== 'win') break; currentStreak++; }
   let bestStreak = 0, streak = 0;
