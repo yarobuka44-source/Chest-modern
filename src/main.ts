@@ -56,7 +56,7 @@ function render(){
  root.querySelector<HTMLButtonElement>('#room-create')!.onclick=()=>startFriendRoom('host','');
  root.querySelector<HTMLButtonElement>('#room-join')!.onclick=()=>startFriendRoom('guest',root.querySelector<HTMLInputElement>('#room-code')!.value);
  root.querySelector<HTMLButtonElement>('#room-leave')!.onclick=()=>{friendRoom?.close();friendRoom=null;onlineSide=null;roomStatus='offline';roomCode='';render()};
- root.querySelector<HTMLButtonElement>('#copy-room')?.addEventListener('click',()=>{void navigator.clipboard?.writeText(roomCode)});
+ root.querySelector<HTMLButtonElement>('#copy-room')?.addEventListener('click',async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(roomCode);notice='Room code copied.'}catch{const field=document.createElement('textarea');field.value=roomCode;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const copied=document.execCommand('copy');field.remove();notice=copied?'Room code copied.':'Could not copy room code. Press and hold the room code to copy it.'}render()});
  root.querySelector<HTMLButtonElement>('#queen-skill')?.addEventListener('click',()=>{if(friendRoom&&onlineSide==='b'){friendRoom.send({type:'skill',side:'b'});notice='Skill activation requested…';effectClass='';render();return}const result=activateQueenSkill(battleState,game.turn(),hero);battleState=result.state;notice=result.message;effectClass=result.ok?'ability-ready':'';if(result.ok&&friendRoom)friendRoom.send({type:'hello',fen:game.fen(),pgn:game.pgn(),styleId,mode:gameMode,battle:battleState,abilities});render()});
 }
 function startFriendRoom(role:'host'|'guest',code:string){
