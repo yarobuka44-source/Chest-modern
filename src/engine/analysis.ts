@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess, type Square } from 'chess.js';
 import { chooseBotMove, evaluatePosition } from './bot';
 export type MoveGrade = 'best' | 'good' | 'inaccuracy' | 'mistake' | 'blunder';
 export type ReviewedMove = { ply:number; side:'w'|'b'; san:string; grade:MoveGrade; gap:number; note:string };
@@ -10,7 +10,7 @@ export function analyzePgn(pgn:string,maxPlies=40):GameReview {
   const before=game.fen(),side=game.turn(); const suggested=chooseBotMove(before,'easy');
   const actual=game.move({from:move.from,to:move.to,...(move.promotion?{promotion:move.promotion}:{})}); if(!actual)continue;
   const actualScore=evaluatePosition(game.fen(),side); let bestScore=actualScore;
-  if(suggested){const candidate=new Chess(before);candidate.move(suggested);bestScore=evaluatePosition(candidate.fen(),side)}
+  if(suggested){const candidate=new Chess(before);candidate.move({from:suggested.from as Square,to:suggested.to as Square,...(suggested.promotion?{promotion:suggested.promotion as 'q'|'r'|'b'|'n'}:{})});bestScore=evaluatePosition(candidate.fen(),side)}
   const gap=Math.max(0,bestScore-actualScore);
   const grade:MoveGrade=actual.san.includes('#')?'best':gap>=350?'blunder':gap>=180?'mistake':gap>=85?'inaccuracy':gap<=20?'best':'good';
   const note=actual.san.includes('#')?'Checkmate.':actual.san.includes('+')?'Gives check.':actual.captured?'Capture: '+actual.captured.toUpperCase()+'.':actual.promotion?'Promotes to '+actual.promotion.toUpperCase()+'.':grade==='blunder'?'The quick engine found a much stronger alternative.':grade==='mistake'?'A stronger move was available.':grade==='inaccuracy'?'A small evaluation opportunity was missed.':grade==='best'?'Matches the quick engine preference.':'A reasonable move by the quick review.';
