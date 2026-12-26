@@ -37,4 +37,14 @@ describe('offline chess bot',()=>{
   expect(chooseBotMove(game.fen(),'normal')).toBeNull();
  });
 
+
+ it('takes a forced checkmate instead of a quiet move',()=>{
+  const game=new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');
+  const move=chooseBotMove(game.fen(),'easy');
+  expect(move).not.toBeNull();
+  const result=game.move(move!);
+  expect(result.san).toContain('#');
+  expect(game.isCheckmate()).toBe(true);
+ });
+
 });
