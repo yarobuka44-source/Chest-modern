@@ -6,6 +6,9 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Legal chess movement, captures, check/checkmate/draw detection through chess.js.
 - Responsive local two-player board with new game, undo and board flip.
 - Tactical move hints powered by the offline YARO BOT search; suggested origin and destination squares are highlighted without changing the position.
+- Immersive chess-board view with native fullscreen where supported, a fixed-screen fallback, Escape-to-close behavior and landscape-friendly PWA orientation.
+- Hint guidance uses distinct origin/destination highlights, cancels stale calculations after position changes and is disabled when it is not the local player's turn in a Friend Room.
+- Bot search respects drawn and finished positions, including insufficient material and the fifty-move rule.
 - End-of-match result panel with one-tap rematch; friend-room rematches are host-authoritative.
 - Local quick move review with best/good/inaccuracy/mistake/blunder estimates for up to 40 plies. It is a lightweight one-ply heuristic, not a tournament-grade engine verdict.
 - Player profile, recent match history, win rate, streaks and Bot/Friend/Local splits stored only in local storage.
@@ -106,7 +109,9 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - Select one of your pieces to reveal legal destinations. Empty legal squares use a dot; occupied capture squares use a ring.
 - The selected square, previous move and check status use separate visual treatments.
 - Use **Flip** to rotate the board without changing whose turn it is.
-- Use **Hint** for a suggested move. A hint only highlights the suggestion; it does not move a piece.
+- Use **FULL SCREEN** to expand the board across the display. Use **CLOSE BOARD** or Escape to return. Supported browsers enter native fullscreen; other browsers use an in-page immersive fallback.
+- Rotate the phone to landscape for a wider board when playing in fullscreen. The installed PWA allows both portrait and landscape orientations.
+- Use **Hint** for a suggested move. The source square and destination square receive different highlights; a hint never moves a piece. Hints are unavailable while the opponent controls the turn in a Friend Room.
 - Use **Undo** in a local match to take back the latest move. Undo is unavailable in an active Friend Room so both players keep the same position.
 - When a pawn reaches the last rank, choose Queen, Rook, Bishop or Knight in the promotion dialog.
 
