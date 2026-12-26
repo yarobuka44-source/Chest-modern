@@ -40,7 +40,8 @@ const validSnapshot=(v:Record<string,unknown>)=>
 
 /** Reject malformed or oversized peer data before it reaches game logic or the DOM. */
 export function isRoomMessage(value:unknown):value is RoomMessage{
- if(!value||typeof value!=='object')return false;
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;
+ try{if(JSON.stringify(value).length>32_768)return false}catch{return false}
  const v=value as Record<string,unknown>;
  if(v.type==='skill')return v.side==='w'||v.side==='b';
  if(v.type==='chat')return typeof v.text==='string'&&v.text.length>0&&v.text.length<=500;
