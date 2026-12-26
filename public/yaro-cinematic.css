@@ -68,3 +68,99 @@
 @keyframes piece-bishop-land{0%{transform:translateY(-16%) rotate(-5deg) scale(1.08);filter:brightness(1.55) drop-shadow(0 0 10px var(--accent))}72%{transform:translateY(1%) rotate(2deg) scale(.98)}100%{transform:translateY(0) rotate(0) scale(1)}}
 @keyframes piece-knight-land{0%{transform:translateY(-24%) rotate(8deg) scale(1.1);filter:brightness(1.7) drop-shadow(0 0 11px var(--accent))}48%{transform:translateY(3%) rotate(-3deg) scale(.94)}76%{transform:translateY(-2%) rotate(1deg) scale(1.02)}100%{transform:translateY(0) rotate(0) scale(1)}}
 @keyframes piece-pawn-land{0%{transform:translateY(-9%) scale(.94);filter:brightness(1.45) drop-shadow(0 0 7px var(--accent))}58%{transform:translateY(2%) scale(1.06)}100%{transform:translateY(0) scale(1)}}
+
+
+/* YARO CHESS — compact editorial polish and safe mobile fit. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.shell{width:100%;max-width:780px;min-width:0;padding:clamp(12px,3.5vw,22px) clamp(10px,3.2vw,18px) 26px}
+.top,.intro,.arena,.play-options,.profile-panel,.collection-panel,.ability-panel,.hero-panel,.piece-gallery{min-width:0;max-width:100%}
+.top{gap:10px;padding-bottom:12px}
+.top small,.intro small,.section-heading small{letter-spacing:1.35px;line-height:1.35}
+.top h1{font-size:clamp(17px,4.8vw,20px);letter-spacing:1.5px}
+.online{max-width:46%;white-space:normal;text-align:center;line-height:1.25;padding:6px 8px}
+.intro{align-items:center;padding:17px 2px 13px;gap:10px}
+.intro>div{min-width:0}
+.intro h2{font-size:clamp(21px,6vw,32px);line-height:1.12;overflow-wrap:anywhere}
+.intro p{font-size:11px;line-height:1.45;max-width:34ch}
+.intro select{min-width:0;max-width:42%;padding:9px 7px}
+.arena{padding:clamp(8px,2.4vw,12px);border-radius:14px}
+.arena-scene{min-height:72px;padding:10px;align-items:center;gap:8px}
+.scene-copy{max-width:78%;min-width:0;gap:5px}
+.scene-copy small,.scene-motif,.arena-head{font-size:8px;letter-spacing:.9px;line-height:1.35}
+.scene-copy span{font-size:10px;line-height:1.42;overflow-wrap:anywhere}
+.scene-motif{max-width:22%;overflow-wrap:anywhere}
+.arena-head{padding:11px 2px 8px;gap:8px;align-items:center}
+.arena-head span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.frame{width:100%;padding:clamp(4px,1.4vw,7px);border-radius:9px}
+.board{width:100%;max-width:100%;aspect-ratio:1;touch-action:manipulation}
+.cell{min-width:0;min-height:0}
+.piece{max-width:84%;max-height:84%}
+.rank,.file{font-size:clamp(6px,1.7vw,8px);line-height:1}
+.status{min-width:0;gap:7px;padding:11px 2px 3px;align-items:flex-start}
+.status i{flex:none;margin:5px 0 0}
+.status strong{min-width:0;flex:1;font-size:clamp(10px,2.8vw,12px);line-height:1.4;overflow-wrap:anywhere}
+.status span{flex:none;margin-left:4px;font-size:9px;white-space:nowrap}
+.move-history{max-height:62px;gap:6px;padding:7px 2px 2px;font-size:10px}
+.move-history span{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.move-history em{font-style:normal;color:#ddd5c6;font-variant-numeric:tabular-nums}
+.toast{font-size:10px;line-height:1.45;overflow-wrap:anywhere;padding:9px 10px}
+.controls{gap:7px;margin:11px 0}
+.controls button{min-height:42px;padding:10px 7px;font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+.ability-panel{gap:10px;padding:11px;align-items:center}
+.ability-copy{gap:5px}
+.ability-copy small{font-size:8px;line-height:1.35;letter-spacing:.75px}
+.ability-copy b{font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.ability-copy p{font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.ability-hint{font-size:8px;line-height:1.4}
+#ability-piece{min-width:0;width:76px;max-width:76px;min-height:42px;font-size:10px}
+.ability-button{min-width:76px;min-height:44px;padding:9px 8px;font-size:9px;letter-spacing:.5px}
+.hero-panel{gap:11px;padding:12px}
+.hero-panel>div:nth-child(2){min-width:0}
+.hero-panel h3{font-size:clamp(15px,4vw,19px);line-height:1.2;overflow-wrap:anywhere}
+.hero-panel p{font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.hero-panel>button,#queen-skill{min-width:0;min-height:46px;font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+.battle-energy{gap:6px 8px}
+.battle-energy span{font-size:8px;padding:5px 6px;overflow-wrap:anywhere}
+.section-heading{gap:8px;min-width:0}
+.section-heading span{font-size:8px;line-height:1.35;text-align:right}
+.piece-grid{gap:6px}
+.piece-grid article{min-width:0;min-height:94px;padding:9px 7px;gap:5px}
+.piece-grid b{font-size:9px;line-height:1.25;overflow-wrap:anywhere}
+.piece-grid small{font-size:8px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:420px){
+ .shell{padding:12px 9px 22px}
+ .top{gap:8px}
+ .brand-mark{width:36px;height:36px;font-size:21px;border-radius:10px}
+ .online{font-size:8px;max-width:42%;padding:5px 6px}
+ .intro{align-items:flex-start}
+ .intro select{max-width:40%;font-size:10px}
+ .scene-copy{max-width:82%}
+ .scene-motif{max-width:18%;font-size:7px}
+ .arena-head{font-size:7px;letter-spacing:.6px}
+ .controls button{flex:1 1 calc(33.333% - 7px);min-width:0}
+ .ability-panel{display:grid;grid-template-columns:32px minmax(0,1fr) 74px;gap:8px}
+ .ability-symbol{width:32px;height:32px;font-size:19px}
+ #ability-piece{grid-column:2;grid-row:2;width:100%;max-width:none}
+ .ability-button{grid-column:3;grid-row:2;width:100%;min-width:0}
+ .ability-copy{grid-column:2/4;grid-row:1}
+ .hero-panel{grid-template-columns:36px minmax(0,1fr)}
+ .hero-art{width:36px;height:44px}
+ .hero-panel>button,#queen-skill{grid-column:1/-1;width:100%}
+ .piece-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:350px){
+ .shell{padding-inline:7px}
+ .arena{padding:7px}
+ .frame{padding:4px}
+ .status span{font-size:8px}
+ .ability-panel{grid-template-columns:28px minmax(0,1fr) 66px;gap:7px}
+ .ability-symbol{width:28px;height:28px}
+ .ability-button{font-size:8px;padding:8px 4px}
+ #ability-piece{font-size:9px}
+ .controls button{font-size:9px}
+}
+@media(min-width:600px){
+ .shell{padding:24px 20px 32px}
+ .arena{padding:14px}
+ .scene-copy span{font-size:11px}
+}
