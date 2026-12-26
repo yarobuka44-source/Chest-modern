@@ -5,6 +5,8 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 ## Current implementation
 - Legal chess movement, captures, check/checkmate/draw detection through chess.js.
 - Responsive local two-player board with new game, undo and board flip.
+- Tactical move hints powered by the offline YARO BOT search; suggested origin and destination squares are highlighted without changing the position.
+- Copy current FEN position to the clipboard for sharing or analysis; PGN remains available for full game records.
 - Offline YARO BOT opponent with Easy, Normal and Hard minimax search.
 - Friend Rooms using PeerJS/WebRTC data channels; share the full room ID to invite a friend.
 - Separate Classic Mode and Battle Mode. Classic Mode keeps official chess rules; Battle Mode adds character-specific Queen passives, energy and active skills.
