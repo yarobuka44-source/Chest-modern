@@ -1,7 +1,7 @@
 import { Peer, type DataConnection } from 'peerjs';
 import type { BattleModeState } from '../engine/battle';
 import type { AbilityState } from '../engine/abilities';
-export type RoomMessage={type:'hello';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'move';fen:string;pgn:string;styleId:string;from:string;to:string;promotion?:string;capture:boolean;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'reset';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'chat';text:string};
+export type RoomMessage={type:'hello';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'move';fen:string;pgn:string;styleId:string;from:string;to:string;promotion?:string;capture:boolean;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'reset';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'skill';side:'w'|'b'}|{type:'chat';text:string};
 
 const isSidePair=(value:unknown,valid:(item:unknown)=>boolean):value is {w:unknown;b:unknown}=>{
  if(!value||typeof value!=='object')return false;
@@ -42,7 +42,7 @@ const validSnapshot=(v:Record<string,unknown>)=>
 export function isRoomMessage(value:unknown):value is RoomMessage{
  if(!value||typeof value!=='object')return false;
  const v=value as Record<string,unknown>;
- if(v.type==='chat')return typeof v.text==='string'&&v.text.length>0&&v.text.length<=500;
+ if(v.type==='skill')return v.side==='w'||v.side==='b';\n if(v.type==='chat')return typeof v.text==='string'&&v.text.length>0&&v.text.length<=500;
  if(v.type==='hello'||v.type==='reset')return validSnapshot(v);
  if(v.type==='move')return validSnapshot(v)&&
   typeof v.from==='string'&&/^[a-h][1-8]$/.test(v.from)&&
@@ -52,7 +52,7 @@ export function isRoomMessage(value:unknown):value is RoomMessage{
  return false;
 };
 
-export function isRoomMessageAllowed(role:'host'|'guest',message:RoomMessage):boolean{return role==='guest'||message.type!=='hello'&&message.type!=='reset';}
+export function isRoomMessageAllowed(role:'host'|'guest',message:RoomMessage):boolean{return role==='guest'?message.type!=='skill':message.type==='move'||message.type==='skill'||message.type==='chat';}
 
 export class FriendRoom {
  private peer:Peer;
