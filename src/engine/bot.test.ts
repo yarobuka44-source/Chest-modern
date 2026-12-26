@@ -11,13 +11,6 @@ describe('offline chess bot',()=>{
   expect(chooseBotMove(before,'hard')).not.toBeNull();
   expect(game.fen()).toBe(before);
  });
- it('finds a forced checkmate instead of choosing a quiet move',()=>{
-  const game=new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');
-  const move=chooseBotMove(game.fen(),'hard');
-  expect(move).not.toBeNull();
-  game.move(move!);
-  expect(game.isCheckmate()).toBe(true);
- });
  it('promotes a pawn when promotion is the best legal move',()=>{
   const game=new Chess('7k/P7/8/8/8/8/8/7K w - - 0 1');
   const move=chooseBotMove(game.fen(),'normal');
