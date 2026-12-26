@@ -123,6 +123,7 @@ Battle skills are character-specific and are deliberately unavailable in Classic
 ### Profile, collection and review
 - Match records, recent results, XP, hero mastery and achievements are stored locally in the browser on the device used to play.
 - The profile keeps a bounded recent history; it is not a cloud account and does not automatically synchronize between devices.
+- Use **Export profile backup** to save match history as a JSON file. **Restore profile backup** validates the file and asks before replacing the current profile. Keep a copy outside the browser; profile backups contain match records and PGNs, not the active board state.
 - **Quick Move Review** evaluates up to 40 plies with a lightweight local one-ply estimate. Grades are guidance, not a claim of perfect engine analysis or tournament-level accuracy.
 - PGN is the portable record for a complete game. FEN copies only the current board position.
 - Resetting statistics clears the local profile history and its derived collection progress. Export a PGN first if you want to keep a particular game.
