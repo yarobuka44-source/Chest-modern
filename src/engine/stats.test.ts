@@ -22,6 +22,11 @@ describe('local player statistics',()=>{
     const stats=recordMatch(emptyStats(),match('1','white-win','local'));
     expect(summarizeStats(stats)).toMatchObject({games:1,wins:0,losses:0,draws:0,winRate:0,localGames:1});
   });
+  it('drops records with invalid dates from local storage',()=>{
+    const invalid={...match('bad','win'),date:'not-a-date'};
+    const loaded=loadStats(JSON.stringify({version:1,history:[invalid,match('good','draw')]}));
+    expect(loaded.history.map(item=>item.id)).toEqual(['good']);
+  });
   it('recovers safely from invalid storage and caps history at 100',()=>{
     expect(loadStats('{broken')).toEqual(emptyStats());
     let stats=emptyStats();
