@@ -100,6 +100,8 @@ function queueBotMove(){
     }
     const moving=game.get(move.from as Square),captured=game.get(move.to as Square),botCharged=gameMode==='battle'&&moving?.type==='q'&&battleState.nextQueenCaptureBonus.b,botBoost=gameMode==='battle'&&((botHero.id==='motoko'&&moving?.type==='q'&&battleState.nextQueenMoveBonus.b)||(botHero.id==='frieren'&&moving?.type!=='q'&&battleState.nextOtherMoveBonus.b)||(botHero.id==='nezuko'&&captured?.type==='p'&&battleState.nextPawnCaptureBonus.w));
     const result=game.move(move);
+    const styleCharge= moving ? consumeCaptureCharge(abilities.b,moving.type,'b') : {state:abilities.b,empowered:false};
+    if(result.captured&&styleCharge.empowered)abilities={...abilities,b:styleCharge.state};
     if(moving){lastMoveWasBot=true;abilityHistory.push(abilityBeforeBotMove);if(abilityHistory.length>500)abilityHistory.shift();battleHistory.push(battleBeforeBotMove);if(battleHistory.length>500)battleHistory.shift()}
     if(moving&&gameMode==='battle'){
      const defender='w' as const;
@@ -107,8 +109,8 @@ function queueBotMove(){
      const threatened=queen&&game.isAttacked(queen,'b')?defender:undefined;
      battleState=applyQueenPassive(battleState,botHero,'b',moving.type,result.captured??captured?.type,threatened);
     }
-    notice=result.captured?describeCapture({kind:'capture',empowered:!!botCharged,piece:pieceNames[result.captured],style:current().name,detail:current().capture}):'YARO BOT moved.';
-    if(botCharged)notice+=' · Serious Punch empowered the capture.';else if(botBoost)notice+=' · '+botHero.skill+' passive bonus activated.';effectClass=result.captured?(botCharged||botBoost?'empowered ability-q':'capture'):botBoost?'ability-ready':'';
+    notice=result.captured?describeCapture({kind:'capture',empowered:!!botCharged||styleCharge.empowered,piece:pieceNames[result.captured],style:current().name,detail:current().capture}):'YARO BOT moved.';
+    if(botCharged)notice+=' · Serious Punch empowered the capture.';else if(styleCharge.empowered)notice+=' · '+current().name+' style ability empowered the capture.';else if(botBoost)notice+=' · '+botHero.skill+' passive bonus activated.';effectClass=result.captured?(botCharged||styleCharge.empowered||botBoost?'empowered ability-q':'capture'):botBoost?'ability-ready':'';
     selected=null;targets=[];last={from:move.from as Square,to:move.to as Square};lastCapture=!!result.captured;
    }
   }catch{notice='YARO BOT could not complete its move.'}
