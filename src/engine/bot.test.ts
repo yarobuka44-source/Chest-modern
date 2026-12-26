@@ -21,6 +21,14 @@ describe('offline chess bot',()=>{
   expect(()=>game.move(move!)).not.toThrow();
   expect(game.get('a8')?.type).toBe('q');
  });
+ it('takes a checking queen when the capture is legal',()=>{
+  const game=new Chess('7k/8/8/8/8/8/6q1/6RK w - - 0 1');
+  expect(game.isCheck()).toBe(true);
+  const move=chooseBotMove(game.fen(),'hard');
+  expect(move).toEqual({from:'g1',to:'g2'});
+  expect(()=>game.move(move!)).not.toThrow();
+  expect(game.get('g2')?.type).toBe('r');
+ });
  it('does not try to move from a stalemate position',()=>{
   const game=new Chess('7k/5K2/6Q1/8/8/8/8/8 b - - 0 1');
   expect(game.isStalemate()).toBe(true);
