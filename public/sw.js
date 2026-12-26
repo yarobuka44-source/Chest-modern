@@ -1,4 +1,4 @@
-const CACHE='yaro-chess-shell-v1';
+const CACHE='yaro-chess-shell-v2';
 const CORE=['/','/manifest.webmanifest','/icons/yaro-chess.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
@@ -25,8 +25,10 @@ self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
  event.respondWith((async()=>{
+  const url=new URL(request.url);
+  const networkFirst=request.mode==='navigate'||url.pathname==='/sw.js';
   const cached=await caches.match(request);
-  if(cached)return cached;
+  if(cached&&!networkFirst)return cached;
   try{
    const response=await fetch(request);
    if(response.ok){
@@ -35,6 +37,7 @@ self.addEventListener('fetch',event=>{
    }
    return response;
   }catch{
+   if(cached)return cached;
    return new Response('YARO CHESS is offline and this resource is not cached.',{status:503,statusText:'Offline'});
   }
  })());
