@@ -43,7 +43,8 @@ const validSnapshot=(v:Record<string,unknown>)=>
 export function isRoomMessage(value:unknown):value is RoomMessage{
  if(!value||typeof value!=='object')return false;
  const v=value as Record<string,unknown>;
- if(v.type==='skill')return v.side==='w'||v.side==='b';\n if(v.type==='chat')return typeof v.text==='string'&&v.text.length>0&&v.text.length<=500;
+ if(v.type==='skill')return v.side==='w'||v.side==='b';
+ if(v.type==='chat')return typeof v.text==='string'&&v.text.length>0&&v.text.length<=500;
  if(v.type==='hello'||v.type==='reset')return validSnapshot(v);
  if(v.type==='move')return validSnapshot(v)&&
   typeof v.from==='string'&&/^[a-h][1-8]$/.test(v.from)&&
