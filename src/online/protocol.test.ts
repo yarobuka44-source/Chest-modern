@@ -17,7 +17,7 @@ describe('friend room remote move validation', () => {
   it('rejects a move when it is not the remote side turn', () => {
     const game = new Chess();
     game.move('e4');
-    expect(applyRemoteMove(game.fen(), 'b', {
+    expect(applyRemoteMove(game.fen(), 'w', {
       from: 'e7', to: 'e5', fen: new Chess('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1').fen(),
     })).toBeNull();
   });
