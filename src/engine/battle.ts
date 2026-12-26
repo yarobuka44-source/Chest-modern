@@ -28,7 +28,7 @@ export function activateQueenSkill(state:BattleModeState,side:'w'|'b',hero:Queen
   :hero.id==='motoko'?'Overclock active: your next Queen move earns bonus Data.'
   :hero.id==='frieren'?'Spellcraft active: your next move with another piece earns bonus Arcane.'
   :hero.id==='nezuko'?'Crimson Bloom active: when you lose a Pawn, gain bonus Bloom.'
-  :hero.id==='griffith'?'Eclipse active: your Queen's guard blocks one capture and restores Omen energy.'
+  :hero.id==='griffith'?"Eclipse active: your Queen's guard blocks one capture and restores Omen energy."
   :'Adaptation Guard active: your Queen is protected from the next capture.';
  return {state:next,ok:true,message};
 }
