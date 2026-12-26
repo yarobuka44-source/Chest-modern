@@ -138,7 +138,7 @@ Battle skills are character-specific and are deliberately unavailable in Classic
 ## Mobile interaction and accessibility
 - The board remains the primary play surface and scales as a square within the available screen width.
 - Controls wrap into compact rows on narrow screens; secondary panels are constrained to the same content width.
-- Keyboard users receive visible focus indicators. Board squares are real buttons with square names and piece labels for assistive technology.
+- Keyboard users receive visible focus indicators. Board squares are real buttons with square names and piece labels for assistive technology. Focus stays on the active control or square when the interface refreshes after a move or action.
 - Move status and incoming chat use live regions where appropriate.
 - Reduced-motion preferences disable or minimize cinematic effects. Core gameplay does not depend on animation.
 - The interface uses system fonts and CSS effects rather than heavyweight animation libraries to keep the install small and responsive.
