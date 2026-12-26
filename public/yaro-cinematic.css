@@ -164,3 +164,183 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
  .arena{padding:14px}
  .scene-copy span{font-size:11px}
 }
+
+
+/* YARO CHESS — premium compact HUD refinement (mobile-first, board stays primary). */
+.shell{
+  width:min(100%,780px);
+  padding:clamp(10px,3vw,22px) clamp(9px,3vw,20px) 28px;
+  overflow:hidden;
+  container-type:inline-size;
+}
+.shell :where(section,header,footer,article,div,label,button,select){min-width:0}
+.shell :where(h1,h2,h3,p,b,strong,small,span,label){overflow-wrap:anywhere}
+.top{gap:11px;padding-bottom:13px}
+.brand-mark{flex:0 0 40px;width:40px;height:40px;box-shadow:inset 0 0 0 3px #ffffff08,0 5px 18px #0005}
+.top>div:nth-child(2){min-width:0}
+.top small{display:block;font-size:8px;letter-spacing:1.65px;line-height:1.35}
+.top h1{font-size:clamp(16px,4.5vw,20px);line-height:1.12;letter-spacing:1.35px}
+.online{max-width:44%;font-size:8px;letter-spacing:.45px;line-height:1.3;white-space:normal}
+.intro{padding:clamp(14px,4vw,22px) 2px 14px;align-items:center}
+.intro>div{flex:1;min-width:0}
+.intro small{font-size:8px;letter-spacing:1.5px}
+.intro h2{font-size:clamp(20px,6vw,31px);line-height:1.08;letter-spacing:-.35px;margin:5px 0}
+.intro p{max-width:38ch;font-size:11px;line-height:1.5}
+.intro select,.play-options select{
+  min-height:40px;max-width:43%;padding:8px 25px 8px 10px;
+  border:1px solid var(--accent-soft);border-radius:9px;
+  background-color:#101512;color:#f2eadc;font-size:10px;line-height:1.25;
+}
+.anime-showcase{
+  display:grid;grid-template-columns:clamp(62px,18vw,84px) minmax(0,1fr) 18px;
+  align-items:center;gap:12px;position:relative;overflow:hidden;
+  margin:0 0 13px;padding:11px 12px;border:1px solid var(--accent-soft);
+  border-radius:13px;background:linear-gradient(112deg,var(--accent-soft),#ffffff06 55%,#0002);
+}
+.anime-portrait-wrap{width:100%;aspect-ratio:1;display:grid;place-items:center}
+.anime-portrait{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 9px #0008)}
+.anime-copy{display:grid;gap:3px;min-width:0}
+.anime-copy small{font-size:7px;letter-spacing:1.1px;line-height:1.35;color:var(--accent)}
+.anime-copy h2{font:600 clamp(14px,4vw,18px)/1.15 Cinzel,Georgia,serif;margin:1px 0}
+.anime-copy>b{font-size:9px;line-height:1.3;color:#e4d3b6}
+.anime-copy p{margin:1px 0 0;font-size:9px;line-height:1.4;color:#a9a69c}
+.hero-tag{width:max-content;max-width:100%;margin-top:3px;padding:4px 7px;border:1px solid var(--accent-soft);border-radius:30px;color:var(--accent);font-size:7px;letter-spacing:.8px}
+.anime-orbit{font-size:15px;color:var(--accent);opacity:.7}
+.play-options{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+  margin:0 0 12px;padding:10px;border:1px solid #ffffff15;border-radius:12px;
+  background:#ffffff05;
+}
+.play-options>label{display:grid;gap:6px;color:#b9b3a6;font-size:8px;font-weight:800;letter-spacing:1px;line-height:1.3}
+.play-options select{width:100%;max-width:100%;min-width:0}
+.friend-room{grid-column:1/-1;min-width:0;padding-top:9px;border-top:1px solid #ffffff12}
+.friend-room>small{display:block;margin-bottom:8px;color:var(--accent);font-size:8px;font-weight:800;letter-spacing:1.2px}
+.room-actions{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.room-actions button,.room-actions input{min-width:0;min-height:39px;flex:1 1 90px}
+.room-actions button{padding:9px 10px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff08;color:#e9e1d3;font-size:9px;font-weight:750}
+.room-actions input{width:100%;padding:9px 10px;border:1px solid #ffffff24;border-radius:8px;background:#0d110f;color:#eee;font-size:11px}
+.arena{padding:clamp(7px,2vw,12px);border-radius:15px}
+.arena-scene{min-height:68px;padding:10px 11px;border-radius:9px}
+.scene-copy{gap:4px;max-width:80%}
+.scene-copy small{font-size:7px;letter-spacing:1px}
+.scene-copy span{font-size:10px;line-height:1.38}
+.scene-motif{font-size:7px;max-width:20%;line-height:1.35}
+.arena-head{padding:10px 2px 8px;font-size:8px;letter-spacing:.85px}
+.frame{padding:clamp(4px,1.4vw,7px);border-radius:9px}
+.board{width:100%;max-width:100%;aspect-ratio:1}
+.cell{min-width:0;min-height:0}
+.piece{width:78%;height:78%;max-width:84%;max-height:84%}
+.status{gap:7px;padding:10px 2px 2px}
+.status strong{font-size:clamp(10px,2.8vw,12px);line-height:1.38}
+.status span{font-size:8px;white-space:nowrap}
+.move-history{max-height:54px;gap:5px 7px;padding:7px 2px 2px;font-size:9px;scrollbar-width:thin}
+.move-history span{gap:3px}
+.toast{padding:9px 10px;font-size:10px;line-height:1.45}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 13px}
+.controls button{min-width:0;min-height:42px;padding:9px 5px;border-radius:9px;font-size:9px;letter-spacing:.15px;line-height:1.25}
+.controls button.primary{box-shadow:0 4px 13px var(--accent-soft)}
+.profile-panel,.collection-panel{min-width:0;margin:13px 0;padding:12px;border:1px solid #ffffff16;border-radius:13px;background:linear-gradient(145deg,#ffffff08,#ffffff03)}
+.section-heading{gap:8px;margin-bottom:10px}
+.section-heading small{font-size:8px;letter-spacing:1.2px;line-height:1.35}
+.section-heading span{font-size:7px;letter-spacing:.55px;line-height:1.35}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stats-grid article{min-width:0;padding:9px 5px;border:1px solid #ffffff12;border-radius:9px;background:#0002;text-align:center}
+.stats-grid article b{display:block;color:var(--accent);font:700 clamp(17px,5vw,22px)/1.1 Cinzel,Georgia,serif;font-variant-numeric:tabular-nums}
+.stats-grid article small{display:block;margin-top:5px;color:#a6a195;font-size:7px;letter-spacing:.7px;line-height:1.25}
+.stats-split{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin:10px 1px;color:#aaa69c;font-size:8px}
+.stats-split b{color:#eee4d2}
+.recent-heading{margin-top:13px;padding-top:10px;border-top:1px solid #ffffff12}
+.recent-heading button{border:1px solid #ffffff1e;border-radius:7px;background:#ffffff08;color:#bdb5a7;padding:6px 8px;font-size:8px}
+.recent-matches{display:grid;gap:6px}
+.recent-matches article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:8px;border:1px solid #ffffff10;border-radius:8px;background:#0002}
+.recent-matches article b{font-size:9px;color:var(--accent)}
+.recent-matches article span,.recent-matches article time{font-size:8px;color:#a9a397;line-height:1.3}
+.recent-matches article time{grid-column:2;grid-row:1/3;align-self:center;text-align:right}
+.stats-note{display:block;margin-top:9px;color:#898579;font-size:8px;line-height:1.45}
+.xp-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 10px;padding:9px;border-radius:8px;background:var(--accent-soft)}
+.xp-line b{font:700 10px Cinzel,Georgia,serif;color:var(--accent)}
+.xp-line span{font-size:8px;color:#c5bdaf;text-align:right}
+.hero-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hero-collect-card{display:flex;flex-direction:column;min-width:0;padding:10px;border:1px solid #ffffff16;border-radius:10px;background:#0002}
+.hero-collect-card.active{border-color:var(--accent);background:linear-gradient(145deg,var(--accent-soft),#0002)}
+.hero-collect-card>small{font-size:7px;letter-spacing:.7px;color:var(--accent)}
+.hero-collect-card h3{margin:5px 0 2px;font:600 13px/1.2 Cinzel,Georgia,serif}
+.hero-collect-card p{min-height:2.5em;margin:0;color:#aaa69c;font-size:8px;line-height:1.35}
+.mastery{display:flex;justify-content:space-between;gap:6px;margin:9px 0 5px;font-size:7px;color:#aaa69c}
+.mastery b{color:var(--accent)}
+.mastery-track{height:4px;overflow:hidden;border-radius:8px;background:#ffffff16}
+.mastery-track i{display:block;height:100%;border-radius:8px;background:var(--accent)}
+.hero-collect-card button{width:100%;min-height:35px;margin-top:9px;padding:7px 5px;border:1px solid var(--accent-soft);border-radius:7px;background:#ffffff08;color:var(--accent);font-size:8px;font-weight:800}
+.achievement-heading{margin-top:14px;padding-top:11px;border-top:1px solid #ffffff12}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.achievement-grid article{display:grid;gap:5px;min-width:0;padding:8px;border:1px solid #ffffff12;border-radius:8px;background:#0002}
+.achievement-grid article.unlocked{border-color:var(--accent-soft);background:var(--accent-soft)}
+.achievement-grid b{font-size:8px;line-height:1.35}
+.achievement-grid small{font-size:7px;line-height:1.4;color:#a9a397}
+.achievement-grid span{font-size:7px;color:var(--accent)}
+.ability-panel{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(68px,78px);gap:9px;padding:11px;margin:12px 0}
+.ability-symbol{width:34px;height:34px;font-size:19px}
+.ability-copy{gap:4px}
+.ability-copy small{font-size:7px;letter-spacing:.7px;line-height:1.35}
+.ability-copy b{font-size:10px;line-height:1.35}
+.ability-copy p{font-size:9px;line-height:1.42}
+.ability-hint{font-size:7px;line-height:1.4}
+#ability-piece{grid-column:2;grid-row:2;width:100%;max-width:none;min-height:39px;padding:7px 5px;font-size:9px}
+.ability-button{grid-column:3;grid-row:2;width:100%;min-width:0;min-height:39px;padding:7px 4px;font-size:8px;letter-spacing:.35px}
+.hero-panel{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;padding:11px;margin:12px 0}
+.hero-panel .hero-art{width:36px;height:44px}
+.hero-panel>div:nth-child(2){min-width:0}
+.hero-panel small{font-size:7px;letter-spacing:.75px;line-height:1.35}
+.hero-panel h3{margin:3px 0;font-size:16px;line-height:1.2}
+.hero-panel>b,.hero-panel>div>b{font-size:9px}
+.hero-panel p{font-size:9px;line-height:1.45}
+.battle-energy{gap:5px;margin-top:8px}
+.battle-energy span{font-size:7px;padding:5px 6px}
+.hero-panel>button,#queen-skill{grid-column:1/-1;width:100%;min-width:0;min-height:42px;padding:8px;font-size:9px;line-height:1.35}
+.piece-gallery{margin-top:14px}
+.piece-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.piece-grid article{min-height:88px;padding:8px 6px;border-radius:9px}
+.piece-grid b{font-size:8px}
+.piece-grid small{font-size:7px;line-height:1.35}
+footer{padding:17px 4px 0;font-size:7px;letter-spacing:1px;line-height:1.5}
+.result-panel{margin:12px 0;padding:14px;border:1px solid var(--accent);border-radius:12px;background:linear-gradient(135deg,var(--accent-soft),#1115);text-align:center}
+.result-panel>small{font-size:8px;letter-spacing:1.4px;color:var(--accent)}
+.result-panel h2{margin:6px 0;font:700 clamp(18px,5vw,24px)/1.15 Cinzel,Georgia,serif}
+.result-panel p{font-size:10px;line-height:1.45;color:#c2b9a8}
+.result-panel>div{display:flex;gap:7px}
+.result-panel button{flex:1;min-width:0;min-height:40px;padding:8px 5px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff08;color:#eee;font-size:8px;font-weight:800}
+.result-panel button.primary{background:var(--accent);color:#17130e;border-color:var(--accent)}
+:where(button,select,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:390px){
+ .anime-showcase{grid-template-columns:58px minmax(0,1fr) 12px;gap:9px;padding:9px}
+ .anime-copy small{font-size:6px}
+ .anime-copy h2{font-size:14px}
+ .play-options{padding:8px;gap:8px}
+ .controls{gap:6px}
+ .controls button{font-size:8px;min-height:40px}
+ .stats-grid{gap:5px}
+ .stats-grid article{padding:8px 3px}
+ .hero-collection-grid,.achievement-grid{gap:6px}
+ .hero-collect-card{padding:8px}
+ .ability-panel{grid-template-columns:28px minmax(0,1fr) 68px;gap:7px;padding:9px}
+ .ability-symbol{width:28px;height:28px;font-size:17px}
+}
+@media(max-width:340px){
+ .top{gap:7px}.brand-mark{flex-basis:34px;width:34px;height:34px}
+ .online{max-width:40%;font-size:7px}
+ .intro select{max-width:40%;padding-inline:6px;font-size:9px}
+ .anime-showcase{grid-template-columns:50px minmax(0,1fr) 10px;gap:7px}
+ .anime-copy p{font-size:8px}
+ .controls button{font-size:7px;padding-inline:3px}
+ .ability-panel{grid-template-columns:25px minmax(0,1fr) 62px;gap:6px}
+ .ability-symbol{width:25px;height:25px}
+}
+@media(min-width:600px){
+ .shell{padding:22px 20px 30px}
+ .hero-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .achievement-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .piece-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ .anime-portrait,.hero-tag,.stats-grid article{animation:none!important;transition:none!important}
+}
