@@ -108,7 +108,7 @@ export function chooseBotMove(fen:string,difficulty:BotDifficulty='normal'):BotM
   let bestScore=-Infinity;
   // Give every root candidate a fair share. A single forcing first move must not
   // consume the entire phone-safe budget and prevent the remaining moves being scored.
-  const perMoveBudget=Math.max(1,Math.ceil(budget.maxNodes/moves.length));
+  const perMoveBudget=Math.max(1,Math.floor(budget.maxNodes/moves.length));
   for(const move of moves){
     const branchBudget:Budget={nodes:0,maxNodes:perMoveBudget,exhausted:false};
     game.move(move);
