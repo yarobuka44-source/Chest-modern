@@ -17,6 +17,7 @@ const table = (game: Chess, color: 'w'|'b') => {
   if(game.isDraw()) return 0;
   return score;
 };
+export function evaluatePosition(fen:string,perspective:'w'|'b'):number { try { return table(new Chess(fen),perspective); } catch { return 0; } }
 function ordered(moves: Move[]): Move[] {
   return [...moves].sort((a,b)=>{
     const value=(m:Move)=> (m.captured?10*values[m.captured]-values[m.piece]:0)+(m.promotion?values[m.promotion]:0)+(m.san.includes('+')?35:0)+(m.san.includes('#')?100000:0);
