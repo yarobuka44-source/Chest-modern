@@ -278,3 +278,9 @@ button:disabled{cursor:not-allowed}
 @keyframes serious-impact{0%{transform:scale(1)}22%{transform:translateX(-2px) scale(1.012)}48%{transform:translateX(2px) scale(1.012)}72%{transform:translateX(-1px)}100%{transform:none}}
 @keyframes skill-wave{0%{transform:scale(.82);opacity:0}35%{opacity:1}100%{transform:scale(1.12);opacity:0}}
 @media(prefers-reduced-motion:reduce){.board.skill-impact,.board.skill-impact:after{animation:none!important}}
+
+/* Tactical hint highlights: distinct from selection, last move and check. */
+.cell.hint-from{box-shadow:inset 0 0 0 3px #f6d36b,inset 0 0 18px #f6d36b66;z-index:2}
+.cell.hint-to{box-shadow:inset 0 0 0 4px #8fe0b4,inset 0 0 22px #8fe0b466;z-index:2}
+.cell.hint-to:after{content:"HINT";position:absolute;right:2px;top:2px;z-index:4;padding:2px 3px;border-radius:3px;background:#14251cdd;color:#b8f3ce;font:800 7px system-ui;letter-spacing:.4px}
+@media(max-width:440px){.controls button{flex:1 1 calc(33.333% - 8px);padding:10px 5px;font-size:10px}}
