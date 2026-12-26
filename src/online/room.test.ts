@@ -20,6 +20,13 @@ describe('friend room protocol',()=>{
   expect(isValidRoomCode('x'.repeat(129))).toBe(false);
   expect(isValidRoomCode('../peer')).toBe(false);
  });
+ it('rejects oversized or non-serializable peer payloads',()=>{
+  expect(isRoomMessage({type:'chat',text:'ok',extra:'x'.repeat(33_000)})).toBe(false);
+  expect(isRoomMessage([])).toBe(false);
+  const circular:Record<string,unknown>={type:'chat',text:'hello'};
+  circular.self=circular;
+  expect(isRoomMessage(circular)).toBe(false);
+ });
  it('uses explicit serializable game messages',()=>{const message:RoomMessage={type:'move',...snapshot,from:'e2',to:'e4',capture:false};expect(JSON.parse(JSON.stringify(message))).toEqual(message)});
  it('rejects malformed snapshots before game logic',()=>{expect(isRoomMessage({type:'hello',...snapshot,styleId:'../bad'})).toBe(false);expect(isRoomMessage({type:'hello',...snapshot,fen:'x'.repeat(129)})).toBe(false)});
  it('rejects malformed moves and promotion values',()=>{expect(isRoomMessage({type:'move',...snapshot,from:'e9',to:'e4',capture:false})).toBe(false);expect(isRoomMessage({type:'move',...snapshot,from:'e7',to:'e8',capture:false,promotion:'king'})).toBe(false)});
