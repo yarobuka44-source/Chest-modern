@@ -261,3 +261,20 @@ button:disabled{cursor:not-allowed}
 /* Keep each Queen's character sigil visibly pinned to her crown on small screens. */
 .shell[data-mode="battle"] .piece[class*="queen-"]{position:relative;display:inline-block}
 .shell[data-mode="battle"] .piece[class*="queen-"]::after{position:absolute;right:-.28em;top:-.22em;z-index:3;line-height:1;text-shadow:0 1px 4px #000,0 0 7px var(--accent);pointer-events:none}
+
+
+/* Queen Battle skills now visibly hit the whole arena, not only the toast. */
+.board{position:relative;isolation:isolate}
+.board.skill-impact{animation:arena-impact .52s cubic-bezier(.18,.75,.24,1)}
+.board.skill-impact:after{content:"";position:absolute;inset:3%;z-index:5;pointer-events:none;border:3px solid var(--accent);border-radius:12px;box-shadow:0 0 18px var(--accent),inset 0 0 24px var(--accent-soft);animation:skill-wave .62s ease-out both}
+.board.skill-impact[data-hero="mahoraga"]:after{border-style:double;border-width:5px;box-shadow:0 0 26px #d7b66b,inset 0 0 30px #d7b66b66}
+.board.skill-impact[data-hero="saitama"]{animation:serious-impact .42s cubic-bezier(.2,.8,.2,1)}
+.board.skill-impact[data-hero="saitama"]:after{border-color:#fff4d0;box-shadow:0 0 35px #fff4d0,inset 0 0 40px #fff4d088}
+.board.skill-impact[data-hero="motoko"]:after{border-color:#50f5e6;box-shadow:0 0 24px #50f5e6,inset 0 0 30px #50f5e644}
+.board.skill-impact[data-hero="griffith"]:after{border-color:#d8b7ff;box-shadow:0 0 30px #a36cff,inset 0 0 35px #7c43c966}
+.board.skill-impact[data-hero="frieren"]:after{border-color:#b8dcff;box-shadow:0 0 30px #9dcfff,inset 0 0 35px #9dcfff66}
+.board.skill-impact[data-hero="nezuko"]:after{border-color:#ff8aa8;box-shadow:0 0 30px #ff4778,inset 0 0 35px #ff477866}
+@keyframes arena-impact{0%{filter:brightness(1)}30%{filter:brightness(1.28)}100%{filter:brightness(1)}}
+@keyframes serious-impact{0%{transform:scale(1)}22%{transform:translateX(-2px) scale(1.012)}48%{transform:translateX(2px) scale(1.012)}72%{transform:translateX(-1px)}100%{transform:none}}
+@keyframes skill-wave{0%{transform:scale(.82);opacity:0}35%{opacity:1}100%{transform:scale(1.12);opacity:0}}
+@media(prefers-reduced-motion:reduce){.board.skill-impact,.board.skill-impact:after{animation:none!important}}
