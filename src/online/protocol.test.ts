@@ -55,4 +55,39 @@ describe('friend room remote move validation', () => {
     const start = new Chess().fen();
     expect(applyRemoteMove(start, 'b', { from: 'e2', to: 'e4', capture: false, fen: start })).toBeNull();
   });
+
+  it('replays en passant as a capture with the correct resulting position', () => {
+    const current = new Chess('8/8/8/3pP3/8/8/8/4K2k w - d6 0 1');
+    const expected = new Chess(current.fen());
+    expected.move({ from: 'e5', to: 'd6' });
+    const accepted = applyRemoteMove(current.fen(), 'w', {
+      from: 'e5', to: 'd6', capture: true, fen: expected.fen(),
+    });
+    expect(accepted?.fen()).toBe(expected.fen());
+    expect(accepted?.get('d5')).toBeUndefined();
+  });
+
+  it('replays a valid promotion and rejects a forged promotion choice', () => {
+    const current = new Chess('7k/P7/8/8/8/8/8/7K w - - 0 1');
+    const expected = new Chess(current.fen());
+    expected.move({ from: 'a7', to: 'a8', promotion: 'n' });
+    const accepted = applyRemoteMove(current.fen(), 'w', {
+      from: 'a7', to: 'a8', promotion: 'n', capture: false, fen: expected.fen(),
+    });
+    expect(accepted?.get('a8')?.type).toBe('n');
+    expect(applyRemoteMove(current.fen(), 'w', {
+      from: 'a7', to: 'a8', promotion: 'x', capture: false, fen: expected.fen(),
+    })).toBeNull();
+  });
+
+  it('rejects malformed current or resulting FEN values', () => {
+    expect(applyRemoteMove('not-a-fen', 'w', {
+      from: 'e2', to: 'e4', capture: false, fen: 'not-a-fen',
+    })).toBeNull();
+    const current = new Chess();
+    expect(applyRemoteMove(current.fen(), 'w', {
+      from: 'e2', to: 'e4', capture: false, fen: 'forged',
+    })).toBeNull();
+  });
+
 });
