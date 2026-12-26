@@ -4,6 +4,7 @@ export type RemoteMove = {
   from: string;
   to: string;
   promotion?: string;
+  capture: boolean;
   fen: string;
 };
 
@@ -29,7 +30,7 @@ export function applyRemoteMove(
       to,
       ...(message.promotion ? { promotion: message.promotion } : {}),
     });
-    if (!result || game.fen() !== message.fen) return null;
+    if (!result || !!result.captured !== message.capture || game.fen() !== message.fen) return null;
     return game;
   } catch {
     return null;
