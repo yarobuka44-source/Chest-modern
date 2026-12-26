@@ -29,7 +29,7 @@ const cloneBattleState=(state:BattleModeState):BattleModeState=>JSON.parse(JSON.
 const files='abcdefgh';
 const STORAGE_KEY='yaro-chess-save-v1';
 const STATS_KEY='yaro-chess-stats-v1';
-let playerStats=loadStats(localStorage.getItem(STATS_KEY));
+let playerStats=(()=>{try{return loadStats(localStorage.getItem(STATS_KEY))}catch{return emptyStats()}})();
 let recordedTerminalFen=game.isGameOver()?game.fen():'';
 const persistStats=()=>{try{localStorage.setItem(STATS_KEY,JSON.stringify(playerStats))}catch{}};
 function recordFinishedMatch(){
@@ -93,7 +93,7 @@ function render(){
  root.querySelector<HTMLButtonElement>('#queen-skill')?.addEventListener('click',()=>{if(friendRoom&&onlineSide==='b'){friendRoom.send({type:'skill',side:'b'});notice='Skill activation requested…';effectClass='';render();return}const result=activateQueenSkill(battleState,game.turn(),hero);battleState=result.state;notice=result.message;effectClass=result.ok?'ability-ready':'';if(result.ok&&friendRoom)friendRoom.send({type:'hello',fen:game.fen(),pgn:game.pgn(),styleId,mode:gameMode,battle:battleState,abilities});render()});
 }
 function startFriendRoom(role:'host'|'guest',code:string){
- roomRole=role;chatMessages=[];botThinking=false;lastMoveWasBot=false;
+ const retrying=!!friendRoom&&roomRole===role;roomRole=role;if(!retrying)chatMessages=[];botThinking=false;lastMoveWasBot=false;
  if(role==='guest'&&!code.trim()){notice='Enter your friend’s full room code first.';roomStatus='error';render();return}
  friendRoom?.close();friendRoom=new FriendRoom();onlineSide=role==='host'?'w':'b';botLevel='off';roomStatus='connecting';roomCode=role==='guest'?code.trim():'';render();
  friendRoom.onState(state=>{roomStatus=state.status;if(state.code&&role==='host'&&state.status==='waiting')roomCode=state.code;if(state.status==='waiting')notice='Room created. Share the full room code with your friend.';if(state.status==='connected'&&role==='host')friendRoom?.send({type:'hello',fen:game.fen(),pgn:game.pgn(),styleId,mode:gameMode,battle:battleState,abilities});render()});
