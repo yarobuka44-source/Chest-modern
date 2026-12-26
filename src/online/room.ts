@@ -2,6 +2,56 @@ import { Peer, type DataConnection } from 'peerjs';
 import type { BattleModeState } from '../engine/battle';
 import type { AbilityState } from '../engine/abilities';
 export type RoomMessage={type:'hello';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'move';fen:string;pgn:string;styleId:string;from:string;to:string;promotion?:string;capture:boolean;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'reset';fen:string;pgn:string;styleId:string;mode:'classic'|'battle';battle?:BattleModeState;abilities?:{w:AbilityState;b:AbilityState}}|{type:'chat';text:string};
+
+const isSidePair=(value:unknown,valid:(item:unknown)=>boolean):value is {w:unknown;b:unknown}=>{
+ if(!value||typeof value!=='object')return false;
+ const pair=value as Record<string,unknown>;
+ return valid(pair.w)&&valid(pair.b);
+};
+const isBattleState=(value:unknown):boolean=>{
+ if(!value||typeof value!=='object')return false;
+ const v=value as Record<string,unknown>;
+ const numberPair=(x:unknown)=>isSidePair(x,n=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<=5);
+ const booleanPair=(x:unknown)=>isSidePair(x,n=>typeof n==='boolean');
+ return typeof v.enabled==='boolean'&&numberPair(v.energy)&&numberPair(v.queenGuard)&&
+  booleanPair(v.nextQueenCaptureBonus)&&booleanPair(v.nextQueenMoveBonus)&&
+  booleanPair(v.nextOtherMoveBonus)&&booleanPair(v.nextPawnCaptureBonus)&&
+  booleanPair(v.guardEnergyBonus)&&booleanPair(v.guardEnergyPaid)&&
+  numberPair(v.resolve)&&typeof v.lastSkill==='string'&&v.lastSkill.length<=80;
+};
+const isAbilities=(value:unknown):boolean=>{
+ if(!value||typeof value!=='object')return false;
+ const v=value as Record<string,unknown>;
+ const valid=(x:unknown)=>!!x&&typeof x==='object'&&
+  typeof (x as Record<string,unknown>).charged==='boolean'&&
+  typeof (x as Record<string,unknown>).uses==='number'&&Number.isInteger((x as Record<string,unknown>).uses)&&
+  (x as Record<string,unknown>).uses>=0&&
+  typeof (x as Record<string,unknown>).lastUsed==='string'&&
+  ((x as Record<string,unknown>).piece==='k'||(x as Record<string,unknown>).piece==='q'||(x as Record<string,unknown>).piece==='r'||(x as Record<string,unknown>).piece==='b'||(x as Record<string,unknown>).piece==='n'||(x as Record<string,unknown>).piece==='p')&&
+  ([null,'w','b'].includes((x as Record<string,unknown>).owner as string|null));
+ return valid(v.w)&&valid(v.b);
+};
+const validSnapshot=(v:Record<string,unknown>)=>
+ typeof v.fen==='string'&&v.fen.length<=128&&typeof v.pgn==='string'&&v.pgn.length<=20000&&
+ typeof v.styleId==='string'&&/^[a-z0-9-]{1,48}$/.test(v.styleId)&&
+ (v.mode==='classic'||v.mode==='battle')&&
+ (v.battle===undefined||isBattleState(v.battle))&&
+ (v.abilities===undefined||isAbilities(v.abilities));
+
+/** Reject malformed or oversized peer data before it reaches game logic or the DOM. */
+export function isRoomMessage(value:unknown):value is RoomMessage{
+ if(!value||typeof value!=='object')return false;
+ const v=value as Record<string,unknown>;
+ if(v.type==='chat')return typeof v.text==='string'&&v.text.length>0&&v.text.length<=500;
+ if(v.type==='hello'||v.type==='reset')return validSnapshot(v);
+ if(v.type==='move')return validSnapshot(v)&&
+  typeof v.from==='string'&&/^[a-h][1-8]$/.test(v.from)&&
+  typeof v.to==='string'&&/^[a-h][1-8]$/.test(v.to)&&
+  typeof v.capture==='boolean'&&
+  (v.promotion===undefined||['q','r','b','n'].includes(v.promotion as string));
+ return false;
+};
+
 export class FriendRoom {
  private peer:Peer;
  private connection:DataConnection|null=null;
@@ -12,7 +62,7 @@ export class FriendRoom {
  onMessage(listener:(message:RoomMessage)=>void){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
  onState(listener:(state:{status:string;code:string})=>void){this.stateListeners.add(listener);listener({status:this.opened?'ready':'connecting',code:this.opened?this.peer.id:''});return()=>this.stateListeners.delete(listener);}
  private emitState(status:string,code:string){for(const fn of this.stateListeners)fn({status,code});}
- private attach(conn:DataConnection){if(this.connection?.open){conn.close();return}this.connection=conn;conn.on('open',()=>this.emitState('connected',this.peer.id));conn.on('data',data=>{if(data&&typeof data==='object')for(const fn of this.listeners)fn(data as RoomMessage)});conn.on('close',()=>{this.connection=null;this.emitState('disconnected','')});}
+ private attach(conn:DataConnection){if(this.connection?.open){conn.close();return}this.connection=conn;conn.on('open',()=>this.emitState('connected',this.peer.id));conn.on('data',data=>{if(isRoomMessage(data))for(const fn of this.listeners)fn(data)});conn.on('close',()=>{this.connection=null;this.emitState('disconnected','')});}
  createRoom(){if(this.opened)this.emitState('waiting',this.peer.id);else this.peer.on('open',()=>this.emitState('waiting',this.peer.id));}
  joinRoom(peerId:string){const target=peerId.trim();if(!target)throw new Error('Enter your friend room code.');const conn=this.peer.connect(target,{reliable:true});this.attach(conn);}
  send(message:RoomMessage){if(this.connection?.open)this.connection.send(message);}
