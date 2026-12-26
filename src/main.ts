@@ -1,8 +1,7 @@
 import { Chess, type Square } from 'chess.js';
 import './style.css';
 import { styles,getStyle } from './styles/catalog';
-import type { PieceCode } from './styles/types';
-import { activateStyleAbility,applyCaptureAbilityPair,consumeCaptureCharge,createAbilityState,pieceNames } from './engine/abilities';
+import { applyCaptureAbilityPair,consumeCaptureCharge,createAbilityState,pieceNames } from './engine/abilities';
 import type { AbilityState } from './engine/abilities';
 import { describeCapture } from './engine/effects';
 import { describeGameStatus } from './engine/game-status';
