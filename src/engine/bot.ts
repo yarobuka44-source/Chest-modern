@@ -23,8 +23,29 @@ function ordered(moves: Move[]): Move[] {
     return value(b)-value(a);
   });
 }
+function quiescence(game:Chess,alpha:number,beta:number,perspective:'w'|'b',maximizing:boolean,remaining=4):number {
+  const stand=table(game,perspective);
+  if(game.isGameOver()||remaining<=0) return stand;
+  const inCheck=game.isCheck();
+  if(!inCheck){
+    if(maximizing){if(stand>=beta)return beta;alpha=Math.max(alpha,stand)}
+    else{if(stand<=alpha)return alpha;beta=Math.min(beta,stand)}
+  }
+  let moves=ordered(game.moves({verbose:true}));
+  if(!inCheck)moves=moves.filter(move=>!!move.captured||!!move.promotion);
+  if(!moves.length)return stand;
+  if(maximizing){
+    let best=inCheck?-Infinity:stand;
+    for(const move of moves){game.move(move);const score=quiescence(game,alpha,beta,perspective,false,remaining-1);game.undo();best=Math.max(best,score);alpha=Math.max(alpha,best);if(beta<=alpha)break;}
+    return best;
+  }
+  let best=inCheck?Infinity:stand;
+  for(const move of moves){game.move(move);const score=quiescence(game,alpha,beta,perspective,true,remaining-1);game.undo();best=Math.min(best,score);beta=Math.min(beta,best);if(beta<=alpha)break;}
+  return best;
+}
 function search(game:Chess,depth:number,alpha:number,beta:number,perspective:'w'|'b',maximizing:boolean):number {
-  if(depth===0||game.isGameOver()) return table(game,perspective);
+  if(game.isGameOver()) return table(game,perspective);
+  if(depth===0) return quiescence(game,alpha,beta,perspective,maximizing);
   const moves=ordered(game.moves({verbose:true}));
   if(maximizing){
     let best=-Infinity;
