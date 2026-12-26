@@ -112,7 +112,8 @@ export function chooseBotMove(fen:string,difficulty:BotDifficulty='normal'):BotM
   for(const move of moves){
     const branchBudget:Budget={nodes:0,maxNodes:perMoveBudget,exhausted:false};
     game.move(move);
-    const score=search(game,depth-1,-Infinity,Infinity,color,false,branchBudget);
+    // Carry the best root score into the opponent's window so alpha-beta can prune weaker candidates.
+    const score=search(game,depth-1,bestScore,Infinity,color,false,branchBudget);
     game.undo();
     if(score>bestScore){bestScore=score;bestMove=move;}
   }
