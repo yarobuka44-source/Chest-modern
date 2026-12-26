@@ -13,7 +13,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Local quick move review with best/good/inaccuracy/mistake/blunder estimates for up to 40 plies. It is a lightweight one-ply heuristic, not a tournament-grade engine verdict.
 - Player profile, recent match history, win rate, streaks and Bot/Friend/Local splits stored only in local storage.
 - Six-hero Queen collection with per-style mastery, local XP/levels and match-based achievements.
-- Friend-room chat with message length limits, incoming burst throttling, safe text rendering and retry controls for interrupted connections.
+- Friend-room chat with message length limits, incoming message burst throttling, safe text rendering and retry controls for interrupted connections.
 - Copy current FEN position to the clipboard for sharing or analysis; PGN remains available for full game records.
 - Automatic YARO BOT opponent enabled by default at Normal difficulty, with Easy/Normal/Hard minimax search and an explicit Off option.
 - Friend Rooms using PeerJS/WebRTC data channels; share the full room ID to invite a friend.
