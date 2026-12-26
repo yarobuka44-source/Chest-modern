@@ -87,7 +87,7 @@ function render(){
   const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
   input.onchange=async()=>{
    const file=input.files?.[0];if(!file)return;
-   if(file.size>1_000_000){notice='Backup file is too large (maximum 1 MB). Your profile is unchanged.';render();return}
+   if(file.size>4_000_000){notice='Backup file is too large (maximum 4 MB). Your profile is unchanged.';render();return}
    try{
     const restored=parseProfileBackup(await file.text());
     if(!window.confirm('Replace your current local match history with '+restored.history.length+' records from this backup?'))return;
