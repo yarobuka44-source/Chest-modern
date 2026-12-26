@@ -4,7 +4,7 @@ import {isRoomMessage,isRoomMessageAllowed,type RoomMessage} from './room';
 const snapshot={fen:'start-fen',pgn:'',styleId:'demon-slayer',mode:'classic' as const};
 describe('friend room message validation',()=>{
  it('accepts bounded, correctly shaped game messages',()=>{
-  const move:RoomMessage={type:'move',...snapshot,from:'e2',to:'e4',capture:false};
+  const move:RoomMessage={type:'move',...snapshot,from:'e2',to:'e4',capture:false};\n  const skill:RoomMessage={type:'skill',side:'b'};
   expect(isRoomMessage(move)).toBe(true);
   expect(isRoomMessage({type:'hello',...snapshot})).toBe(true);
   expect(isRoomMessage({type:'chat',text:'hello'})).toBe(true);
@@ -28,7 +28,7 @@ describe('friend room message validation',()=>{
   const move:RoomMessage={type:'move',...snapshot,from:'e2',to:'e4',capture:false};
   expect(isRoomMessageAllowed('host',hello)).toBe(false);
   expect(isRoomMessageAllowed('host',reset)).toBe(false);
-  expect(isRoomMessageAllowed('host',move)).toBe(true);
+  expect(isRoomMessageAllowed('host',move)).toBe(true);\n  expect(isRoomMessageAllowed('host',skill)).toBe(true);\n  expect(isRoomMessageAllowed('guest',skill)).toBe(false);
   expect(isRoomMessageAllowed('guest',hello)).toBe(true);
   expect(isRoomMessageAllowed('guest',reset)).toBe(true);
  });
