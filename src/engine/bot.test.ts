@@ -11,6 +11,23 @@ describe('offline chess bot',()=>{
   expect(chooseBotMove(before,'hard')).not.toBeNull();
   expect(game.fen()).toBe(before);
  });
+ it('finds a forced checkmate instead of choosing a quiet move',()=>{
+  const game=new Chess('8/8/5KQ1/8/8/8/8/8 w - - 0 1');
+  const move=chooseBotMove(game.fen(),'hard');
+  expect(move).not.toBeNull();
+  game.move(move!);
+  expect(game.isCheckmate()).toBe(true);
+ });
+ it('promotes a pawn when promotion is the best legal move',()=>{
+  const game=new Chess('7k/P7/8/8/8/8/8/7K w - - 0 1');
+  const move=chooseBotMove(game.fen(),'normal');
+  expect(move).not.toBeNull();
+  expect(move?.from).toBe('a7');
+  expect(move?.to).toBe('a8');
+  expect(move?.promotion).toBe('q');
+  expect(()=>game.move(move!)).not.toThrow();
+  expect(game.get('a8')?.type).toBe('q');
+ });
  it('does not try to move from a stalemate position',()=>{
   const game=new Chess('7k/5K2/6Q1/8/8/8/8/8 b - - 0 1');
   expect(game.isStalemate()).toBe(true);
