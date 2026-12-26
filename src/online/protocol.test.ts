@@ -1,0 +1,35 @@
+import { describe, it, expect } from 'vitest';
+import { Chess } from 'chess.js';
+import { applyRemoteMove } from './protocol';
+
+describe('friend room remote move validation', () => {
+  it('accepts one legal move from the expected remote side', () => {
+    const expected = new Chess();
+    expected.move({ from: 'e7', to: 'e5' });
+    const accepted = applyRemoteMove(new Chess().fen(), 'b', {
+      from: 'e7', to: 'e5', fen: expected.fen(),
+    });
+    expect(accepted?.fen()).toBe(expected.fen());
+  });
+
+  it('rejects a move when it is not the remote side turn', () => {
+    const game = new Chess();
+    game.move('e4');
+    expect(applyRemoteMove(game.fen(), 'b', {
+      from: 'e7', to: 'e5', fen: new Chess('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1').fen(),
+    })).toBeNull();
+  });
+
+  it('rejects illegal moves and forged resulting positions', () => {
+    const start = new Chess().fen();
+    expect(applyRemoteMove(start, 'b', { from: 'e7', to: 'e4', fen: start })).toBeNull();
+    const legal = new Chess();
+    legal.move({ from: 'e7', to: 'e5' });
+    expect(applyRemoteMove(start, 'b', { from: 'e7', to: 'e5', fen: start })).toBeNull();
+  });
+
+  it('rejects a move made by the wrong color', () => {
+    const start = new Chess().fen();
+    expect(applyRemoteMove(start, 'b', { from: 'e2', to: 'e4', fen: start })).toBeNull();
+  });
+});
