@@ -12,7 +12,7 @@ describe('offline chess bot',()=>{
   expect(game.fen()).toBe(before);
  });
  it('finds a forced checkmate instead of choosing a quiet move',()=>{
-  const game=new Chess('8/8/5KQ1/8/8/8/8/8 w - - 0 1');
+  const game=new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');
   const move=chooseBotMove(game.fen(),'hard');
   expect(move).not.toBeNull();
   game.move(move!);
