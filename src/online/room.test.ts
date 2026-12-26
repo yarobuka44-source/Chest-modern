@@ -46,7 +46,7 @@ describe('friend room protocol',()=>{
  });
 
  it('limits incoming chat bursts and resets after the time window',()=>{
-  const allow=createRoomChatRateLimiter(2,1000);
+  const allow=createRoomMessageRateLimiter(2,1000);
   expect(allow(100)).toBe(true);
   expect(allow(200)).toBe(true);
   expect(allow(300)).toBe(false);
@@ -54,7 +54,7 @@ describe('friend room protocol',()=>{
   expect(allow(1100)).toBe(true);
  });
  it('fails closed for invalid rate-limiter timestamps',()=>{
-  const allow=createRoomChatRateLimiter();
+  const allow=createRoomMessageRateLimiter();
   expect(allow(Number.NaN)).toBe(false);
   expect(allow(100)).toBe(true);
  });
