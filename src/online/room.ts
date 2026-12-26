@@ -52,6 +52,8 @@ export function isRoomMessage(value:unknown):value is RoomMessage{
  return false;
 };
 
+export function isRoomMessageAllowed(role:'host'|'guest',message:RoomMessage):boolean{return role==='guest'||message.type!=='hello'&&message.type!=='reset';}
+
 export class FriendRoom {
  private peer:Peer;
  private connection:DataConnection|null=null;
