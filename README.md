@@ -92,3 +92,58 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Six-hero collection, local XP, mastery and achievements
 - [x] Friend chat and retry controls
 - Future expansion: matchmaking, spectator mode, more Battle Queen characters and advanced engine analysis.
+
+
+## Player guide
+
+### Start a match
+- **Classic** is the standard chess experience. Legal moves, check, checkmate, castling, en passant, promotion and draw rules are handled by the chess rules library.
+- **Battle** is an optional rules layer with character skills and energy. It does not replace the movement rules of chess.
+- **YARO Bot** is enabled at Normal difficulty when a new local match starts. Choose Easy, Normal or Hard, or switch it Off for a two-player local board.
+- Select an arena before the match. The selected arena determines the board palette, atmosphere, piece details and Queen identity.
+
+### Read the board
+- Select one of your pieces to reveal legal destinations. Empty legal squares use a dot; occupied capture squares use a ring.
+- The selected square, previous move and check status use separate visual treatments.
+- Use **Flip** to rotate the board without changing whose turn it is.
+- Use **Hint** for a suggested move. A hint only highlights the suggestion; it does not move a piece.
+- Use **Undo** in a local match to take back the latest move. Undo is unavailable in an active Friend Room so both players keep the same position.
+- When a pawn reaches the last rank, choose Queen, Rook, Bishop or Knight in the promotion dialog.
+
+### Battle skills
+Battle skills are character-specific and are deliberately unavailable in Classic Mode. The active Queen identity is tied to the selected arena. Skill charge, passive triggers and defensive Queen guards are shown in the Battle panels. Read the current skill description before activating it; a skill may prepare a later move rather than immediately change the board.
+
+### Friend Rooms
+- Create a room on the host device and share the complete invite code privately.
+- The host plays White and the guest plays Black. The guest joins by entering the full code.
+- Keep both browser tabs open while playing. The connection uses PeerJS signaling and WebRTC; restrictive networks, browser suspension or unavailable public signaling can interrupt a room.
+- Retry is available after a connection failure. Leaving a room returns the device to local play.
+- Room chat is limited to 500 characters per message. Do not share invite codes publicly: anyone who obtains a valid code may attempt to join.
+
+### Profile, collection and review
+- Match records, recent results, XP, hero mastery and achievements are stored locally in the browser on the device used to play.
+- The profile keeps a bounded recent history; it is not a cloud account and does not automatically synchronize between devices.
+- **Quick Move Review** evaluates up to 40 plies with a lightweight local one-ply estimate. Grades are guidance, not a claim of perfect engine analysis or tournament-level accuracy.
+- PGN is the portable record for a complete game. FEN copies only the current board position.
+- Resetting statistics clears the local profile history and its derived collection progress. Export a PGN first if you want to keep a particular game.
+
+## Mobile interaction and accessibility
+- The board remains the primary play surface and scales as a square within the available screen width.
+- Controls wrap into compact rows on narrow screens; secondary panels are constrained to the same content width.
+- Keyboard users receive visible focus indicators. Board squares are real buttons with square names and piece labels for assistive technology.
+- Move status and incoming chat use live regions where appropriate.
+- Reduced-motion preferences disable or minimize cinematic effects. Core gameplay does not depend on animation.
+- The interface uses system fonts and CSS effects rather than heavyweight animation libraries to keep the install small and responsive.
+
+## Data and privacy notes
+- The local game save, profile history and collection progress use browser local storage. Clearing site data or changing browsers can remove that information.
+- There is no sign-in, cloud profile, analytics account or paid AI API in the local chess and Bot flow.
+- Friend Rooms exchange game snapshots, moves and chat with the connected peer. A room code is a bearer invite; share it only with the intended opponent.
+- Do not treat local storage as encrypted or as a secure vault for private information.
+
+## Known limitations
+- The Bot is an offline chess opponent with finite search difficulty, not a grandmaster-strength engine.
+- Quick Move Review is intentionally approximate and capped to protect mobile responsiveness.
+- Friend Room availability depends on internet connectivity, public PeerJS signaling and WebRTC network compatibility.
+- Match history and collection progress are device-local. There is currently no account-based backup or cross-device sync.
+- The PWA offline shell is cached after a successful first load; Friend Rooms still require a working internet connection.
