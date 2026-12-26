@@ -61,6 +61,20 @@ export function isValidRoomCode(value:unknown):value is string{
  return code.length>=1&&code.length<=128&&/^[A-Za-z0-9._-]+$/.test(code);
 }
 
+/** Bound incoming chat bursts so a peer cannot force repeated UI renders. */
+export function createRoomChatRateLimiter(limit=12,windowMs=10_000){
+ const safeLimit=Number.isInteger(limit)&&limit>0?Math.min(limit,100):12;
+ const safeWindow=Number.isFinite(windowMs)&&windowMs>0?Math.min(windowMs,60_000):10_000;
+ let windowStart:number|null=null,count=0;
+ return (now=Date.now()):boolean=>{
+  if(!Number.isFinite(now))return false;
+  if(windowStart===null||now<windowStart||now-windowStart>=safeWindow){windowStart=now;count=0}
+  if(count>=safeLimit)return false;
+  count++;
+  return true;
+ };
+}
+
 export function isRoomMessageAllowed(role:'host'|'guest',message:RoomMessage):boolean{return role==='guest'?message.type!=='skill':message.type==='move'||message.type==='skill'||message.type==='chat';}
 
 export class FriendRoom {
@@ -76,7 +90,7 @@ export class FriendRoom {
  onMessage(listener:(message:RoomMessage)=>void){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
  onState(listener:(state:{status:string;code:string})=>void){this.stateListeners.add(listener);listener({status:this.opened?'ready':'connecting',code:this.opened?this.peer.id:''});return()=>this.stateListeners.delete(listener);}
  private emitState(status:string,code:string){for(const fn of this.stateListeners)fn({status,code});}
- private attach(conn:DataConnection){if(this.connection&&this.connection!==conn){conn.close();return}this.connection=conn;conn.on('open',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.timedOut=false;this.emitState('connected',this.peer.id)});conn.on('error',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.connection=null;conn.close();this.emitState('error','')});conn.on('data',data=>{if(this.connection===conn&&isRoomMessage(data))for(const fn of this.listeners)fn(data)});conn.on('close',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.connection=null;if(this.timedOut){this.timedOut=false;return}this.emitState('disconnected','')});}
+ private attach(conn:DataConnection){if(this.connection&&this.connection!==conn){conn.close();return}this.connection=conn;const allowChat=createRoomChatRateLimiter();conn.on('open',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.timedOut=false;this.emitState('connected',this.peer.id)});conn.on('error',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.connection=null;conn.close();this.emitState('error','')});conn.on('data',data=>{if(this.connection!==conn||!isRoomMessage(data))return;if(data.type==='chat'&&!allowChat())return;for(const fn of this.listeners){try{fn(data)}catch{}}});conn.on('close',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.connection=null;if(this.timedOut){this.timedOut=false;return}this.emitState('disconnected','')});}
  createRoom(){if(this.opened)this.emitState('waiting',this.peer.id);else this.peer.on('open',()=>this.emitState('waiting',this.peer.id));}
  joinRoom(peerId:string){if(!isValidRoomCode(peerId))throw new Error('Enter a valid full friend room code.');const target=peerId.trim();this.clearConnectionTimer();this.timedOut=false;const previous=this.connection;this.connection=null;previous?.close();const conn=this.peer.connect(target,{reliable:true});this.attach(conn);this.connectionTimer=setTimeout(()=>{if(this.connection===conn&&!conn.open){this.timedOut=true;this.connection=null;conn.close();this.emitState('timeout','')}},15000);}
  send(message:RoomMessage){if(this.connection?.open)this.connection.send(message);}
