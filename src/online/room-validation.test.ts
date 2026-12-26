@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {isRoomMessage,type RoomMessage} from './room';
+import {isRoomMessage,isRoomMessageAllowed,type RoomMessage} from './room';
 
 const snapshot={fen:'start-fen',pgn:'',styleId:'demon-slayer',mode:'classic' as const};
 describe('friend room message validation',()=>{
@@ -21,5 +21,15 @@ describe('friend room message validation',()=>{
  it('rejects malformed Battle Mode state and ability payloads',()=>{
   expect(isRoomMessage({type:'hello',...snapshot,mode:'battle',battle:{enabled:true}})).toBe(false);
   expect(isRoomMessage({type:'hello',...snapshot,abilities:{w:{charged:true},b:{}}})).toBe(false);
+ });
+ it('only lets the guest receive host-authoritative snapshots and resets',()=>{
+  const hello:RoomMessage={type:'hello',fen:'fen',pgn:'',styleId:'demon-slayer',mode:'classic'};
+  const reset:RoomMessage={type:'reset',fen:'fen',pgn:'',styleId:'demon-slayer',mode:'classic'};
+  const move:RoomMessage={type:'move',...snapshot,from:'e2',to:'e4',capture:false};
+  expect(isRoomMessageAllowed('host',hello)).toBe(false);
+  expect(isRoomMessageAllowed('host',reset)).toBe(false);
+  expect(isRoomMessageAllowed('host',move)).toBe(true);
+  expect(isRoomMessageAllowed('guest',hello)).toBe(true);
+  expect(isRoomMessageAllowed('guest',reset)).toBe(true);
  });
 });
