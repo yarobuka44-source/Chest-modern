@@ -365,3 +365,22 @@ button:disabled{cursor:not-allowed}
 .grade-best{color:#9cdeb0}.grade-good{color:#c8dca1}.grade-inaccuracy{color:#e6ce85}.grade-mistake{color:#e8a66f}.grade-blunder{color:#f08080}
 .review-close{width:100%;margin-top:8px}
 @media(max-width:380px){.hero-collection-grid,.achievement-grid{grid-template-columns:1fr}.xp-line{align-items:flex-start;flex-direction:column}.xp-line span{text-align:left}}
+
+/* YARO original anime identity: illustrated Queen portrait and manga-inspired UI. */
+.anime-showcase{position:relative;display:flex;align-items:center;gap:15px;min-height:142px;margin:2px 0 16px;padding:12px 16px;overflow:hidden;border:1px solid var(--accent-soft);border-radius:16px;background:radial-gradient(ellipse at 78% 50%,var(--accent-soft),transparent 55%),linear-gradient(115deg,#111723,#1b1d29 55%,#10151d);box-shadow:0 12px 32px #0006}
+.anime-showcase:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 27px,#fff1 28px 29px,transparent 30px 56px);opacity:.25;pointer-events:none}
+.anime-portrait-wrap{position:relative;z-index:1;flex:none;width:112px;height:112px;border-radius:50%;filter:drop-shadow(0 0 13px var(--accent-soft))}
+.anime-portrait{display:block;width:100%;height:100%;overflow:visible}
+.anime-copy{position:relative;z-index:1;min-width:0}
+.anime-copy small{font-size:8px;letter-spacing:1.6px;color:var(--accent);font-weight:800}
+.anime-copy h2{margin:5px 0 1px;color:#fff1dc;font:700 clamp(17px,4.8vw,24px) Cinzel,Georgia,serif;letter-spacing:.5px}
+.anime-copy>b{font-size:10px;color:var(--accent);letter-spacing:.8px}
+.anime-copy p{margin:7px 0;color:#c5c2c7;font-size:10px}
+.hero-tag{display:inline-block;padding:4px 7px;border:1px solid var(--accent-soft);border-radius:30px;color:var(--accent);font-size:8px;letter-spacing:1px}
+.anime-orbit{position:absolute;right:18px;top:13px;color:var(--accent);font-size:28px;opacity:.35;text-shadow:0 0 16px var(--accent);animation:hero-orbit 8s linear infinite}
+@keyframes hero-orbit{to{transform:rotate(360deg)}}
+.shell[data-style="demon-slayer"] .anime-showcase{background:radial-gradient(ellipse at 78% 45%,#c77a3d55,transparent 52%),linear-gradient(115deg,#151d1a,#34251f 55%,#111815)}
+.shell[data-style="celestial"] .anime-showcase{background:radial-gradient(ellipse at 78% 45%,#9baeff55,transparent 52%),linear-gradient(115deg,#111827,#292b46 55%,#101625)}
+.shell[data-style="cyberpunk"] .anime-showcase{background:radial-gradient(ellipse at 78% 45%,#63e6d544,transparent 52%),linear-gradient(115deg,#0e1b20,#17313a 55%,#10161e)}
+@media(max-width:390px){.anime-showcase{gap:10px;padding:10px}.anime-portrait-wrap{width:88px;height:88px}.anime-copy small{font-size:7px;letter-spacing:1px}.anime-copy p{font-size:9px}.anime-orbit{right:10px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.anime-orbit{animation:none}}
