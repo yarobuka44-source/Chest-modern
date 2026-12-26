@@ -57,7 +57,7 @@ function quiescence(game:Chess,alpha:number,beta:number,perspective:'w'|'b',maxi
     for(const move of moves){
       if(!visit(budget))break;
       game.move(move);
-      const score=game.isCheckmate()?(maximizing?-MATE:MATE):game.isDraw()?0:table(game,perspective);
+      const score=game.isCheckmate()?(maximizing?MATE:-MATE):game.isDraw()?0:table(game,perspective);
       game.undo();
       best=maximizing?Math.max(best,score):Math.min(best,score);
     }
