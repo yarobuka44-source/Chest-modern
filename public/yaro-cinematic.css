@@ -54,3 +54,17 @@
  .board:before,.board.scene-move .cell.last .piece,.board.scene-capture .cell.last .piece{animation:none!important}
  .board.scene-move .cell.last .piece,.board.scene-capture .cell.last .piece{filter:drop-shadow(0 0 5px var(--accent))}
 }
+
+/* Six distinct character landing beats; transforms stay on the piece wrapper for mobile performance. */
+.board.scene-move .cell.last .piece-k,.board.scene-capture .cell.last .piece-k{animation:piece-king-land .56s cubic-bezier(.14,.82,.22,1) both}
+.board.scene-move .cell.last .piece-q,.board.scene-capture .cell.last .piece-q{animation:piece-queen-land .58s cubic-bezier(.18,.82,.25,1) both}
+.board.scene-move .cell.last .piece-r,.board.scene-capture .cell.last .piece-r{animation:piece-rook-land .5s cubic-bezier(.12,.78,.2,1) both}
+.board.scene-move .cell.last .piece-b,.board.scene-capture .cell.last .piece-b{animation:piece-bishop-land .58s cubic-bezier(.2,.82,.25,1) both}
+.board.scene-move .cell.last .piece-n,.board.scene-capture .cell.last .piece-n{animation:piece-knight-land .54s cubic-bezier(.16,.9,.25,1) both}
+.board.scene-move .cell.last .piece-p,.board.scene-capture .cell.last .piece-p{animation:piece-pawn-land .4s cubic-bezier(.2,1.25,.35,1) both}
+@keyframes piece-king-land{0%{transform:translateY(-18%) scale(1.14);filter:brightness(1.8) drop-shadow(0 0 12px var(--accent))}55%{transform:translateY(3%) scale(.92)}78%{transform:translateY(-2%) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+@keyframes piece-queen-land{0%{transform:translateY(-12%) rotate(-9deg) scale(1.12);filter:brightness(1.6) drop-shadow(0 0 11px var(--accent))}65%{transform:translateY(1%) rotate(3deg) scale(.96)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes piece-rook-land{0%{transform:translateY(-12%) scaleY(1.12);filter:brightness(1.6) drop-shadow(0 0 9px var(--accent))}58%{transform:translateY(3%) scaleY(.88)}100%{transform:translateY(0) scaleY(1)}}
+@keyframes piece-bishop-land{0%{transform:translateY(-16%) rotate(-5deg) scale(1.08);filter:brightness(1.55) drop-shadow(0 0 10px var(--accent))}72%{transform:translateY(1%) rotate(2deg) scale(.98)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes piece-knight-land{0%{transform:translateY(-24%) rotate(8deg) scale(1.1);filter:brightness(1.7) drop-shadow(0 0 11px var(--accent))}48%{transform:translateY(3%) rotate(-3deg) scale(.94)}76%{transform:translateY(-2%) rotate(1deg) scale(1.02)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes piece-pawn-land{0%{transform:translateY(-9%) scale(.94);filter:brightness(1.45) drop-shadow(0 0 7px var(--accent))}58%{transform:translateY(2%) scale(1.06)}100%{transform:translateY(0) scale(1)}}
