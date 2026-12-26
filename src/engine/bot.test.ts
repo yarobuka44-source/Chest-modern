@@ -29,6 +29,7 @@ describe('offline chess bot',()=>{
   expect(()=>game.move(move!)).not.toThrow();
   expect(game.get('g2')?.type).toBe('r');
  });
+ it('does not return a move when only kings remain',()=>{const game=new Chess('8/8/8/8/8/8/4k3/7K w - - 0 1');expect(game.isInsufficientMaterial()).toBe(true);expect(chooseBotMove(game.fen(),'normal')).toBeNull()});
  it('does not try to move from a stalemate position',()=>{
   const game=new Chess('7k/5K2/6Q1/8/8/8/8/8 b - - 0 1');
   expect(game.isStalemate()).toBe(true);
