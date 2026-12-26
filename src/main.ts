@@ -18,6 +18,7 @@ import { emptyStats,loadStats,recordMatch,summarizeStats } from './engine/stats'
 import { getCollectionProgress } from './engine/collection';
 import { createProfileBackup,parseProfileBackup } from './engine/profile-backup';
 import { analyzePgn } from './engine/analysis';
+type PieceCode='k'|'q'|'r'|'b'|'n'|'p';
 let game=new Chess();
 let boardExpanded=false,botRequestId=0;
 const root=document.querySelector<HTMLDivElement>('#app') ?? (()=>{throw new Error('YARO CHESS app root is missing')})();
