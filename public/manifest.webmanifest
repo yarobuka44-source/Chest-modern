@@ -1,8 +1,8 @@
 {
   "id": "/",
   "name": "YARO CHESS — Multiverse Chess",
-  "short_name": "YARO CHESS",
-  "description": "Classic chess with original multiverse styles.",
+  "short_name": "YARO Chess",
+  "description": "Play classic chess, challenge YARO Bot or invite a friend into six original multiverse arenas.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
