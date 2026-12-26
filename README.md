@@ -90,6 +90,7 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Move history and pawn promotion choices
 - [x] Live status announcements, screen-reader square labels, visible check indicator and reduced-motion support
 - [x] Installable PWA manifest, original app icon and offline shell caching
+- [x] Immersive fullscreen chess board, portrait/landscape PWA support and clear move-hint overlays
 - [x] Player profile, local match statistics and recent results
 - [x] Match completion screen, one-tap rematch and quick move review
 - [x] Six-hero collection, local XP, mastery and achievements
