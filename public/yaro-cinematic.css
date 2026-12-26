@@ -12,11 +12,11 @@
 
 /* Each arena gives the landing beat its own cinematic signature. */
 .shell[data-style="demon-slayer"] .board.scene-move:before,.shell[data-style="demon-slayer"] .board.scene-capture:before{background:radial-gradient(ellipse at 50% 50%,#ffd18a88,transparent 65%),linear-gradient(115deg,transparent 38%,#f28a3b55 50%,transparent 62%)}
-.shell[data-style="celestial"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#fff 0 2%,#b8c8ffbb 10%,transparent 62%),repeating-conic-gradient(#dce5ff44 0 1deg,transparent 1deg 25deg)}
-.shell[data-style="cyberpunk"] .board:has(.cell.last):before{background:linear-gradient(0deg,transparent 42%,#63e6d577 49%,transparent 56%),repeating-linear-gradient(90deg,transparent 0 12%,#63e6d522 13% 14%)}
-.shell[data-style="abyssal"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#e7c8ff88 0 3%,#b58ad8aa 14%,transparent 62%),repeating-conic-gradient(#b58ad844 0 3deg,transparent 3deg 28deg)}
-.shell[data-style="imperial"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#fff4d2 0 2%,#d6b56fbb 12%,transparent 62%),linear-gradient(45deg,transparent 40%,#f6d99466 50%,transparent 60%)}
-.shell[data-style="verdant"] .board:has(.cell.last):before{background:radial-gradient(circle at 50% 50%,#e3ffd9 0 2%,#91c78caa 13%,transparent 62%),radial-gradient(ellipse at 25% 25%,#d4f6a9 0 2px,transparent 4px),radial-gradient(ellipse at 72% 68%,#d4f6a9 0 2px,transparent 4px)}
+.shell[data-style="celestial"] .board.scene-move:before,.shell[data-style="celestial"] .board.scene-capture:before{background:radial-gradient(circle at 50% 50%,#fff 0 2%,#b8c8ffbb 10%,transparent 62%),repeating-conic-gradient(#dce5ff44 0 1deg,transparent 1deg 25deg)}
+.shell[data-style="cyberpunk"] .board.scene-move:before,.shell[data-style="cyberpunk"] .board.scene-capture:before{background:linear-gradient(0deg,transparent 42%,#63e6d577 49%,transparent 56%),repeating-linear-gradient(90deg,transparent 0 12%,#63e6d522 13% 14%)}
+.shell[data-style="abyssal"] .board.scene-move:before,.shell[data-style="abyssal"] .board.scene-capture:before{background:radial-gradient(circle at 50% 50%,#e7c8ff88 0 3%,#b58ad8aa 14%,transparent 62%),repeating-conic-gradient(#b58ad844 0 3deg,transparent 3deg 28deg)}
+.shell[data-style="imperial"] .board.scene-move:before,.shell[data-style="imperial"] .board.scene-capture:before{background:radial-gradient(circle at 50% 50%,#fff4d2 0 2%,#d6b56fbb 12%,transparent 62%),linear-gradient(45deg,transparent 40%,#f6d99466 50%,transparent 60%)}
+.shell[data-style="verdant"] .board.scene-move:before,.shell[data-style="verdant"] .board.scene-capture:before{background:radial-gradient(circle at 50% 50%,#e3ffd9 0 2%,#91c78caa 13%,transparent 62%),radial-gradient(ellipse at 25% 25%,#d4f6a9 0 2px,transparent 4px),radial-gradient(ellipse at 72% 68%,#d4f6a9 0 2px,transparent 4px)}
 
 /* Character identity: every chess role has a different landing response. */
 .board.scene-move .cell.last .piece-k .piece-svg,.board.scene-capture .cell.last .piece-k .piece-svg{filter:drop-shadow(0 0 8px var(--accent))}
