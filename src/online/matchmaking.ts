@@ -21,9 +21,12 @@ const pause=(ms:number,signal:AbortSignal)=>new Promise<void>((resolve,reject)=>
 });
 async function call(url:string,init:RequestInit,signal?:AbortSignal):Promise<QueueStatus>{
  const response=await fetch(url,{...init,headers:{'Content-Type':'application/json',...(init.headers??{})},signal,cache:'no-store'});
- let data:QueueStatus;try{data=parseQueueStatus(await response.json())}catch(error){throw error instanceof Error?error:new Error('Matchmaking service returned an invalid response.')}
- if(!response.ok)throw new Error((data as QueueStatus&{error?:string}).error??'Matchmaking service is unavailable.');
- return data;
+ let raw:unknown;try{raw=await response.json()}catch{throw new Error('Matchmaking service returned an invalid response.')}
+ if(!response.ok){
+  const message=raw&&typeof raw==='object'&&!Array.isArray(raw)&&typeof (raw as Record<string,unknown>).error==='string'?(raw as Record<string,string>).error:'Matchmaking service is unavailable.';
+  throw new Error(message);
+ }
+ return parseQueueStatus(raw);
 }
 export async function findPublicMatch(peerId:string,mode:MatchMode,signal:AbortSignal,onWaiting:()=>void):Promise<PublicMatch>{
  if(!endpoint)throw new Error('Public matchmaking is not configured yet.');
