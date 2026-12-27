@@ -32,4 +32,8 @@ describe('profile backup', () => {
   it('rejects oversized backup text', () => {
     expect(() => parseProfileBackup(' '.repeat(4_000_001))).toThrow(/too large/i);
   });
+
+  it('measures the actual UTF-8 byte size of multibyte backup text', () => {
+    expect(() => parseProfileBackup('😀'.repeat(1_000_001))).toThrow(/too large/i);
+  });
 });
