@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm install
+      - run: npm ci
       - run: npm audit
       - run: npm test
       - run: npm run build
@@ -31,5 +31,10 @@ jobs:
           npm run build
           grep -R --fixed-strings "$VITE_MATCHMAKING_URL" dist/assets
           npm run smoke
+      - name: Validate Cloudflare Pages release commands
+        run: |
+          npx --yes wrangler@4 pages project list --help >/dev/null
+          npx --yes wrangler@4 pages project create --help >/dev/null
+          npx --yes wrangler@4 pages deploy --help >/dev/null
       - name: Validate matchmaking Worker bundle
         run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/yaro-matchmaker-bundle
