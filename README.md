@@ -96,7 +96,7 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Match completion screen, one-tap rematch and quick move review
 - [x] Six-hero collection, local XP, mastery and achievements
 - [x] Friend chat and retry controls
-- Future expansion: matchmaking, spectator mode, more Battle Queen characters and advanced engine analysis.
+- Future expansion: spectator mode, more Battle Queen characters and advanced engine analysis. Public Quick Match client and Cloudflare Durable Object Worker are implemented; matchmaking becomes available after the Worker is deployed and its URL is supplied as `VITE_MATCHMAKING_URL` during the frontend build.
 
 
 ## Player guide
