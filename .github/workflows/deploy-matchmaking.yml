@@ -131,11 +131,11 @@ jobs:
           set -euo pipefail
           SITE_URL="${PAGES_DEPLOYMENT_URL:-https://$PAGES_PROJECT.pages.dev}"
           SITE_URL="${SITE_URL%% *}"
-          curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 "$SITE_URL/" -o /tmp/yaro-index.html
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 3 --max-time 20 "$SITE_URL/" -o /tmp/yaro-index.html
           grep -q 'YARO CHESS' /tmp/yaro-index.html
-          curl --fail --silent --show-error "$SITE_URL/manifest.webmanifest" -o /dev/null
-          curl --fail --silent --show-error "$SITE_URL/sw.js" -o /dev/null
-          curl --fail --silent --show-error "$MATCHMAKER_URL/health" -o /tmp/yaro-health-final.json
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 3 --max-time 20 "$SITE_URL/manifest.webmanifest" -o /dev/null
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 3 --max-time 20 "$SITE_URL/sw.js" -o /dev/null
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 3 --max-time 20 "$MATCHMAKER_URL/health" -o /tmp/yaro-health-final.json
           grep -q '"ok":true' /tmp/yaro-health-final.json
           {
             echo "## YARO CHESS production deployment successful"
