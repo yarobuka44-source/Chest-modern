@@ -4,37 +4,35 @@ import type {MatchRecord} from './stats';
 const record=(id:string,date:string,extra:Partial<MatchRecord>={}):MatchRecord=>({
  id,date,mode:'classic',opponent:'bot',outcome:'win',userSide:'w',plies:20,pgn:'1. e4',...extra
 });
+const dateFor=(kind:'finish-match'|'battle-match'|'friend-match')=>{
+ for(let day=1;day<=31;day++){
+  const date=new Date(2027,0,day,12);
+  if(getDailyQuest([],date).kind===kind)return date;
+ }
+ throw new Error('Daily quest kind not found in rotation');
+};
 describe('daily quest rotation and progress',()=>{
- it('rotates deterministically by local calendar day',()=>{
-  const first=getDailyQuest([],new Date(2026,11,27,12));
-  const again=getDailyQuest([],new Date(2026,11,27,23));
-  expect(again.kind).toBe(first.kind);
-  expect(again.date).toBe('2026-12-27');
+ it('rotates through all three objectives over consecutive days',()=>{
+  const kinds=new Set(Array.from({length:3},(_,offset)=>getDailyQuest([],new Date(2027,0,1+offset,12)).kind));
+  expect(kinds).toEqual(new Set(['finish-match','battle-match','friend-match']));
  });
  it('counts any completed match for the general challenge',()=>{
-  const now=new Date(2026,11,27,12);
-  const quest=getDailyQuest([record('a',new Date(2026,11,27,9).toISOString())],now);
-  if(quest.kind==='finish-match')expect(quest.completed).toBe(true);
+  const now=dateFor('finish-match');
+  expect(getDailyQuest([record('a',new Date(now.getFullYear(),now.getMonth(),now.getDate(),9).toISOString())],now).completed).toBe(true);
  });
  it('only counts Battle matches for the battle challenge',()=>{
-  const now=new Date(2026,11,27,12);
-  const quest=getDailyQuest([record('a',new Date(2026,11,27,9).toISOString())],now);
-  if(quest.kind==='battle-match'){
-   expect(quest.completed).toBe(false);
-   expect(getDailyQuest([record('b',new Date(2026,11,27,9).toISOString(),{mode:'battle'})],now).completed).toBe(true);
-  }
+  const now=dateFor('battle-match'),stamp=new Date(now.getFullYear(),now.getMonth(),now.getDate(),9).toISOString();
+  expect(getDailyQuest([record('a',stamp)],now).completed).toBe(false);
+  expect(getDailyQuest([record('b',stamp,{mode:'battle'})],now).completed).toBe(true);
  });
  it('only counts friend games for the friend challenge',()=>{
-  const now=new Date(2026,11,27,12);
-  const quest=getDailyQuest([record('a',new Date(2026,11,27,9).toISOString())],now);
-  if(quest.kind==='friend-match'){
-   expect(quest.completed).toBe(false);
-   expect(getDailyQuest([record('b',new Date(2026,11,27,9).toISOString(),{opponent:'friend'})],now).completed).toBe(true);
-  }
+  const now=dateFor('friend-match'),stamp=new Date(now.getFullYear(),now.getMonth(),now.getDate(),9).toISOString();
+  expect(getDailyQuest([record('a',stamp)],now).completed).toBe(false);
+  expect(getDailyQuest([record('b',stamp,{opponent:'friend'})],now).completed).toBe(true);
  });
  it('does not count matches from another local calendar day',()=>{
-  const now=new Date(2026,11,27,12);
-  const yesterday=new Date(2026,11,26,23,59).toISOString();
+  const now=dateFor('finish-match');
+  const yesterday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1,23,59).toISOString();
   expect(getDailyQuest([record('old',yesterday)],now).progress).toBe(0);
  });
 });
