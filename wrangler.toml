@@ -1,0 +1,11 @@
+name = "yaro-chess-matchmaker"
+main = "matchmaking/worker.ts"
+compatibility_date = "2026-12-27"
+
+[[durable_objects.bindings]]
+name = "MATCHMAKER"
+class_name = "Matchmaker"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Matchmaker"]
