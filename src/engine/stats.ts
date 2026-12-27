@@ -18,10 +18,12 @@ export type StatsSummary = {
   botGames: number; friendGames: number; localGames: number;
 };
 export const emptyStats = (): ChessStats => ({ version: 1, history: [] });
+const MAX_STATS_BYTES = 4_000_000;
 const validRecord = (value: unknown): value is MatchRecord => {
   if (!value || typeof value !== 'object') return false;
   const item = value as Partial<MatchRecord>;
-  return typeof item.id === 'string' && typeof item.date === 'string' && Number.isFinite(Date.parse(item.date)) &&
+  return typeof item.id === 'string' && item.id.length >= 1 && item.id.length <= 128 &&
+    typeof item.date === 'string' && item.date.length <= 40 && Number.isFinite(Date.parse(item.date)) &&
     (item.mode === 'classic' || item.mode === 'battle') &&
     (item.opponent === 'bot' || item.opponent === 'friend' || item.opponent === 'local') &&
     ['win','loss','draw','white-win','black-win'].includes(String(item.outcome)) &&
@@ -30,10 +32,10 @@ const validRecord = (value: unknown): value is MatchRecord => {
     typeof item.pgn === 'string' && item.pgn.length <= 20000 && (item.styleId === undefined || typeof item.styleId === 'string' && /^[a-z0-9-]{1,48}$/.test(item.styleId));
 };
 export function loadStats(raw: string | null): ChessStats {
-  if (!raw) return emptyStats();
+  if (!raw || new TextEncoder().encode(raw).byteLength > MAX_STATS_BYTES) return emptyStats();
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as {history?:unknown}).history)) return emptyStats();
+    if (!parsed || typeof parsed !== 'object' || (parsed as {version?:unknown}).version !== 1 || !Array.isArray((parsed as {history?:unknown}).history)) return emptyStats();
     const history = (parsed as {history:unknown[]}).history.filter(validRecord).slice(0,100);
     return { version: 1, history };
   } catch { return emptyStats(); }
