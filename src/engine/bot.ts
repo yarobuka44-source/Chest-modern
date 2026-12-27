@@ -8,7 +8,6 @@ const table = (game: Chess, color: 'w'|'b') => {
   let score = 0;
   const board = game.board();
   const pawns: Record<'w'|'b',number[]> = { w:Array(8).fill(0), b:Array(8).fill(0) };
-  const pieces: Record<'w'|'b',number> = { w:0, b:0 };
   for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
     const p=board[r][c]; if(!p) continue;
     const sign=p.color===color?1:-1;
@@ -35,13 +34,7 @@ const table = (game: Chess, color: 'w'|'b') => {
       }
       positional+=shield*9-center*5;
     }
-    if(p.type==='r'){
-      const friendly=pawns[p.color][c], enemy=pawns[p.color==='w'?'b':'w'][c];
-      // File occupancy is completed below after all pawns are counted.
-      void friendly; void enemy;
-    }
     score += sign*(values[p.type]+positional);
-    pieces[p.color]++;
   }
   for(const side of ['w','b'] as const){
     const sign=side===color?1:-1;
