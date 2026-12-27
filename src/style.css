@@ -420,3 +420,6 @@ button:disabled{cursor:not-allowed}
 
 /* Quick matchmaking setup hint */
 .friend-room .matchmaking-note{display:block;margin-top:7px;color:#a9a18f;font-size:9px;line-height:1.45;letter-spacing:.25px}.friend-room #quick-match{border-color:#b89a5c88;color:#ead6a5;background:linear-gradient(135deg,#55432166,#16130e)}.friend-room #quick-match:disabled{opacity:.45;cursor:not-allowed}
+
+/* Friend controls adapt cleanly to narrow Android screens */
+.room-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.room-actions input{grid-column:1/-1}.room-actions button{min-width:0}

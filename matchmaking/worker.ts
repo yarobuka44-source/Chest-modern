@@ -9,10 +9,12 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  const id=env.MATCHMAKER.idFromName('global-queue');return env.MATCHMAKER.get(id).fetch(request);
 }};
 export class Matchmaker {
+ private limits=new Map<string,{start:number;count:number}>();
  constructor(private state:DurableObjectState){}
+ private allow(ip:string,path:string,limit:number,now:number){const key=ip+':'+path;const current=this.limits.get(key);if(!current||now-current.start>=60_000){this.limits.set(key,{start:now,count:1});return true}if(current.count>=limit)return false;current.count++;return true}
  async fetch(request:Request):Promise<Response>{return this.state.blockConcurrencyWhile(()=>this.handle(request))}
  private async handle(request:Request):Promise<Response>{
-  const url=new URL(request.url),now=Date.now();let state=await this.state.storage.get<QueueState>('queue')??emptyQueue();
+  const url=new URL(request.url),now=Date.now();const ip=request.headers.get('CF-Connecting-IP')??'unknown';const limit=url.pathname==='/queue'?10:url.pathname==='/status'?120:30;if(!this.allow(ip,url.pathname,limit,now))return json({error:'Too many matchmaking requests. Please wait a moment.'},429);let state=await this.state.storage.get<QueueState>('queue')??emptyQueue();
   if(request.method==='POST'&&url.pathname==='/queue'){
    const length=Number(request.headers.get('content-length')??0);if(length>2048)return json({error:'Request too large'},413);
    let body:Record<string,unknown>;try{body=await request.json() as Record<string,unknown>}catch{return json({error:'Invalid JSON'},400)}
