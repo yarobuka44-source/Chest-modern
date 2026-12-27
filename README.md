@@ -11,7 +11,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Bot search respects drawn and finished positions, including insufficient material and the fifty-move rule; its bounded node budget is shared fairly across candidate moves and it checks legal evasions at the search horizon.
 - End-of-match result panel with one-tap rematch; friend-room rematches are host-authoritative.
 - Local quick move review with best/good/inaccuracy/mistake/blunder estimates for up to 40 plies. It is a lightweight one-ply heuristic, not a tournament-grade engine verdict.
-- Player profile, recent match history, win rate, streaks and Bot/Friend/Local splits stored only in local storage.
+- Player profile, recent match history, win rate, streaks and Bot/Friend/Local splits stored only in local storage, with bounded UTF-8 storage size and record-field validation.
 - Six-hero Queen collection with per-style mastery, local XP/levels and match-based achievements.
 - Friend-room chat with message length limits, incoming message burst throttling, safe text rendering and retry controls for interrupted connections.
 - Copy current FEN position to the clipboard for sharing or analysis; PGN remains available for full game records.
