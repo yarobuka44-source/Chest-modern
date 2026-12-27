@@ -166,7 +166,7 @@ Public matchmaking uses a Cloudflare Worker and a SQLite-backed Durable Object q
 To activate **QUICK MATCH** and publish the game in one release:
 1. Use a Cloudflare account on the Workers Free plan.
 2. In GitHub, open **Settings → Secrets and variables → Actions** and add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Do not put either value in source code or chat.
-3. Create a Cloudflare API token with **Workers Scripts: Admin** (needed to create the first Worker) and **Cloudflare Pages: Write** on the intended account. Once the Worker exists, its ongoing deployments can use a narrower Workers Editor token if the workflow is adjusted.
+3. Create a Cloudflare API token with **Workers Scripts: Admin** (needed to create the first Worker) and **Cloudflare Pages: Write** on the intended account. The Worker is configured to use a public `workers.dev` address; if the account has not chosen its `workers.dev` subdomain yet, set it once in Cloudflare Dashboard → **Workers & Pages** → **Change** next to **Your subdomain**. Once the Worker exists, its ongoing deployments can use a narrower Workers Editor token if the workflow is adjusted.
 4. Open **Actions → Deploy YARO CHESS Production → Run workflow**. The workflow runs the release checks, deploys the SQLite-backed matchmaking Worker, verifies its health, creates the Pages project if needed, builds the frontend with the actual Worker URL, deploys the site, and checks the public app shell.
 5. The production site is published at `https://yaro-chess-1511621442.pages.dev` after the first successful deployment. Future releases can use the same workflow.
 
