@@ -82,8 +82,23 @@ jobs:
             echo "::error::Could not determine the deployed Worker URL."
             exit 1
           fi
-          curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 15 "$URL/health" | tee /tmp/yaro-health.json
-          grep -q '"ok":true' /tmp/yaro-health.json
+          # Cloudflare may publish the new Worker before every edge serves its route.
+          # Retry all HTTP failures (including a short-lived 404) before declaring deployment unhealthy.
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error --max-time 15 "$URL/health" -o /tmp/yaro-health.json; then
+              if grep -q '"ok":true' /tmp/yaro-health.json; then
+                cat /tmp/yaro-health.json
+                break
+              fi
+            fi
+            if [ "$attempt" -eq 12 ]; then
+              echo "::error::Worker health endpoint did not become ready after 12 attempts: $URL/health"
+              [ -f /tmp/yaro-health.json ] && cat /tmp/yaro-health.json || true
+              exit 1
+            fi
+            echo "Worker health check attempt $attempt/12 failed; waiting 5 seconds for Cloudflare edge propagation."
+            sleep 5
+          done
           echo "VITE_MATCHMAKING_URL=$URL" >> "$GITHUB_ENV"
           echo "MATCHMAKER_URL=$URL" >> "$GITHUB_ENV"
       - name: Create Pages project if needed
