@@ -168,3 +168,12 @@ To activate **QUICK MATCH**:
 4. Rebuild and publish the frontend. Quick Match then pairs players in the same mode and connects them using the existing PeerJS transport.
 
 Cloudflare's current documentation lists SQLite-backed Durable Objects on Workers Free, with usage limits. Do not upgrade to a paid plan just for YARO CHESS. The app deliberately keeps Quick Match disabled until a real service URL is configured.
+
+### Deploy the public matchmaking service
+The repository includes a manual GitHub Actions deployment workflow at **Actions → Deploy YARO CHESS Matchmaking → Run workflow**. Before running it:
+1. In Cloudflare, create an API token using the **Edit Cloudflare Workers** permission and scope it to the intended account.
+2. In GitHub repository **Settings → Secrets and variables → Actions**, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never commit either value to source code.
+3. Run the deployment workflow manually. It deploys the Worker and checks its `/health` endpoint; the run summary reports the service URL.
+4. Set `VITE_MATCHMAKING_URL` to that exact URL in the frontend's build environment, then rebuild and publish the frontend. The queue backend alone does not activate Quick Match in an already-published frontend.
+
+Cloudflare documents SQLite-backed Durable Objects as available on Workers Free; the free plan has usage limits (including request and storage allowances), so keep usage within those limits. No paid upgrade is required for initial deployment. See [Durable Objects limits](https://developers.cloudflare.com/durable-objects/platform/limits/) and [Cloudflare GitHub Actions setup](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).

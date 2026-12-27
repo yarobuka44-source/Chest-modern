@@ -1,0 +1,65 @@
+name: Deploy YARO CHESS Matchmaking
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: yaro-chess-matchmaker-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check deployment credentials
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub repository Actions secrets before deployment."
+            exit 1
+          fi
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Deploy matchmaking Worker
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+      - name: Verify deployed health endpoint
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          WRANGLER_OUTPUT: ${{ steps.deploy.outputs.command-output }}
+        run: |
+          set -euo pipefail
+          URL="$DEPLOYMENT_URL"
+          if [ -z "$URL" ]; then
+            URL="$(printf '%s' "$WRANGLER_OUTPUT" | grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev/?' | head -n 1 || true)"
+          fi
+          URL="${URL%% *}"
+          URL="${URL%/}"
+          if [ -z "$URL" ]; then
+            echo "::error::Could not determine the deployed Worker URL from Wrangler output."
+            exit 1
+          fi
+          echo "Checking ${URL}/health"
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent --show-error --max-time 10 "${URL}/health" | tee /tmp/yaro-health.json; then
+              grep -q '"ok":true' /tmp/yaro-health.json
+              {
+                echo "## YARO CHESS Matchmaking deployed"
+                echo
+                echo "- Worker URL: `$URL`"
+                echo "- Health: `$URL/health`"
+                echo
+                echo "Set `VITE_MATCHMAKING_URL=$URL` in the frontend build environment, then rebuild and publish the frontend to enable QUICK MATCH."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Worker deployment completed but its health endpoint did not pass."
+          exit 1
