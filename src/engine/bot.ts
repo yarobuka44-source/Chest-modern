@@ -7,12 +7,57 @@ const MATE = 100000;
 const table = (game: Chess, color: 'w'|'b') => {
   let score = 0;
   const board = game.board();
+  const pawns: Record<'w'|'b',number[]> = { w:Array(8).fill(0), b:Array(8).fill(0) };
+  const pieces: Record<'w'|'b',number> = { w:0, b:0 };
   for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
     const p=board[r][c]; if(!p) continue;
     const sign=p.color===color?1:-1;
+    const relativeRank=p.color==='w'?7-r:r;
     const center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-c))/2;
-    const advancement=p.type==='p'?(p.color==='w'?6-r:r-1):0;
-    score += sign*(values[p.type]+center*(p.type==='k'?-2: p.type==='p'?7:3)+advancement*5);
+    const advancement=p.type==='p'?relativeRank-1:0;
+    let positional=0;
+    if(p.type==='p'){
+      pawns[p.color][c]++;
+      positional=advancement*8+center*5;
+      const enemy=p.color==='w'?'b':'w';
+      const passed=!board.some((rank,rr)=>rank.some((piece,cc)=>piece?.type==='p'&&piece.color===enemy&&Math.abs(cc-c)<=1&&(p.color==='w'?rr<r:rr>r)));
+      if(passed)positional+=12+Math.max(0,advancement)*7;
+    }else if(p.type==='n')positional=center*17;
+    else if(p.type==='b')positional=center*10;
+    else if(p.type==='r')positional+=(relativeRank===6?18:0);
+    else if(p.type==='q')positional=center*4;
+    else if(p.type==='k'){
+      const shieldDirection=p.color==='w'?-1:1;
+      let shield=0;
+      for(let dc=-1;dc<=1;dc++){
+        const pawnRow=r+shieldDirection, pawnCol=c+dc;
+        if(pawnRow>=0&&pawnRow<8&&pawnCol>=0&&pawnCol<8&&board[pawnRow][pawnCol]?.type==='p'&&board[pawnRow][pawnCol]?.color===p.color)shield++;
+      }
+      positional+=shield*9-center*5;
+    }
+    if(p.type==='r'){
+      const friendly=pawns[p.color][c], enemy=pawns[p.color==='w'?'b':'w'][c];
+      // File occupancy is completed below after all pawns are counted.
+      void friendly; void enemy;
+    }
+    score += sign*(values[p.type]+positional);
+    pieces[p.color]++;
+  }
+  for(const side of ['w','b'] as const){
+    const sign=side===color?1:-1;
+    const bishops=board.flat().filter(piece=>piece?.type==='b'&&piece.color===side).length;
+    if(bishops>=2)score+=sign*28;
+    for(let file=0;file<8;file++){
+      const count=pawns[side][file];
+      if(count>1)score-=sign*(count-1)*12;
+      if(count>0&&!pawns[side].some((n,index)=>n>0&&Math.abs(index-file)===1))score-=sign*14;
+    }
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      const piece=board[r][c];if(piece?.type!=='r'||piece.color!==side)continue;
+      const own=pawns[side][c],enemy=pawns[side==='w'?'b':'w'][c];
+      if(!own&&!enemy)score+=sign*18;
+      else if(!own)score+=sign*9;
+    }
   }
   return score;
 };
