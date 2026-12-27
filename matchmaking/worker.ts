@@ -7,7 +7,7 @@ export async function readBoundedJson(request:Request):Promise<{ok:true;value:un
  const declared=Number(request.headers.get('content-length')??0);
  if(Number.isFinite(declared)&&declared>MAX_BODY_BYTES)return{ok:false,tooLarge:true};
  const reader=request.body?.getReader();
- if(!reader)return{ok:false,tooLarge:false};
+ if(!reader)return{ok:false;tooLarge:false};
  const chunks:Uint8Array[]=[];let total=0;
  try{
   while(true){
@@ -37,32 +37,45 @@ export class Matchmaker {
   if(!current||now-current.start>=60_000){this.limits.set(key,{start:now,count:1});return true}
   if(current.count>=limit)return false;current.count++;return true;
  }
- async fetch(request:Request):Promise<Response>{return this.state.blockConcurrencyWhile(()=>this.handle(request))}
+ async fetch(request:Request):Promise<Response>{return this.handle(request)}
  private async handle(request:Request):Promise<Response>{
-  const url=new URL(request.url),now=Date.now();const ip=request.headers.get('CF-Connecting-IP')??'unknown';
+  const url=new URL(request.url),now=Date.now(),path=url.pathname;
+  const ip=request.headers.get('CF-Connecting-IP')??'unknown';
   this.rateChecks++;
   if((this.rateChecks&63)===0)for(const [key,value] of this.limits)if(now-value.start>=60_000)this.limits.delete(key);
-  const limit=url.pathname==='/queue'?10:url.pathname==='/status'?120:30;
-  if(!this.allow(ip,url.pathname,limit,now))return json({error:'Too many matchmaking requests. Please wait a moment.'},429);
-  let state=await this.state.storage.get<QueueState>('queue')??emptyQueue();
-  if(request.method==='POST'&&url.pathname==='/queue'){
+  const limit=path==='/queue'?10:path==='/status'?120:30;
+  if(!this.allow(ip,path,limit,now))return json({error:'Too many matchmaking requests. Please wait a moment.'},429);
+  let payload:Record<string,unknown>|null=null,ticket='';
+  if(request.method==='POST'&&path==='/queue'){
    const parsed=await readBoundedJson(request);
    if(!parsed.ok)return json({error:parsed.tooLarge?'Request too large':'Invalid JSON'},parsed.tooLarge?413:400);
    if(!parsed.value||typeof parsed.value!=='object'||Array.isArray(parsed.value))return json({error:'Invalid matchmaking request'},400);
-   const {ticket,peerId,mode}=parsed.value as Record<string,unknown>;
-   if(typeof ticket!=='string'||!/^[a-f0-9-]{20,64}$/i.test(ticket)||typeof peerId!=='string'||peerId.length<4||peerId.length>128||!/^[A-Za-z0-9._-]+$/.test(peerId)||(mode!=='classic'&&mode!=='battle'))return json({error:'Invalid matchmaking request'},400);
-   if(state.waiting.length>=200&&!state.waiting.some(item=>item.ticket===ticket))return json({error:'Matchmaking queue is full'},503);
-   state=enqueuePlayer(state,{ticket,peerId,mode:mode as MatchMode,createdAt:now},now);await this.state.storage.put('queue',state);
-   return json(state.tickets[ticket]??{state:'waiting',expiresAt:now+120000});
-  }
-  if(request.method==='GET'&&url.pathname==='/status'){
-   const ticket=url.searchParams.get('ticket')??'';if(!/^[a-f0-9-]{20,64}$/i.test(ticket))return json({error:'Invalid ticket'},400);
-   const result=readTicket(state,ticket,now);state=result.state;await this.state.storage.put('queue',state);return json(result.result??{state:'expired'});
-  }
-  if(request.method==='DELETE'&&url.pathname==='/queue'){
-   const ticket=url.searchParams.get('ticket')??'';if(!/^[a-f0-9-]{20,64}$/i.test(ticket))return json({error:'Invalid ticket'},400);
-   state=cancelPlayer(state,ticket,now);await this.state.storage.put('queue',state);return json({state:'cancelled'});
-  }
-  return json({error:'Method not allowed'},405);
+   payload=parsed.value as Record<string,unknown>;
+   const {ticket:value,peerId,mode}=payload;
+   if(typeof value!=='string'||!/^[a-f0-9-]{20,64}$/i.test(value)||typeof peerId!=='string'||peerId.length<4||peerId.length>128||!/^[A-Za-z0-9._-]+$/.test(peerId)||(mode!=='classic'&&mode!=='battle'))return json({error:'Invalid matchmaking request'},400);
+   ticket=value;
+  }else if((request.method==='GET'&&path==='/status')||(request.method==='DELETE'&&path==='/queue')){
+   ticket=url.searchParams.get('ticket')??'';
+   if(!/^[a-f0-9-]{20,64}$/i.test(ticket))return json({error:'Invalid ticket'},400);
+  }else return json({error:'Method not allowed'},405);
+
+  // The storage transaction makes each read-modify-write atomic without
+  // blocking unrelated Durable Object events behind blockConcurrencyWhile.
+  return this.state.storage.transaction(async txn=>{
+   let state=await txn.get<QueueState>('queue')??emptyQueue();
+   if(request.method==='POST'&&payload){
+    const {peerId,mode}=payload as {peerId:string;mode:MatchMode};
+    if(state.waiting.length>=200&&!state.waiting.some(item=>item.ticket===ticket))return json({error:'Matchmaking queue is full'},503);
+    state=enqueuePlayer(state,{ticket,peerId,mode,createdAt:now},now);
+    await txn.put('queue',state);
+    return json(state.tickets[ticket]??{state:'waiting',expiresAt:now+120000});
+   }
+   if(request.method==='GET'){
+    const result=readTicket(state,ticket,now);state=result.state;await txn.put('queue',state);
+    return json(result.result??{state:'expired'});
+   }
+   state=cancelPlayer(state,ticket,now);await txn.put('queue',state);
+   return json({state:'cancelled'});
+  });
  }
 }
