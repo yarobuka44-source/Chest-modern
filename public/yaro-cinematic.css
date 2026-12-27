@@ -899,3 +899,45 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
  .capture-tray{min-height:145px;padding:14px 9px}
  .captured-piece{width:31px;height:33px}
 }
+
+
+/* ROYAL TABLE SURFACE — a quiet carved-wood surround, no extra motion. */
+.board-table-layout{
+ position:relative;
+ padding:clamp(7px,1.5vw,12px);
+ border:1px solid #b99a6844;
+ border-radius:18px;
+ background:
+  repeating-linear-gradient(108deg,transparent 0 19px,#ffffff06 20px,#00000008 22px,transparent 25px),
+  linear-gradient(145deg,#4b3928 0%,#30271f 24%,#1d211b 54%,#493523 100%);
+ box-shadow:
+  inset 0 1px 0 #fff3,
+  inset 0 -2px 0 #0008,
+  0 14px 28px #0008,
+  0 0 0 1px #0009;
+}
+.board-table-layout>.frame{
+ border-color:#d9bd8055;
+ background:linear-gradient(145deg,#8b7047 0%,#4b3825 22%,#211d18 58%,#6c512f 100%);
+ box-shadow:inset 0 1px #fff5,0 8px 17px #0009;
+}
+.board-table-layout>.frame:before{
+ inset:3px;
+ border-color:#f1d99a38;
+}
+.capture-tray{
+ background:
+  repeating-linear-gradient(105deg,transparent 0 17px,#ffffff05 18px,#00000008 20px,transparent 23px),
+  linear-gradient(155deg,#403326,#1b201b 72%);
+ border-color:#c5a56b44;
+ box-shadow:inset 0 1px #fff2,inset 0 -2px #0007,0 5px 12px #0006;
+}
+.capture-tray.capture-w{border-top:2px solid #e8d8b6}
+.capture-tray.capture-b{border-top:2px solid var(--accent)}
+@media(max-width:560px){
+ .board-table-layout{padding:5px;border-radius:13px}
+ .board-table-layout>.frame{padding:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .board-table-layout,.board-table-layout>.frame,.capture-tray{scroll-behavior:auto}
+}
