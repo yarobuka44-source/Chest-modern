@@ -3,7 +3,7 @@ interface Env{MATCHMAKER:DurableObjectNamespace}
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,DELETE,OPTIONS','Access-Control-Allow-Headers':'Content-Type','Cache-Control':'no-store'};
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json; charset=utf-8'}});
 const MAX_BODY_BYTES=2048;
-async function readBoundedJson(request:Request):Promise<{ok:true;value:unknown}|{ok:false;tooLarge:boolean}>{
+export async function readBoundedJson(request:Request):Promise<{ok:true;value:unknown}|{ok:false;tooLarge:boolean}>{
  const declared=Number(request.headers.get('content-length')??0);
  if(Number.isFinite(declared)&&declared>MAX_BODY_BYTES)return{ok:false,tooLarge:true};
  const reader=request.body?.getReader();
