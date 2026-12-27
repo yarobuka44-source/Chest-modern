@@ -87,3 +87,30 @@ describe('matchmaking Worker API',()=>{
   expect(limited.status).toBe(429);
  });
 });
+
+describe('matchmaking Worker entrypoint',()=>{
+ it('serves health without accessing the Durable Object',async()=>{
+  let accessed=false;
+  const env={MATCHMAKER:{idFromName:()=>{accessed=true;return 'queue'},get:()=>{throw new Error('unexpected Durable Object access')}}} as unknown as DurableObjectNamespace extends never?never: any;
+  const response=await (await import('./worker')).default.fetch(new Request('https://matchmaker.test/health'),env);
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ok:true,service:'yaro-chess-matchmaker'});
+  expect(accessed).toBe(false);
+ });
+ it('handles preflight and unknown paths at the Worker boundary',async()=>{
+  const env={} as any;
+  const preflight=await (await import('./worker')).default.fetch(new Request('https://matchmaker.test/queue',{method:'OPTIONS'}),env);
+  expect(preflight.status).toBe(204);
+  expect(preflight.headers.get('Access-Control-Allow-Origin')).toBe('*');
+  const missing=await (await import('./worker')).default.fetch(new Request('https://matchmaker.test/missing'),env);
+  expect(missing.status).toBe(404);
+ });
+ it('routes queue requests to the single global Durable Object',async()=>{
+  const service=createService();let objectName='';
+  const env={MATCHMAKER:{idFromName:(name:string)=>{objectName=name;return 'global'},get:()=>({fetch:(req:Request)=>service.fetch(req)})}} as any;
+  const response=await (await import('./worker')).default.fetch(request('/queue','POST',{ticket:ticket(90),peerId:'peer-entrypoint',mode:'classic'}),env);
+  expect(objectName).toBe('global-queue');
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({state:'waiting'});
+ });
+});
