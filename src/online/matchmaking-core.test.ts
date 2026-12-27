@@ -36,4 +36,11 @@ describe('public matchmaking queue',()=>{
   expect(state.tickets['ticket-00000000000000000001'].state).toBe('cancelled');
  });
 
+ it('does not overwrite a completed match when a late cancellation arrives',()=>{
+  let state=enqueuePlayer(emptyQueue(),{ticket:'ticket-00000000000000000001',peerId:'peer-alpha',mode:'classic',createdAt:100},100);
+  state=enqueuePlayer(state,{ticket:'ticket-00000000000000000002',peerId:'peer-beta',mode:'classic',createdAt:200},200);
+  state=cancelPlayer(state,'ticket-00000000000000000001',300);
+  expect(readTicket(state,'ticket-00000000000000000002',300).result).toMatchObject({state:'matched',peerId:'peer-alpha',role:'guest'});
+ });
+
 });
