@@ -30,6 +30,7 @@ let selected:Square|null=null,targets:Square[]=[],last:{from:Square;to:Square}|n
 let gameMode:'classic'|'battle'='classic',botLevel:'off'|BotDifficulty='normal',battleState:BattleModeState=createBattleState(false),friendRoom:FriendRoom|null=null,onlineSide:'w'|'b'|null=null,roomStatus='offline',roomCode='',botThinking=false,lastMoveWasBot=false,roomRole:'host'|'guest'|null=null;
 let chatMessages:{from:'you'|'friend';text:string;time:string}[]=[];
 let matchmakingAbort:AbortController|null=null;
+let lastConnectionQuickMatch=false;
 const abilityHistory:{w:AbilityState;b:AbilityState}[]=[];
 const battleHistory:BattleModeState[]=[];
 const cloneBattleState=(state:BattleModeState):BattleModeState=>JSON.parse(JSON.stringify(state)) as BattleModeState;
@@ -81,7 +82,7 @@ function render(){
  <article class="feature-card"><small>02 · SMART CHESS COACH</small><b>Coach & Review</b><p>Review your moves and see practical explanations from the local chess engine.</p><button id="coach-open" type="button">OPEN COACH</button></article>
  <article class="feature-card"><small>03 · CHARACTER PROGRESSION</small><b>Queen Mastery</b><p>Level, XP and mastery grow from completed matches.</p><span class="feature-state">LEVEL ${collection.level} · ${collection.xp} XP</span></article>
  <article class="feature-card"><small>04 · QUESTS & ACHIEVEMENTS</small><b>Daily Challenge</b><p>Complete a match today to keep your training active.</p><span class="feature-state" id="daily-quest-state">TODAY · CHECKING</span></article>
- <article class="feature-card"><small>05 · ONLINE MATCHMAKING</small><b>Find an Opponent</b><p>Friend Room is ready. Public matchmaking needs a hosted queue/relay service.</p><span class="feature-state">FRIEND ROOM · AVAILABLE</span></article>
+ <article class="feature-card"><small>05 · ONLINE MATCHMAKING</small><b>Find an Opponent</b><p>Friend Rooms work now. ${matchmakingConfigured?'Public queue endpoint configured; availability depends on the service.':'Public queue backend is prepared and awaiting deployment.'}</p><span class="feature-state">${matchmakingConfigured?'QUICK MATCH · CONFIGURED':'FRIEND ROOM · AVAILABLE'}</span></article>
  <article class="feature-card"><small>06 · REPLAY & TRAINING LAB</small><b>Match Replay</b><p>Review a saved match one half-move at a time without changing your saved profile.</p><select id="replay-match" aria-label="Choose saved match"><option value="">Choose a saved match…</option>${playerStats.history.filter(item=>item.pgn).slice(0,30).map(item=>'<option value="'+escapeHtml(item.id)+'">'+escapeHtml(new Date(item.date).toLocaleDateString('id-ID'))+' · '+escapeHtml(item.opponent.toUpperCase())+' · '+escapeHtml(item.outcome.toUpperCase())+'</option>').join('')}</select><button id="replay-open" type="button" ${replayActive||!playerStats.history.some(item=>item.pgn)?'disabled':''}>LOAD REPLAY</button>${replayActive?'<div class="replay-controls"><span>PLY '+replayIndex+' / '+replayMoves.length+'</span><div><button id="replay-prev" type="button" '+(replayIndex<=0?'disabled':'')+'>← PREVIOUS</button><button id="replay-next" type="button" '+(replayIndex>=replayMoves.length?'disabled':'')+'>NEXT →</button></div><button id="replay-exit" type="button">EXIT REPLAY</button></div>':''}</article>
  <article class="feature-card"><small>07 · PLAYER IDENTITY</small><b>Player Card</b><p>Choose a local display name for your chess profile.</p><input id="player-alias" maxlength="24" autocomplete="nickname" placeholder="Your chess name"><button id="identity-save" type="button">SAVE PLAYER NAME</button><span class="feature-state" id="identity-state">SAVED ON THIS DEVICE</span></article>
  </div></section>
@@ -126,7 +127,7 @@ function render(){
  root.querySelector<HTMLButtonElement>('#room-create')!.onclick=()=>startFriendRoom('host','');
   root.querySelector<HTMLButtonElement>('#quick-match')!.onclick=()=>{if(matchmakingConfigured)startFriendRoom('host','',true)};
  root.querySelector<HTMLButtonElement>('#room-join')!.onclick=()=>startFriendRoom('guest',root.querySelector<HTMLInputElement>('#room-code')!.value);
-  root.querySelector<HTMLButtonElement>('#room-retry')?.addEventListener('click',()=>startFriendRoom(roomRole??'guest',roomRole==='host'?'':roomCode));
+  root.querySelector<HTMLButtonElement>('#room-retry')?.addEventListener('click',()=>startFriendRoom(roomRole??'guest',roomRole==='host'?'':roomCode,lastConnectionQuickMatch));
   root.querySelector<HTMLFormElement>('#chat-form')?.addEventListener('submit',event=>{event.preventDefault();const input=root.querySelector<HTMLInputElement>('#chat-input');const message=input?.value.trim()??'';if(!message||!friendRoom||roomStatus!=='connected')return;friendRoom.send({type:'chat',text:message.slice(0,500)});chatMessages=[...chatMessages,{from:'you' as const,text:message.slice(0,500),time:new Date().toISOString()}].slice(-50);render()});
   root.querySelectorAll<HTMLButtonElement>('[data-hero-style]').forEach(button=>button.addEventListener('click',()=>{const next=button.dataset.heroStyle;if(!next||friendRoom||gameMode==='battle'&&game.history().length>0)return;styleId=getStyle(next).id;notice='Queen hero equipped: '+getQueenHero(current()).name;render()}));
   root.querySelector<HTMLButtonElement>('#rematch')?.addEventListener('click',()=>{if(friendRoom&&onlineSide==='b')return;root.querySelector<HTMLButtonElement>('#new')?.click()});
@@ -150,6 +151,7 @@ document.addEventListener('fullscreenchange',()=>{const arena=document.querySele
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&boardExpanded){boardExpanded=false;document.body.classList.remove('yaro-board-open');render()}});
 window.addEventListener('pagehide',()=>document.body.classList.remove('yaro-board-open'));
 function startFriendRoom(role:'host'|'guest',code:string,quickMatch=false){
+ lastConnectionQuickMatch=quickMatch;
  let activeRole=role,queueStarted=false;
  matchmakingAbort?.abort();matchmakingAbort=null;
  if(activeRole==='guest'&&!isValidRoomCode(code)){notice='Enter a valid full friend room code (letters, numbers, dot, underscore or hyphen).';render();return}
