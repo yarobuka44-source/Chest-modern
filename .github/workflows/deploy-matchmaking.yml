@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           npx --yes wrangler@4 pages project list --json > /tmp/yaro-pages-projects.json
-          if node -e "const fs=require('node:fs');const raw=JSON.parse(fs.readFileSync('/tmp/yaro-pages-projects.json','utf8'));const list=Array.isArray(raw)?raw:(raw.result??raw.projects??[]);process.exit(list.some(p=>(p.name??p.project_name??p["Project Name"])===process.env.PAGES_PROJECT)?0:1)"; then
+          if node -e "const fs=require('node:fs');const raw=JSON.parse(fs.readFileSync('/tmp/yaro-pages-projects.json','utf8'));const list=Array.isArray(raw)?raw:(raw.result??raw.projects??[]);process.exit(list.some(p=>(p.name??p.project_name??p['Project Name'])===process.env.PAGES_PROJECT)?0:1)"; then
             echo "Cloudflare Pages project already exists."
           else
             npx --yes wrangler@4 pages project create "$PAGES_PROJECT" --production-branch main
