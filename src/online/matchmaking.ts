@@ -1,6 +1,16 @@
 import {QUEUE_TTL_MS,type MatchMode} from './matchmaking-core';
 export type PublicMatch={state:'matched';peerId:string;role:'host'|'guest';expiresAt:number};
-type QueueStatus={state:'waiting'|'cancelled'|'expired'|'matched';peerId?:string;role?:'host'|'guest';expiresAt?:number};
+export type QueueStatus={state:'waiting'|'cancelled'|'expired'|'matched';peerId?:string;role?:'host'|'guest';expiresAt?:number};
+export function parseQueueStatus(value:unknown):QueueStatus{
+ if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Matchmaking service returned an invalid response.');
+ const data=value as Record<string,unknown>;
+ if(!['waiting','cancelled','expired','matched'].includes(String(data.state)))throw new Error('Matchmaking service returned an unknown queue state.');
+ if(data.expiresAt!==undefined&&(!Number.isFinite(data.expiresAt)||typeof data.expiresAt!=='number'))throw new Error('Matchmaking service returned an invalid expiry.');
+ if(data.state==='matched'){
+  if(typeof data.peerId!=='string'||data.peerId.length<4||data.peerId.length>128||!/^[A-Za-z0-9._-]+$/.test(data.peerId)||(data.role!=='host'&&data.role!=='guest'))throw new Error('Matchmaking service returned an invalid opponent assignment.');
+ }
+ return data as QueueStatus;
+}
 const endpoint=(import.meta.env.VITE_MATCHMAKING_URL??'').trim().replace(/\/+$/,'');
 export const matchmakingConfigured=!!endpoint;
 const pause=(ms:number,signal:AbortSignal)=>new Promise<void>((resolve,reject)=>{
@@ -11,7 +21,7 @@ const pause=(ms:number,signal:AbortSignal)=>new Promise<void>((resolve,reject)=>
 });
 async function call(url:string,init:RequestInit,signal?:AbortSignal):Promise<QueueStatus>{
  const response=await fetch(url,{...init,headers:{'Content-Type':'application/json',...(init.headers??{})},signal,cache:'no-store'});
- let data:QueueStatus;try{data=await response.json() as QueueStatus}catch{throw new Error('Matchmaking service returned an invalid response.')}
+ let data:QueueStatus;try{data=parseQueueStatus(await response.json())}catch(error){throw error instanceof Error?error:new Error('Matchmaking service returned an invalid response.')}
  if(!response.ok)throw new Error((data as QueueStatus&{error?:string}).error??'Matchmaking service is unavailable.');
  return data;
 }
