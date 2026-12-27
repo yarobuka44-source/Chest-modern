@@ -7,7 +7,7 @@ export async function readBoundedJson(request:Request):Promise<{ok:true;value:un
  const declared=Number(request.headers.get('content-length')??0);
  if(Number.isFinite(declared)&&declared>MAX_BODY_BYTES)return{ok:false,tooLarge:true};
  const reader=request.body?.getReader();
- if(!reader)return{ok:false;tooLarge:false};
+ if(!reader)return{ok:false,tooLarge:false};
  const chunks:Uint8Array[]=[];let total=0;
  try{
   while(true){
