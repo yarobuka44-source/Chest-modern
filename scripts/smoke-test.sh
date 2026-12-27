@@ -45,4 +45,8 @@ for path in /manifest.webmanifest /sw.js /icons/yaro-chess.svg; do
   curl --fail --silent --show-error "http://127.0.0.1:$PORT$path" >/dev/null
 done
 
+curl --fail --silent --show-error "http://127.0.0.1:$PORT/sw.js" >"$TMP_DIR/sw.js"
+grep -q "yaro-chess-shell-v37" "$TMP_DIR/sw.js"
+grep -q 'href="/yaro-cinematic.css"' "$TMP_DIR/index.html"
+
 echo "YARO CHESS production smoke test passed: HTML, JS, CSS, manifest, service worker and app icon are served."
