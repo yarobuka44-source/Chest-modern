@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {Matchmaker,readBoundedJson} from './worker';
+import worker,{Matchmaker,readBoundedJson} from './worker';
 
 function createService(){
  const values=new Map<string,unknown>();
@@ -91,8 +91,8 @@ describe('matchmaking Worker API',()=>{
 describe('matchmaking Worker entrypoint',()=>{
  it('serves health without accessing the Durable Object',async()=>{
   let accessed=false;
-  const env={MATCHMAKER:{idFromName:()=>{accessed=true;return 'queue'},get:()=>{throw new Error('unexpected Durable Object access')}}} as unknown as DurableObjectNamespace extends never?never: any;
-  const response=await (await import('./worker')).default.fetch(new Request('https://matchmaker.test/health'),env);
+  const env={MATCHMAKER:{idFromName:()=>{accessed=true;return 'queue'},get:()=>{throw new Error('unexpected Durable Object access')}}} as any;
+  const response=await worker.fetch(new Request('https://matchmaker.test/health'),env);
   expect(response.status).toBe(200);
   expect(await response.json()).toMatchObject({ok:true,service:'yaro-chess-matchmaker'});
   expect(accessed).toBe(false);
