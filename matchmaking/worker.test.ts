@@ -68,7 +68,7 @@ describe('matchmaking Worker API',()=>{
  });
  it('rejects malformed requests and throttles repeated queue calls',async()=>{
   const service=createService();
-  const invalid=await service.fetch(request('/queue','POST',{ticket:'bad',peerId:'peer-zeta',mode:'classic'}));
+  const invalid=await service.fetch(request('/queue','POST',{ticket:'bad',peerId:'peer-zeta',mode:'classic'},'192.0.2.2'));
   expect(invalid.status).toBe(400);
   let last:Response|null=null;
   for(let i=0;i<10;i++)last=await service.fetch(request('/queue','POST',{ticket:ticket(20+i),peerId:'peer-'+i,mode:'classic'}));
