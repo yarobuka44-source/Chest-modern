@@ -11,7 +11,7 @@ export function pruneQueue(state:QueueState,now:number):QueueState{
 }
 export function enqueuePlayer(input:QueueState,entry:QueueEntry,now:number):QueueState{
  const state=pruneQueue(input,now);if(state.tickets[entry.ticket])return state;
- if(state.waiting.some(item=>item.peerId===entry.peerId))return state;
+ const duplicate=state.waiting.find(item=>item.peerId===entry.peerId);if(duplicate){state.waiting=state.waiting.filter(item=>item.ticket!==duplicate.ticket);state.tickets[duplicate.ticket]={state:'cancelled',expiresAt:now+5_000}}
  const index=state.waiting.findIndex(item=>item.mode===entry.mode&&item.peerId!==entry.peerId);
  if(index<0){state.waiting.push(entry);state.tickets[entry.ticket]={state:'waiting',expiresAt:now+QUEUE_TTL_MS};return state}
  const host=state.waiting.splice(index,1)[0];

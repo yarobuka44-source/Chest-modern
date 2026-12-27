@@ -14,6 +14,7 @@ export class Matchmaker {
  private async handle(request:Request):Promise<Response>{
   const url=new URL(request.url),now=Date.now();let state=await this.state.storage.get<QueueState>('queue')??emptyQueue();
   if(request.method==='POST'&&url.pathname==='/queue'){
+   const length=Number(request.headers.get('content-length')??0);if(length>2048)return json({error:'Request too large'},413);
    let body:Record<string,unknown>;try{body=await request.json() as Record<string,unknown>}catch{return json({error:'Invalid JSON'},400)}
    const {ticket,peerId,mode}=body;
    if(typeof ticket!=='string'||!/^[a-f0-9-]{20,64}$/i.test(ticket)||typeof peerId!=='string'||peerId.length<4||peerId.length>128||!/^[A-Za-z0-9._-]+$/.test(peerId)||(mode!=='classic'&&mode!=='battle'))return json({error:'Invalid matchmaking request'},400);
