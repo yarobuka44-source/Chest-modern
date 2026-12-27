@@ -3,8 +3,9 @@ const CORE=['/','/manifest.webmanifest','/icons/yaro-chess.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(CORE);
   const response=await fetch('/');
+  if(!response.ok)throw new Error('YARO CHESS app shell is unavailable.');
+  await cache.put('/',response.clone());
   const html=await response.clone().text();
   const assets=[...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
    .map(match=>match[1])
@@ -32,8 +33,7 @@ self.addEventListener('fetch',event=>{
   try{
    const response=await fetch(request);
    if(response.ok){
-    const cache=await caches.open(CACHE);
-    await cache.put(request,response.clone());
+    try{const cache=await caches.open(CACHE);await cache.put(request,response.clone())}catch{}
    }
    return response;
   }catch{
