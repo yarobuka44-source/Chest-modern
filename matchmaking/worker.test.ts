@@ -1,22 +1,79 @@
 import {describe,it,expect} from 'vitest';
-import {readBoundedJson} from './worker';
+import {Matchmaker,readBoundedJson} from './worker';
+
+function createService(){
+ const values=new Map<string,unknown>();
+ const storage={
+  get:async(key:string)=>values.get(key),
+  put:async(key:string,value:unknown)=>{values.set(key,value)}
+ };
+ const state={
+  storage,
+  blockConcurrencyWhile:async<T>(callback:()=>Promise<T>)=>callback()
+ } as unknown as DurableObjectState;
+ return new Matchmaker(state);
+}
+const ticket=(n:number)=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+function request(path:string,method='GET',body?:unknown,ip='192.0.2.1'){
+ return new Request('https://matchmaker.test'+path,{
+  method,
+  headers:{'CF-Connecting-IP':ip,...(body===undefined?{}:{'Content-Type':'application/json'})},
+  ...(body===undefined?{}:{body:JSON.stringify(body)})
+ });
+}
 
 describe('matchmaking request body limits',()=>{
  it('parses a small JSON request',async()=>{
-  const request=new Request('https://example.test/queue',{method:'POST',body:JSON.stringify({ticket:'abc'})});
-  await expect(readBoundedJson(request)).resolves.toEqual({ok:true,value:{ticket:'abc'}});
+  const req=new Request('https://example.test/queue',{method:'POST',body:JSON.stringify({ticket:'abc'})});
+  await expect(readBoundedJson(req)).resolves.toEqual({ok:true,value:{ticket:'abc'}});
  });
  it('rejects oversized bodies even without a Content-Length header',async()=>{
-  const request=new Request('https://example.test/queue',{method:'POST',body:JSON.stringify({payload:'x'.repeat(4096)})});
-  expect(request.headers.has('content-length')).toBe(false);
-  await expect(readBoundedJson(request)).resolves.toEqual({ok:false,tooLarge:true});
+  const req=new Request('https://example.test/queue',{method:'POST',body:JSON.stringify({payload:'x'.repeat(4096)})});
+  expect(req.headers.has('content-length')).toBe(false);
+  await expect(readBoundedJson(req)).resolves.toEqual({ok:false,tooLarge:true});
  });
  it('rejects malformed JSON',async()=>{
-  const request=new Request('https://example.test/queue',{method:'POST',body:'{"ticket":'});
-  await expect(readBoundedJson(request)).resolves.toEqual({ok:false,tooLarge:false});
+  const req=new Request('https://example.test/queue',{method:'POST',body:'{"ticket":'});
+  await expect(readBoundedJson(req)).resolves.toEqual({ok:false,tooLarge:false});
  });
  it('rejects a declared oversized body before reading it',async()=>{
-  const request=new Request('https://example.test/queue',{method:'POST',headers:{'Content-Length':'4096'},body:'{}'});
-  await expect(readBoundedJson(request)).resolves.toEqual({ok:false,tooLarge:true});
+  const req=new Request('https://example.test/queue',{method:'POST',headers:{'Content-Length':'4096'},body:'{}'});
+  await expect(readBoundedJson(req)).resolves.toEqual({ok:false,tooLarge:true});
+ });
+});
+
+describe('matchmaking Worker API',()=>{
+ it('pairs same-mode players and exposes reciprocal status',async()=>{
+  const service=createService();
+  const first=await service.fetch(request('/queue','POST',{ticket:ticket(1),peerId:'peer-alpha',mode:'classic'}));
+  expect((await first.json() as {state:string}).state).toBe('waiting');
+  const second=await service.fetch(request('/queue','POST',{ticket:ticket(2),peerId:'peer-beta',mode:'classic'}));
+  expect(await second.json()).toMatchObject({state:'matched',peerId:'peer-alpha',role:'guest'});
+  const status=await service.fetch(request('/status?ticket='+ticket(1)));
+  expect(await status.json()).toMatchObject({state:'matched',peerId:'peer-beta',role:'host'});
+ });
+ it('keeps different game modes in separate waiting slots',async()=>{
+  const service=createService();
+  await service.fetch(request('/queue','POST',{ticket:ticket(3),peerId:'peer-gamma',mode:'classic'}));
+  const response=await service.fetch(request('/queue','POST',{ticket:ticket(4),peerId:'peer-delta',mode:'battle'}));
+  expect((await response.json() as {state:string}).state).toBe('waiting');
+ });
+ it('cancels a waiting ticket',async()=>{
+  const service=createService();
+  await service.fetch(request('/queue','POST',{ticket:ticket(5),peerId:'peer-epsilon',mode:'classic'}));
+  const response=await service.fetch(request('/queue?ticket='+ticket(5),'DELETE'));
+  expect(await response.json()).toMatchObject({state:'cancelled'});
+  const status=await service.fetch(request('/status?ticket='+ticket(5)));
+  expect(await status.json()).toMatchObject({state:'cancelled'});
+ });
+ it('rejects malformed requests and throttles repeated queue calls',async()=>{
+  const service=createService();
+  const invalid=await service.fetch(request('/queue','POST',{ticket:'bad',peerId:'peer-zeta',mode:'classic'}));
+  expect(invalid.status).toBe(400);
+  let last:Response|null=null;
+  for(let i=0;i<10;i++)last=await service.fetch(request('/queue','POST',{ticket:ticket(20+i),peerId:'peer-'+i,mode:'classic'}));
+  expect(last?.status).toBe(200);
+  const limited=await service.fetch(request('/queue','POST',{ticket:ticket(40),peerId:'peer-last',mode:'classic'}));
+  expect(limited.status).toBe(429);
  });
 });
