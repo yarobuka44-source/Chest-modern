@@ -20,6 +20,9 @@ describe('friend room protocol',()=>{
   expect(isValidRoomCode('x'.repeat(129))).toBe(false);
   expect(isValidRoomCode('../peer')).toBe(false);
  });
+ it('rejects peer payloads that exceed the UTF-8 byte budget',()=>{
+  expect(isRoomMessage({type:'chat',text:'😀'.repeat(8_200)})).toBe(false);
+ });
  it('rejects oversized or non-serializable peer payloads',()=>{
   expect(isRoomMessage({type:'chat',text:'ok',extra:'x'.repeat(33_000)})).toBe(false);
   expect(isRoomMessage([])).toBe(false);
