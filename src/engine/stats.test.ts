@@ -27,6 +27,12 @@ describe('local player statistics',()=>{
     const loaded=loadStats(JSON.stringify({version:1,history:[invalid,match('good','draw')]}));
     expect(loaded.history.map(item=>item.id)).toEqual(['good']);
   });
+  it('deduplicates repeated match IDs while keeping the newest record',()=>{
+    const older={...match('same','loss'),date:'2026-12-25T00:00:00.000Z'};
+    const newer={...match('same','win'),date:'2026-12-26T00:00:00.000Z'};
+    const loaded=loadStats(JSON.stringify({version:1,history:[newer,older,match('other','draw')]}));
+    expect(loaded.history.map(item=>[item.id,item.outcome])).toEqual([['same','win'],['other','draw']]);
+  });
   it('rejects unsupported versions and oversized UTF-8 storage payloads',()=>{
     expect(loadStats(JSON.stringify({version:2,history:[match('future','win')]}))).toEqual(emptyStats());
     expect(loadStats('😀'.repeat(1_000_001))).toEqual(emptyStats());
