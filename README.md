@@ -163,11 +163,14 @@ Battle skills are character-specific and are deliberately unavailable in Classic
 ## Public matchmaking service (optional, free tier)
 Public matchmaking uses a Cloudflare Worker and a SQLite-backed Durable Object queue. The queue only exchanges temporary PeerJS IDs and the selected Classic/Battle mode; chess moves continue peer-to-peer through the existing Friend Room connection. Queue tickets expire after two minutes and are cancelled when a player leaves. Local play and manual Friend Rooms work without this service.
 
-To activate **QUICK MATCH**:
+To activate **QUICK MATCH** and publish the game in one release:
 1. Use a Cloudflare account on the Workers Free plan.
-2. From the repository root, deploy the included service with `npx wrangler deploy`. The `wrangler.toml` file binds a SQLite-backed Durable Object.
-3. Copy the deployed Worker URL, then set `VITE_MATCHMAKING_URL=https://YOUR-WORKER.workers.dev` in the environment used to build the Vite frontend (or put it in a local `.env.production` file).
-4. Rebuild and publish the frontend. Quick Match then pairs players in the same mode and connects them using the existing PeerJS transport.
+2. In GitHub, open **Settings → Secrets and variables → Actions** and add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Do not put either value in source code or chat.
+3. Create a Cloudflare API token with **Workers Scripts: Admin** (needed to create the first Worker) and **Cloudflare Pages: Write** on the intended account. Once the Worker exists, its ongoing deployments can use a narrower Workers Editor token if the workflow is adjusted.
+4. Open **Actions → Deploy YARO CHESS Production → Run workflow**. The workflow runs the release checks, deploys the SQLite-backed matchmaking Worker, verifies its health, creates the Pages project if needed, builds the frontend with the actual Worker URL, deploys the site, and checks the public app shell.
+5. The production site is published at `https://yaro-chess-1511621442.pages.dev` after the first successful deployment. Future releases can use the same workflow.
+
+The workflow is deliberately manual: a code push does not silently publish a production release. The Worker queue only exchanges temporary PeerJS IDs and the selected Classic/Battle mode; chess moves continue peer-to-peer through Friend Rooms. The service and static site are designed for Cloudflare's free tiers, subject to current account quotas and platform limits.
 
 Cloudflare's current documentation lists SQLite-backed Durable Objects on Workers Free, with usage limits. Do not upgrade to a paid plan just for YARO CHESS. The app deliberately keeps Quick Match disabled until a real service URL is configured.
 
