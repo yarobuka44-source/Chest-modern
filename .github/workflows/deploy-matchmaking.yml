@@ -1,38 +1,55 @@
-name: Deploy YARO CHESS Matchmaking
+name: Deploy YARO CHESS Production
 on:
   workflow_dispatch:
 permissions:
   contents: read
+  deployments: write
 concurrency:
-  group: yaro-chess-matchmaker-production
+  group: yaro-chess-production
   cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROJECT: yaro-chess-1511621442
     steps:
       - name: Check deployment credentials
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
-            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub repository Actions secrets before deployment."
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub repository Actions secrets."
             exit 1
           fi
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run release checks
+        run: |
+          set -euo pipefail
+          npm audit
+          npm test
+          npm run build
+          npm run smoke
       - name: Deploy matchmaking Worker
-        id: deploy
+        id: worker
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
-      - name: Verify deployed health endpoint
+      - name: Verify Worker and expose its URL
         env:
-          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
-          WRANGLER_OUTPUT: ${{ steps.deploy.outputs.command-output }}
+          DEPLOYMENT_URL: ${{ steps.worker.outputs.deployment-url }}
+          WRANGLER_OUTPUT: ${{ steps.worker.outputs.command-output }}
         run: |
           set -euo pipefail
           URL="$DEPLOYMENT_URL"
@@ -42,24 +59,55 @@ jobs:
           URL="${URL%% *}"
           URL="${URL%/}"
           if [ -z "$URL" ]; then
-            echo "::error::Could not determine the deployed Worker URL from Wrangler output."
+            echo "::error::Could not determine the deployed Worker URL."
             exit 1
           fi
-          echo "Checking ${URL}/health"
-          for attempt in 1 2 3 4 5; do
-            if curl --fail --silent --show-error --max-time 10 "${URL}/health" | tee /tmp/yaro-health.json; then
-              grep -q '"ok":true' /tmp/yaro-health.json
-              {
-                echo "## YARO CHESS Matchmaking deployed"
-                echo
-                echo "- Worker URL: `$URL`"
-                echo "- Health: `$URL/health`"
-                echo
-                echo "Set `VITE_MATCHMAKING_URL=$URL` in the frontend build environment, then rebuild and publish the frontend to enable QUICK MATCH."
-              } >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            sleep 3
-          done
-          echo "::error::Worker deployment completed but its health endpoint did not pass."
-          exit 1
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 15 "$URL/health" | tee /tmp/yaro-health.json
+          grep -q '"ok":true' /tmp/yaro-health.json
+          echo "VITE_MATCHMAKING_URL=$URL" >> "$GITHUB_ENV"
+          echo "MATCHMAKER_URL=$URL" >> "$GITHUB_ENV"
+      - name: Create Pages project if needed
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 pages project list --json > /tmp/yaro-pages-projects.json
+          if node -e "const fs=require('node:fs');const raw=JSON.parse(fs.readFileSync('/tmp/yaro-pages-projects.json','utf8'));const list=Array.isArray(raw)?raw:(raw.result??raw.projects??[]);process.exit(list.some(p=>(p.name??p.project_name)===process.env.PAGES_PROJECT)?0:1)"; then
+            echo "Cloudflare Pages project already exists."
+          else
+            npx --yes wrangler@4 pages project create "$PAGES_PROJECT" --production-branch main
+          fi
+      - name: Build production frontend with live matchmaking endpoint
+        run: |
+          set -euo pipefail
+          npm run build
+          test -s dist/index.html
+          grep -q 'YARO CHESS' dist/index.html
+      - name: Deploy frontend to Cloudflare Pages
+        id: pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=yaro-chess-1511621442 --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify public production endpoints
+        env:
+          PAGES_DEPLOYMENT_URL: ${{ steps.pages.outputs.deployment-url }}
+        run: |
+          set -euo pipefail
+          SITE_URL="${PAGES_DEPLOYMENT_URL:-https://$PAGES_PROJECT.pages.dev}"
+          SITE_URL="${SITE_URL%% *}"
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 "$SITE_URL/" -o /tmp/yaro-index.html
+          grep -q 'YARO CHESS' /tmp/yaro-index.html
+          curl --fail --silent --show-error "$SITE_URL/manifest.webmanifest" -o /dev/null
+          curl --fail --silent --show-error "$SITE_URL/sw.js" -o /dev/null
+          curl --fail --silent --show-error "$MATCHMAKER_URL/health" -o /tmp/yaro-health-final.json
+          grep -q '"ok":true' /tmp/yaro-health-final.json
+          {
+            echo "## YARO CHESS production deployment successful"
+            echo
+            echo "- **Game:** $SITE_URL"
+            echo "- **Matchmaking API:** $MATCHMAKER_URL"
+            echo "- **Worker health:** passed"
+            echo "- **Pages HTML, manifest and service worker:** passed"
+            echo "- **Release checks:** npm audit, tests, build and smoke test passed"
+          } >> "$GITHUB_STEP_SUMMARY"
