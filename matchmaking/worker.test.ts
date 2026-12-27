@@ -6,7 +6,7 @@ function createService(){
  const storage={
   get:async(key:string)=>values.get(key),
   put:async(key:string,value:unknown)=>{values.set(key,value)},
-  transaction:async<T>(callback:(txn:{get:typeof storage.get;put:typeof storage.put})=>Promise<T>)=>callback(storage)
+  transaction:async<T>(callback:(txn:{get:(key:string)=>Promise<unknown>;put:(key:string,value:unknown)=>Promise<void>})=>Promise<T>)=>callback(storage)
  };
  const state={storage} as unknown as DurableObjectState;
  return new Matchmaker(state);
