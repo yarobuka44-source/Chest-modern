@@ -19,7 +19,10 @@ export function enqueuePlayer(input:QueueState,entry:QueueEntry,now:number):Queu
  state.tickets[entry.ticket]={state:'matched',peerId:host.peerId,role:'guest',expiresAt:now+QUEUE_TTL_MS};return state;
 }
 export function cancelPlayer(input:QueueState,ticket:string,now:number):QueueState{
- const state=pruneQueue(input,now);state.waiting=state.waiting.filter(item=>item.ticket!==ticket);
+ const state=pruneQueue(input,now);
+ // A late client-side abort must not overwrite a match already assigned to both players.
+ if(state.tickets[ticket]?.state==='matched')return state;
+ state.waiting=state.waiting.filter(item=>item.ticket!==ticket);
  state.tickets[ticket]={state:'cancelled',expiresAt:now+5_000};return state;
 }
 export function readTicket(input:QueueState,ticket:string,now:number):{state:QueueState;result:QueueResult|null}{
