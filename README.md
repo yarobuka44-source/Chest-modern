@@ -6,6 +6,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Legal chess movement, captures, check/checkmate/draw detection through chess.js.
 - Responsive local two-player board with new game, undo and board flip.
 - Tactical move hints powered by the offline YARO BOT search; suggested origin and destination squares are highlighted without changing the position.
+- YARO BOT positional evaluation considers passed and doubled pawns, isolated pawns, open rook files, bishop pairs, piece centralization and king pawn shields while retaining strict mobile-safe search budgets.
 - Immersive chess-board view with native fullscreen where supported, a fixed-screen fallback, Escape-to-close behavior and landscape-friendly PWA orientation.
 - Hint guidance uses distinct origin/destination highlights, cancels stale calculations after position changes and is disabled when it is not the local player's turn in a Friend Room.
 - Bot search respects drawn and finished positions, including insufficient material and the fifty-move rule; its bounded node budget is shared fairly across candidate moves and it checks legal evasions at the search horizon.
