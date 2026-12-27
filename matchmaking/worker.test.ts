@@ -76,6 +76,18 @@ describe('matchmaking Worker API',()=>{
   const status=await service.fetch(request('/status?ticket='+ticket(5)));
   expect(await status.json()).toMatchObject({state:'cancelled'});
  });
+ it('rejects unsupported methods and invalid status tickets',async()=>{
+  const service=createService();
+  const unsupported=await service.fetch(request('/queue','PUT'));
+  expect(unsupported.status).toBe(405);
+  const invalidStatus=await service.fetch(request('/status?ticket=bad'));
+  expect(invalidStatus.status).toBe(400);
+ });
+ it('rejects oversized request bodies at the API boundary',async()=>{
+  const service=createService();
+  const response=await service.fetch(request('/queue','POST',{ticket:ticket(70),peerId:'peer-'+ 'x'.repeat(3000),mode:'classic'}));
+  expect(response.status).toBe(413);
+ });
  it('rejects malformed requests and throttles repeated queue calls',async()=>{
   const service=createService();
   const invalid=await service.fetch(request('/queue','POST',{ticket:'bad',peerId:'peer-zeta',mode:'classic'},'192.0.2.2'));
@@ -99,7 +111,7 @@ describe('matchmaking Worker entrypoint',()=>{
  });
  it('handles preflight and unknown paths at the Worker boundary',async()=>{
   const env={} as any;
-  const preflight=await (await import('./worker')).default.fetch(new Request('https://matchmaker.test/queue',{method:'OPTIONS'}),env);
+  const preflight=await worker.fetch(new Request('https://matchmaker.test/queue',{method:'OPTIONS'}),env);
   expect(preflight.status).toBe(204);
   expect(preflight.headers.get('Access-Control-Allow-Origin')).toBe('*');
   const missing=await (await import('./worker')).default.fetch(new Request('https://matchmaker.test/missing'),env);
