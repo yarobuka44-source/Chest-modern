@@ -59,22 +59,22 @@ export class Matchmaker {
    if(!/^[a-f0-9-]{20,64}$/i.test(ticket))return json({error:'Invalid ticket'},400);
   }else return json({error:'Method not allowed'},405);
 
-  // The storage transaction makes each read-modify-write atomic without
-  // blocking unrelated Durable Object events behind blockConcurrencyWhile.
-  return this.state.storage.transaction(async txn=>{
-   let state=await txn.get<QueueState>('queue')??emptyQueue();
+  // This namespace is SQLite-backed: synchronous KV operations inside
+  // transactionSync keep queue read-modify-write atomic without async locks.
+  return this.state.storage.transactionSync(()=>{
+   let state=this.state.storage.kv.get<QueueState>('queue')??emptyQueue();
    if(request.method==='POST'&&payload){
     const {peerId,mode}=payload as {peerId:string;mode:MatchMode};
     if(state.waiting.length>=200&&!state.waiting.some(item=>item.ticket===ticket))return json({error:'Matchmaking queue is full'},503);
     state=enqueuePlayer(state,{ticket,peerId,mode,createdAt:now},now);
-    await txn.put('queue',state);
+    this.state.storage.kv.put('queue',state);
     return json(state.tickets[ticket]??{state:'waiting',expiresAt:now+120000});
    }
    if(request.method==='GET'){
-    const result=readTicket(state,ticket,now);state=result.state;await txn.put('queue',state);
+    const result=readTicket(state,ticket,now);state=result.state;this.state.storage.kv.put('queue',state);
     return json(result.result??{state:'expired'});
    }
-   state=cancelPlayer(state,ticket,now);await txn.put('queue',state);
+   state=cancelPlayer(state,ticket,now);this.state.storage.kv.put('queue',state);
    return json({state:'cancelled'});
   });
  }
