@@ -45,9 +45,10 @@ describe('matchmaking request body limits',()=>{
    service.fetch(request('/queue','POST',{ticket:ticket(60),peerId:'peer-theta',mode:'classic'})),
    service.fetch(request('/queue','POST',{ticket:ticket(61),peerId:'peer-iota',mode:'classic'}))
   ]);
-  const results=[await first.json() as {state:string;peerId?:string},await second.json() as {state:string;peerId?:string}];
-  expect(results.every(result=>result.state==='matched')).toBe(true);
-  expect(new Set(results.map(result=>result.peerId)).size).toBe(2);
+  expect(await first.json()).toMatchObject({state:'waiting'});
+  expect(await second.json()).toMatchObject({state:'matched',peerId:'peer-theta',role:'guest'});
+  const status=await service.fetch(request('/status?ticket='+ticket(60)));
+  expect(await status.json()).toMatchObject({state:'matched',peerId:'peer-iota',role:'host'});
  });
 
 });
