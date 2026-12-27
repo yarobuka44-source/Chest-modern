@@ -27,6 +27,16 @@ describe('local player statistics',()=>{
     const loaded=loadStats(JSON.stringify({version:1,history:[invalid,match('good','draw')]}));
     expect(loaded.history.map(item=>item.id)).toEqual(['good']);
   });
+  it('rejects unsupported versions and oversized UTF-8 storage payloads',()=>{
+    expect(loadStats(JSON.stringify({version:2,history:[match('future','win')]}))).toEqual(emptyStats());
+    expect(loadStats('😀'.repeat(1_000_001))).toEqual(emptyStats());
+  });
+  it('rejects records with oversized identifiers and dates',()=>{
+    const longId={...match('x'.repeat(129),'win')};
+    const longDate={...match('date','win'),date:'2'.repeat(41)};
+    const loaded=loadStats(JSON.stringify({version:1,history:[longId,longDate,match('valid','draw')]}));
+    expect(loaded.history.map(item=>item.id)).toEqual(['valid']);
+  });
   it('recovers safely from invalid storage and caps history at 100',()=>{
     expect(loadStats('{broken')).toEqual(emptyStats());
     let stats=emptyStats();
