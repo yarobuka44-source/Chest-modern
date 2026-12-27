@@ -98,7 +98,7 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Six-hero collection, local XP, mastery and achievements
 - [x] Rotating daily quests with local-date progress tracking
 - [x] Friend chat and retry controls
-- Future expansion: spectator mode, more Battle Queen characters and advanced engine analysis. Public Quick Match client and Cloudflare Durable Object Worker are implemented; matchmaking becomes available after the Worker is deployed and its URL is supplied as `VITE_MATCHMAKING_URL` during the frontend build.
+- Future expansion: spectator mode, more Battle Queen characters and advanced engine analysis. Public Quick Match client, SQLite-backed Cloudflare Durable Object Worker and combined production deployment workflow are implemented; public matchmaking activates after the Cloudflare account secrets and `workers.dev` subdomain are configured and the release workflow completes successfully.
 
 
 ## Player guide
@@ -165,20 +165,10 @@ Public matchmaking uses a Cloudflare Worker and a SQLite-backed Durable Object q
 
 To activate **QUICK MATCH** and publish the game in one release:
 1. Use a Cloudflare account on the Workers Free plan.
-2. In GitHub, open **Settings → Secrets and variables → Actions** and add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Do not put either value in source code or chat.
-3. Create a Cloudflare API token with **Workers Scripts: Admin** (needed to create the first Worker) and **Cloudflare Pages: Write** on the intended account. The Worker is configured to use a public `workers.dev` address; if the account has not chosen its `workers.dev` subdomain yet, set it once in Cloudflare Dashboard → **Workers & Pages** → **Change** next to **Your subdomain**. Once the Worker exists, its ongoing deployments can use a narrower Workers Editor token if the workflow is adjusted.
-4. Open **Actions → Deploy YARO CHESS Production → Run workflow**. The workflow runs the release checks, deploys the SQLite-backed matchmaking Worker, verifies its health, creates the Pages project if needed, builds the frontend with the actual Worker URL, deploys the site, and checks the public app shell.
-5. The production site is published at `https://yaro-chess-1511621442.pages.dev` after the first successful deployment. Future releases can use the same workflow.
+2. If the account has not selected a `workers.dev` subdomain, set one in Cloudflare Dashboard → **Workers & Pages** → **Change** next to **Your subdomain**.
+3. Create a Cloudflare API token scoped to the intended account with **Workers Scripts: Admin** (required to create the first Worker) and **Cloudflare Pages: Write**. The first deploy creates the Worker and Pages project; do not paste the token into source code or chat.
+4. In GitHub repository **Settings → Secrets and variables → Actions**, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+5. Open **Actions → Deploy YARO CHESS Production → Run workflow**. The workflow runs the release checks, deploys the SQLite-backed matchmaking Worker, verifies its health, creates the Pages project if needed, builds the frontend with the real Worker URL, deploys the site, and checks the public app shell. After this first setup, pushes to `main` automatically run the guarded production deployment; manual runs remain available too.
+6. The production site is published at `https://yaro-chess-1511621442.pages.dev` after the first successful deployment. The workflow summary reports the actual game and matchmaking URLs.
 
-The workflow is deliberately manual: a code push does not silently publish a production release. The Worker queue only exchanges temporary PeerJS IDs and the selected Classic/Battle mode; chess moves continue peer-to-peer through Friend Rooms. The service and static site are designed for Cloudflare's free tiers, subject to current account quotas and platform limits.
-
-Cloudflare's current documentation lists SQLite-backed Durable Objects on Workers Free, with usage limits. Do not upgrade to a paid plan just for YARO CHESS. The app deliberately keeps Quick Match disabled until a real service URL is configured.
-
-### Deploy the public matchmaking service
-The repository includes a manual GitHub Actions deployment workflow at **Actions → Deploy YARO CHESS Matchmaking → Run workflow**. Before running it:
-1. In Cloudflare, create an API token using the **Edit Cloudflare Workers** permission and scope it to the intended account.
-2. In GitHub repository **Settings → Secrets and variables → Actions**, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never commit either value to source code.
-3. Run the deployment workflow manually. It deploys the Worker and checks its `/health` endpoint; the run summary reports the service URL.
-4. Set `VITE_MATCHMAKING_URL` to that exact URL in the frontend's build environment, then rebuild and publish the frontend. The queue backend alone does not activate Quick Match in an already-published frontend. The current game build must be rebuilt with the Worker URL in `VITE_MATCHMAKING_URL`; after a failed public search, the Retry control repeats the public search rather than creating a manual Friend Room.
-
-Cloudflare documents SQLite-backed Durable Objects as available on Workers Free; the free plan has usage limits (including request and storage allowances), so keep usage within those limits. No paid upgrade is required for initial deployment. See [Durable Objects limits](https://developers.cloudflare.com/durable-objects/platform/limits/) and [Cloudflare GitHub Actions setup](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
+The Worker queue only exchanges temporary PeerJS IDs and the selected Classic/Battle mode; chess moves continue peer-to-peer through Friend Rooms. The service and static site are designed for Cloudflare's free tiers, subject to current account quotas and platform limits. Do not upgrade to a paid plan just for YARO CHESS. Until deployment succeeds, the app keeps Quick Match disabled and manual Friend Rooms remain available.
