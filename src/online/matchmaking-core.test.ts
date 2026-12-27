@@ -22,4 +22,18 @@ describe('public matchmaking queue',()=>{
   expect(state.waiting).toHaveLength(0);
   expect(state.tickets['ticket-00000000000000000001'].state).toBe('cancelled');
  });
+ it('does not duplicate a ticket when a queue request is retried',()=>{
+  let state=enqueuePlayer(emptyQueue(),{ticket:'ticket-00000000000000000001',peerId:'peer-alpha',mode:'classic',createdAt:100},100);
+  state=enqueuePlayer(state,{ticket:'ticket-00000000000000000001',peerId:'peer-alpha',mode:'classic',createdAt:200},200);
+  expect(state.waiting).toHaveLength(1);
+  expect(state.waiting[0].createdAt).toBe(100);
+ });
+ it('replaces an older waiting ticket from the same peer',()=>{
+  let state=enqueuePlayer(emptyQueue(),{ticket:'ticket-00000000000000000001',peerId:'peer-alpha',mode:'classic',createdAt:100},100);
+  state=enqueuePlayer(state,{ticket:'ticket-00000000000000000002',peerId:'peer-alpha',mode:'classic',createdAt:200},200);
+  expect(state.waiting).toHaveLength(1);
+  expect(state.waiting[0].ticket).toBe('ticket-00000000000000000002');
+  expect(state.tickets['ticket-00000000000000000001'].state).toBe('cancelled');
+ });
+
 });
