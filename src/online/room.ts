@@ -41,7 +41,7 @@ const validSnapshot=(v:Record<string,unknown>)=>
 /** Reject malformed or oversized peer data before it reaches game logic or the DOM. */
 export function isRoomMessage(value:unknown):value is RoomMessage{
  if(!value||typeof value!=='object'||Array.isArray(value))return false;
- try{if(JSON.stringify(value).length>32_768)return false}catch{return false}
+ try{const serialized=JSON.stringify(value);if(new TextEncoder().encode(serialized).byteLength>32_768)return false}catch{return false}
  const v=value as Record<string,unknown>;
  if(v.type==='skill')return v.side==='w'||v.side==='b';
  if(v.type==='chat')return typeof v.text==='string'&&v.text.length>0&&v.text.length<=500;
@@ -89,7 +89,7 @@ export class FriendRoom {
  constructor(){this.peer=new Peer();this.peer.on('open',()=>{this.opened=true;this.emitState('ready',this.peer.id)});this.peer.on('error',error=>{const unavailable=error.type==='peer-unavailable';this.clearConnectionTimer();const pending=this.connection;if(pending&&!pending.open){this.connection=null;pending.close()}this.emitState(unavailable?'not-found':'error','')});this.peer.on('connection',conn=>this.attach(conn));}
  onMessage(listener:(message:RoomMessage)=>void){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
  onState(listener:(state:{status:string;code:string})=>void){this.stateListeners.add(listener);listener({status:this.opened?'ready':'connecting',code:this.opened?this.peer.id:''});return()=>this.stateListeners.delete(listener);}
- private emitState(status:string,code:string){for(const fn of this.stateListeners)fn({status,code});}
+ private emitState(status:string,code:string){for(const fn of this.stateListeners){try{fn({status,code})}catch{}}}
  private attach(conn:DataConnection){if(this.connection&&this.connection!==conn){conn.close();return}this.connection=conn;const allowMessage=createRoomMessageRateLimiter(30,10_000),allowChat=createRoomMessageRateLimiter();conn.on('open',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.timedOut=false;this.emitState('connected',this.peer.id)});conn.on('error',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.connection=null;conn.close();this.emitState('error','')});conn.on('data',data=>{if(this.connection!==conn||!isRoomMessage(data)||!allowMessage())return;if(data.type==='chat'&&!allowChat())return;for(const fn of this.listeners){try{fn(data)}catch{}}});conn.on('close',()=>{if(this.connection!==conn)return;this.clearConnectionTimer();this.connection=null;if(this.timedOut){this.timedOut=false;return}this.emitState('disconnected','')});}
  createRoom(){if(this.opened)this.emitState('waiting',this.peer.id);else this.peer.on('open',()=>this.emitState('waiting',this.peer.id));}
  joinRoom(peerId:string){if(!isValidRoomCode(peerId))throw new Error('Enter a valid full friend room code.');const target=peerId.trim();this.clearConnectionTimer();this.timedOut=false;const previous=this.connection;this.connection=null;previous?.close();const conn=this.peer.connect(target,{reliable:true});this.attach(conn);this.connectionTimer=setTimeout(()=>{if(this.connection===conn&&!conn.open){this.timedOut=true;this.connection=null;conn.close();this.emitState('timeout','')}},15000);}
