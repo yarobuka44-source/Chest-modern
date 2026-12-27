@@ -127,7 +127,7 @@ function render(){
  root.querySelector<HTMLButtonElement>('#room-create')!.onclick=()=>startFriendRoom('host','');
   root.querySelector<HTMLButtonElement>('#quick-match')!.onclick=()=>{if(matchmakingConfigured)startFriendRoom('host','',true)};
  root.querySelector<HTMLButtonElement>('#room-join')!.onclick=()=>startFriendRoom('guest',root.querySelector<HTMLInputElement>('#room-code')!.value);
-  root.querySelector<HTMLButtonElement>('#room-retry')?.addEventListener('click',()=>startFriendRoom(roomRole??'guest',roomRole==='host'?'':roomCode,lastConnectionQuickMatch));
+  root.querySelector<HTMLButtonElement>('#room-retry')?.addEventListener('click',()=>{if(lastConnectionQuickMatch){startFriendRoom('host','',true);return}startFriendRoom(roomRole??'guest',roomRole==='host'?'':roomCode,false)});
   root.querySelector<HTMLFormElement>('#chat-form')?.addEventListener('submit',event=>{event.preventDefault();const input=root.querySelector<HTMLInputElement>('#chat-input');const message=input?.value.trim()??'';if(!message||!friendRoom||roomStatus!=='connected')return;friendRoom.send({type:'chat',text:message.slice(0,500)});chatMessages=[...chatMessages,{from:'you' as const,text:message.slice(0,500),time:new Date().toISOString()}].slice(-50);render()});
   root.querySelectorAll<HTMLButtonElement>('[data-hero-style]').forEach(button=>button.addEventListener('click',()=>{const next=button.dataset.heroStyle;if(!next||friendRoom||gameMode==='battle'&&game.history().length>0)return;styleId=getStyle(next).id;notice='Queen hero equipped: '+getQueenHero(current()).name;render()}));
   root.querySelector<HTMLButtonElement>('#rematch')?.addEventListener('click',()=>{if(friendRoom&&onlineSide==='b')return;root.querySelector<HTMLButtonElement>('#new')?.click()});
