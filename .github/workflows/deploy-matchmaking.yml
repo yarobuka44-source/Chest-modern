@@ -1,5 +1,7 @@
 name: Deploy YARO CHESS Production
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,7 +10,33 @@ concurrency:
   group: yaro-chess-production
   cancel-in-progress: false
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      credentials_ready: ${{ steps.credentials.outputs.ready }}
+    steps:
+      - name: Check deployment credentials without exposing them
+        id: credentials
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare deployment credentials are configured."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## YARO CHESS deployment is prepared but waiting for Cloudflare credentials"
+              echo
+              echo "Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` under repository Settings → Secrets and variables → Actions, then rerun this workflow."
+              echo "No secrets are read back or printed by this workflow."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Production deployment skipped because Cloudflare Actions secrets are not configured."
+          fi
   deploy:
+    needs: prepare
+    if: needs.prepare.outputs.credentials_ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -16,13 +44,6 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       PAGES_PROJECT: yaro-chess-1511621442
     steps:
-      - name: Check deployment credentials
-        run: |
-          set -euo pipefail
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub repository Actions secrets."
-            exit 1
-          fi
       - name: Checkout
         uses: actions/checkout@v7
       - name: Set up Node.js
