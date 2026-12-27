@@ -5,12 +5,10 @@ function createService(){
  const values=new Map<string,unknown>();
  const storage={
   get:async(key:string)=>values.get(key),
-  put:async(key:string,value:unknown)=>{values.set(key,value)}
+  put:async(key:string,value:unknown)=>{values.set(key,value)},
+  transaction:async<T>(callback:(txn:{get:typeof storage.get;put:typeof storage.put})=>Promise<T>)=>callback(storage)
  };
- const state={
-  storage,
-  blockConcurrencyWhile:async<T>(callback:()=>Promise<T>)=>callback()
- } as unknown as DurableObjectState;
+ const state={storage} as unknown as DurableObjectState;
  return new Matchmaker(state);
 }
 const ticket=(n:number)=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
