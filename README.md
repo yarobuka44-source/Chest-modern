@@ -156,3 +156,15 @@ Battle skills are character-specific and are deliberately unavailable in Classic
 - Friend Room availability depends on internet connectivity, public PeerJS signaling and WebRTC network compatibility.
 - Match history and collection progress are device-local. There is currently no account-based backup or cross-device sync.
 - The PWA offline shell is cached after a successful first load; Friend Rooms still require a working internet connection.
+
+
+## Public matchmaking service (optional, free tier)
+Public matchmaking uses a Cloudflare Worker and a SQLite-backed Durable Object queue. The queue only exchanges temporary PeerJS IDs and the selected Classic/Battle mode; chess moves continue peer-to-peer through the existing Friend Room connection. Queue tickets expire after two minutes and are cancelled when a player leaves. Local play and manual Friend Rooms work without this service.
+
+To activate **QUICK MATCH**:
+1. Use a Cloudflare account on the Workers Free plan.
+2. From the repository root, deploy the included service with `npx wrangler deploy`. The `wrangler.toml` file binds a SQLite-backed Durable Object.
+3. Copy the deployed Worker URL, then set `VITE_MATCHMAKING_URL=https://YOUR-WORKER.workers.dev` in the environment used to build the Vite frontend (or put it in a local `.env.production` file).
+4. Rebuild and publish the frontend. Quick Match then pairs players in the same mode and connects them using the existing PeerJS transport.
+
+Cloudflare's current documentation lists SQLite-backed Durable Objects on Workers Free, with usage limits. Do not upgrade to a paid plan just for YARO CHESS. The app deliberately keeps Quick Match disabled until a real service URL is configured.

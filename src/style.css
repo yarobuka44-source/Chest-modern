@@ -417,3 +417,6 @@ button:disabled{cursor:not-allowed}
 
 /* Move-by-move replay controls */
 .replay-controls{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff18}.replay-controls>span{font-size:10px;letter-spacing:1px;color:var(--accent);font-weight:800}.replay-controls>div{display:flex;gap:7px}.replay-controls button{flex:1;min-width:0;padding:9px 7px;font-size:10px}.replay-controls>#replay-exit{width:100%;border-color:#d28a7a66;color:#e7b1a3}
+
+/* Quick matchmaking setup hint */
+.friend-room .matchmaking-note{display:block;margin-top:7px;color:#a9a18f;font-size:9px;line-height:1.45;letter-spacing:.25px}.friend-room #quick-match{border-color:#b89a5c88;color:#ead6a5;background:linear-gradient(135deg,#55432166,#16130e)}.friend-room #quick-match:disabled{opacity:.45;cursor:not-allowed}
