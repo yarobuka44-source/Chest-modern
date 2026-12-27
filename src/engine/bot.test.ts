@@ -9,7 +9,7 @@ describe('offline chess bot',()=>{
  });
  it('scores the same position as exact opposites for each perspective',()=>{
   const fen='r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1';
-  expect(evaluatePosition(fen,'w')).toBe(-evaluatePosition(fen,'b'));
+  expect(evaluatePosition(fen,'w')+evaluatePosition(fen,'b')).toBe(0);
  });
  it('recognizes a material advantage without changing legal move selection contracts',()=>{
   const fen='7k/8/8/8/8/8/6Q1/7K w - - 0 1';
