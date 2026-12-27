@@ -1,4 +1,5 @@
 name = "yaro-chess-matchmaker"
+workers_dev = true
 main = "matchmaking/worker.ts"
 compatibility_date = "2026-12-27"
 
