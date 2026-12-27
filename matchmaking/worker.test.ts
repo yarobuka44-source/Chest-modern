@@ -3,10 +3,11 @@ import {Matchmaker,readBoundedJson} from './worker';
 
 function createService(){
  const values=new Map<string,unknown>();
+ let transactionTail=Promise.resolve();
  const storage={
   get:async(key:string)=>values.get(key),
   put:async(key:string,value:unknown)=>{values.set(key,value)},
-  transaction:async<T>(callback:(txn:{get:(key:string)=>Promise<unknown>;put:(key:string,value:unknown)=>Promise<void>})=>Promise<T>)=>callback(storage)
+  transaction:async<T>(callback:(txn:{get:(key:string)=>Promise<unknown>;put:(key:string,value:unknown)=>Promise<void>})=>Promise<T>)=>{const previous=transactionTail;let release!:()=>void;transactionTail=new Promise<void>(resolve=>{release=resolve});await previous;try{return await callback(storage)}finally{release()}}
  };
  const state={storage} as unknown as DurableObjectState;
  return new Matchmaker(state);
@@ -38,6 +39,17 @@ describe('matchmaking request body limits',()=>{
   const req=new Request('https://example.test/queue',{method:'POST',headers:{'Content-Length':'4096'},body:'{}'});
   await expect(readBoundedJson(req)).resolves.toEqual({ok:false,tooLarge:true});
  });
+ it('pairs concurrent queue arrivals without losing either ticket',async()=>{
+  const service=createService();
+  const [first,second]=await Promise.all([
+   service.fetch(request('/queue','POST',{ticket:ticket(60),peerId:'peer-theta',mode:'classic'})),
+   service.fetch(request('/queue','POST',{ticket:ticket(61),peerId:'peer-iota',mode:'classic'}))
+  ]);
+  const results=[await first.json() as {state:string;peerId?:string},await second.json() as {state:string;peerId?:string}];
+  expect(results.every(result=>result.state==='matched')).toBe(true);
+  expect(new Set(results.map(result=>result.peerId)).size).toBe(2);
+ });
+
 });
 
 describe('matchmaking Worker API',()=>{
