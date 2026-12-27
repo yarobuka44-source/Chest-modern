@@ -23,5 +23,13 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run smoke
+      - name: Verify configured public matchmaking build
+        env:
+          VITE_MATCHMAKING_URL: https://matchmaker.example.invalid
+        run: |
+          set -euo pipefail
+          npm run build
+          grep -R --fixed-strings "$VITE_MATCHMAKING_URL" dist/assets
+          npm run smoke
       - name: Validate matchmaking Worker bundle
         run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/yaro-matchmaker-bundle
