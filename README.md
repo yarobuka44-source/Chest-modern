@@ -14,6 +14,7 @@ A mobile-first chess game built around classic chess rules and a multiverse styl
 - Local quick move review with best/good/inaccuracy/mistake/blunder estimates for up to 40 plies. It is a lightweight one-ply heuristic, not a tournament-grade engine verdict.
 - Player profile, recent match history, win rate, streaks and Bot/Friend/Local splits stored only in local storage, with bounded UTF-8 storage size and record-field validation.
 - Six-hero Queen collection with per-style mastery, local XP/levels and match-based achievements.
+- Three rotating daily quest objectives (finish any match, complete a Battle match, or complete a Friend Room match), calculated against the device's local calendar day.
 - Friend-room chat with message length limits, UTF-8 payload byte caps, incoming message burst throttling, isolated state listeners, safe text rendering and retry controls for interrupted connections.
 - Copy current FEN position to the clipboard for sharing or analysis; PGN remains available for full game records.
 - Automatic YARO BOT opponent enabled by default at Normal difficulty, with Easy/Normal/Hard minimax search and an explicit Off option.
@@ -95,6 +96,7 @@ Open `http://127.0.0.1:4173` in Chrome on the same phone. Keep the Termux proces
 - [x] Player profile, local match statistics and recent results
 - [x] Match completion screen, one-tap rematch and quick move review
 - [x] Six-hero collection, local XP, mastery and achievements
+- [x] Rotating daily quests with local-date progress tracking
 - [x] Friend chat and retry controls
 - Future expansion: spectator mode, more Battle Queen characters and advanced engine analysis. Public Quick Match client and Cloudflare Durable Object Worker are implemented; matchmaking becomes available after the Worker is deployed and its URL is supplied as `VITE_MATCHMAKING_URL` during the frontend build.
 
