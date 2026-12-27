@@ -1,7 +1,21 @@
 import {describe,it,expect} from 'vitest';
 import {Chess} from 'chess.js';
-import {chooseBotMove} from './bot';
+import {chooseBotMove,evaluatePosition} from './bot';
 describe('offline chess bot',()=>{
+ it('evaluates the initial position symmetrically',()=>{
+  const game=new Chess();
+  expect(evaluatePosition(game.fen(),'w')).toBe(0);
+  expect(evaluatePosition(game.fen(),'b')).toBe(0);
+ });
+ it('scores the same position as exact opposites for each perspective',()=>{
+  const fen='r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1';
+  expect(evaluatePosition(fen,'w')).toBe(-evaluatePosition(fen,'b'));
+ });
+ it('recognizes a material advantage without changing legal move selection contracts',()=>{
+  const fen='7k/8/8/8/8/8/6Q1/7K w - - 0 1';
+  expect(evaluatePosition(fen,'w')).toBeGreaterThan(0);
+ });
+
  it('returns a legal move for the side to move',()=>{const game=new Chess();const move=chooseBotMove(game.fen(),'easy');expect(move).not.toBeNull();expect(()=>game.move(move!)).not.toThrow()});
  it('returns a legal move in a tactical position',()=>{const game=new Chess('7k/p7/8/8/8/8/8/Q6K w - - 0 1');const move=chooseBotMove(game.fen(),'hard');expect(move).not.toBeNull();expect(()=>game.move(move!)).not.toThrow()});
  it('returns null after game over',()=>{const game=new Chess('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1');expect(chooseBotMove(game.fen())).toBeNull()});
