@@ -36,7 +36,12 @@ export function loadStats(raw: string | null): ChessStats {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || (parsed as {version?:unknown}).version !== 1 || !Array.isArray((parsed as {history?:unknown}).history)) return emptyStats();
-    const history = (parsed as {history:unknown[]}).history.filter(validRecord).slice(0,100);
+    const seen = new Set<string>();
+    const history = (parsed as {history:unknown[]}).history.filter((item): item is MatchRecord => {
+      if (!validRecord(item) || seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    }).slice(0,100);
     return { version: 1, history };
   } catch { return emptyStats(); }
 }
