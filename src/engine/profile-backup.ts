@@ -14,7 +14,7 @@ export function createProfileBackup(stats: ChessStats, exportedAt = new Date().t
 }
 
 export function parseProfileBackup(raw: string): ChessStats {
-  if (raw.length > MAX_BACKUP_BYTES) throw new Error('Backup file is too large.');
+  if (new TextEncoder().encode(raw).byteLength > MAX_BACKUP_BYTES) throw new Error('Backup file is too large.');
   const parsed: unknown = JSON.parse(raw);
   if (!parsed || typeof parsed !== 'object') throw new Error('Invalid backup.');
   const value = parsed as Partial<ProfileBackup>;
